@@ -14,6 +14,12 @@ arclet upload jumper
 
 A directory upload rebuilds. To send the exact reviewed artifact instead, use `arclet upload jumper/build/jumper.arc` for the unrenamed starter. Do not upload both. Confirm the private version under Builds. This has not published the game.
 
+### Compatibility for new builds
+
+Build details show **System version**, **SDK version**, **Display**, **Required capabilities** and **Optional capabilities**. Use `requires` for hardware or features the game needs, and `uses` for enhancements it can run without. The native ABI is a separate firmware contract.
+
+The server rejects a new upload with missing or invalid compatibility metadata before saving the build. Published games and earlier builds are not changed. For a new upload, install SDK 0.1.2, set `"sdk": "0.1.2"` in `game.json`, rebuild the .arc and upload it again. The SDK computes the OS floor; [`min_system`](../versions/) can only raise it.
+
 ## 2. Test and prepare the listing
 
 Invite players under **Testers** for private builds. For a one-time offline **Test build** on your own console, use only trusted native code up to 2 MiB. Compare the first 12 SHA-512 characters and confirm within 30 minutes. Saves are temporary. Test online games against a separate Development installation.

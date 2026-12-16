@@ -1,25 +1,17 @@
 ---
-title: "Game UI · Preview"
-description: "Перевір віджети й пари PNG у попередній версії SDK."
+title: "Game UI"
+description: "Віджети й підготовка PNG для Mono та Color."
 ---
 
-:::caution[Попередня версія з коду]
-`<arclet/ui.h>` та конвертер `image` нижче **не входять** до опублікованої SDK 0.1.0. Встановити лише менеджер v0.1.1 недостатньо. Звичайні PNG-спрайти вже працюють у [стабільній SDK](../sdk/).
-:::
+Віджети `<arclet/ui.h>` та конвертер ресурсів `image` увійшли до SDK 0.1.2. SDK 0.1.1 існувала як попередній код, публічного пакета цієї версії не було. Звичайні PNG-спрайти працювали вже в 0.1.0.
 
-Після [встановлення](../start/) запусти команди в підоболонці, щоб ізолювати кеш і тестовий ключ.
+Після [встановлення](../start/) запусти демо з установленої SDK. Для власних змін спочатку скопіюй приклад за межі кешу.
 
 ```sh
-git clone https://github.com/ostapyrih/Arclet-SDK.git sdk-preview
-git -C sdk-preview checkout --detach 9aab77bf5a95c309a93ba224847630bb379a7743
-(
-  set -e
-  export ARCLET_HOME="$HOME/.arclet-ui-preview"
-  arclet sdk install 0.1.1 --from ./sdk-preview
-  arclet build sdk-preview/sdk/examples/ui-kit
-  arclet sim sdk-preview/sdk/examples/ui-kit --display mono --frames 90
-  arclet sim sdk-preview/sdk/examples/ui-kit --display color --frames 90
-)
+SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.2/sdk"
+arclet build "$SDK/examples/ui-kit" --out ui-demo
+arclet sim "$SDK/examples/ui-kit" --display mono --frames 90
+arclet sim "$SDK/examples/ui-kit" --display color --frames 90
 ```
 
 Спробуй `--window` замість `--frames 90`. A відкриває діалог, B ставить на паузу. В інвентарі Color показує деталі поруч, Mono відкриває їх окремо. Зберігай стан меню між кадрами. Якщо продовжуєш малювати світ, передай попередні камеру, область відсікання та шрифт.
@@ -34,4 +26,4 @@ git -C sdk-preview checkout --detach 9aab77bf5a95c309a93ba224847630bb379a7743
 
 Додай елемент до `assets.json` зі своїми файлами. `contain` додає поля, `cover` обрізає, `stretch` змінює пропорції. Перетворення відбувається під час збірки. Віджет центрує й обрізає готовий спрайт, не масштабує його в кадрі.
 
-[Game UI · SDK](https://github.com/ostapyrih/Arclet-SDK/blob/9aab77bf5a95c309a93ba224847630bb379a7743/sdk/docs/uk/game-ui.md)
+[Game UI · SDK](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.3/sdk/docs/uk/game-ui.md)

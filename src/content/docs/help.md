@@ -16,7 +16,7 @@ Check the active environment and `ARCLET_HOME`. If the project pin is absent, ru
 
 ## A digest or version conflicts
 
-Stop and verify the archive and tag. Do not disable the checksum or replace an installed version in place. Try a fresh `ARCLET_HOME` for the preview; switching also changes which signing keys are used.
+Stop and verify the archive and tag. Do not disable the checksum or replace an installed version in place. Try a fresh `ARCLET_HOME` for experimental source builds; switching also changes which signing keys are used.
 
 ## Simulation works but the package fails
 

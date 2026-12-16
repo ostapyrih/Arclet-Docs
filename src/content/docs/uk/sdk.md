@@ -9,7 +9,7 @@ description: "Маніфест, цикл кадру, керування та р�
 
 ```json
 {
-  "sdk": "0.1.0",
+  "sdk": "0.1.2",
   "id": "jumper",
   "type": "native",
   "version": "0.1.0",
@@ -52,4 +52,4 @@ extern "C" int game_main(const SystemApi *sys) {
 
 Перша збірка створює ключ розробника в `$ARCLET_HOME/keys` (типово `~/.arclet/keys`). Збережи захищену резервну копію. Шлях до власного ключа можна задати в `ARCLET_SIGN_KEY`. Не коміть ключів або результатів збірки. Підпис розробника не дозволяє публікацію без перевірки.
 
-[SystemApi](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.1/engine/include/arclet/system_api.h) · [API](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.1/sdk/docs/uk/api.md) · [Assets](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.1/sdk/docs/uk/assets.md)
+[SystemApi](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.3/engine/include/arclet/system_api.h) · [API](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.3/sdk/docs/uk/api.md) · [Assets](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.3/sdk/docs/uk/assets.md)

@@ -14,21 +14,21 @@ python3 -m venv .venv
 . .venv/bin/activate
 mkdir -p wheelhouse
 org=https://github.com/ostapyrih
-curl -fL "$org/Arclet-SDK/releases/download/v0.1.1/arclet_sdk_manager-0.1.1-py3-none-any.whl" -o wheelhouse/arclet_sdk_manager-0.1.1-py3-none-any.whl
-curl -fL "$org/Arclet-CLI/releases/download/v0.1.1/arclet_cli-0.1.1-py3-none-any.whl" -o wheelhouse/arclet_cli-0.1.1-py3-none-any.whl
-curl -fL "$org/Arclet-Studio/releases/download/v0.1.1/arclet_studio_core-0.1.1-py3-none-any.whl" -o wheelhouse/arclet_studio_core-0.1.1-py3-none-any.whl
-python -m pip install --no-index --find-links ./wheelhouse arclet-cli==0.1.1 arclet-studio-core==0.1.1
+curl -fL "$org/Arclet-SDK/releases/download/v0.1.3/arclet_sdk_manager-0.1.3-py3-none-any.whl" -o wheelhouse/arclet_sdk_manager-0.1.3-py3-none-any.whl
+curl -fL "$org/Arclet-CLI/releases/download/v0.1.2/arclet_cli-0.1.2-py3-none-any.whl" -o wheelhouse/arclet_cli-0.1.2-py3-none-any.whl
+curl -fL "$org/Arclet-Studio/releases/download/v0.1.2/arclet_studio_core-0.1.2-py3-none-any.whl" -o wheelhouse/arclet_studio_core-0.1.2-py3-none-any.whl
+python -m pip install --no-index --find-links ./wheelhouse arclet-sdk-manager==0.1.3 arclet-cli==0.1.2 arclet-studio-core==0.1.2
 arclet --version
 ```
 
 ## 2. Встанови SDK і компілятор
 
 ```sh
-arclet sdk install 0.1.0
+arclet sdk install 0.1.2
 arclet sdk list
 ```
 
-У списку має бути `0.1.0`. Це SDK гри, а не пакет Python `0.1.1`. Перед встановленням менеджер перевіряє ZIP релізу.
+У списку має бути SDK гри `0.1.2`. Менеджер SDK — окремий пакет Python версії `0.1.3`. Перед встановленням менеджер перевіряє ZIP релізу.
 
 Окремо розпакуй **уніфікований Xtensa** для своєї системи з [релізів Espressif](https://github.com/espressif/crosstool-NG/releases) (перевірено 15.2.0+20251204). Обери архів Xtensa ESP ELF, не RISC-V. Якщо пакет уже встановлено через PlatformIO, використай типовий шлях нижче. Інакше вкажи абсолютний шлях до розпакованої теки `bin`.
 
@@ -44,11 +44,11 @@ done
 ## 3. Збери нативний пакет
 
 ```sh
-arclet new jumper "Jumper" --sdk 0.1.0
+arclet new jumper "Jumper" --sdk 0.1.2
 arclet build jumper
 ```
 
-Результат: `jumper/build/jumper.arc`. Відкрий `jumper/main.cpp` у редакторі. Команди далі запускай з батьківської теки.
+Результат: `jumper/build/jumper.arc`. У звіті збірки: **Arclet OS ≥ 0.1.36 · SDK 0.1.2 · ABI 0.1**. Відкрий `jumper/main.cpp` у редакторі. Команди далі запускай з батьківської теки.
 
 ## 4. Перевір обидва екрани
 

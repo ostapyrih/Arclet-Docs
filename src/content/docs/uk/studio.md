@@ -14,7 +14,7 @@ printf '30 A+RIGHT\n45 -\n' > run.txt
 arclet sim jumper --display color --frames 90 --input run.txt --snap 30,90 --out replay
 ```
 
-Віртуальний час не вимірює FPS на пристрої. Для інтерактивного керування та звуку встанови SDL2 й додай `--window`. [Параметри симулятора](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.1/sdk/docs/uk/simulator.md).
+Віртуальний час не вимірює FPS на пристрої. Для інтерактивного керування та звуку встанови SDL2 й додай `--window`. [Параметри симулятора](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.3/sdk/docs/uk/simulator.md).
 
 ## QEMU: запуск готового пакета
 
