@@ -5,15 +5,15 @@ sidebar:
   label: "Моделі й проходи"
 ---
 
-Візьми кристал із SDK 0.1.2. На відміну від [першої сцени](../3d/), тут геометрія зберігається один раз. Замість ручної передачі вершин ти змінюєш положення та орієнтацію екземпляра моделі.
+Візьми кристал із SDK 0.1.3. На відміну від [першої сцени](../3d/), тут геометрія зберігається один раз. Замість ручної передачі вершин ти змінюєш положення та орієнтацію екземпляра моделі.
 
 <img class="arclet-shot" src="/Arclet-Docs/graphics-gem.png" alt="Симулятор Color, кадр 30: синій гранований кристал під написом CRYSTAL." />
 
 ## Перетвори модель на комп’ютері
 
 ```sh
-arclet new gem "Gem" --sdk 0.1.2
-SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.2/sdk"
+arclet new gem "Gem" --sdk 0.1.3
+SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk"
 ART="$SDK/examples/jet-lab/assets"
 python3 "$SDK/tools/jet_obj.py" "$ART/crystal.obj" gem/crystal.h \
   --materials "$ART/crystal.json" --namespace gem --scale 20

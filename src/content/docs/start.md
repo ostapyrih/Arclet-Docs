@@ -14,21 +14,21 @@ python3 -m venv .venv
 . .venv/bin/activate
 mkdir -p wheelhouse
 org=https://github.com/ostapyrih
-curl -fL "$org/Arclet-SDK/releases/download/v0.1.3/arclet_sdk_manager-0.1.3-py3-none-any.whl" -o wheelhouse/arclet_sdk_manager-0.1.3-py3-none-any.whl
-curl -fL "$org/Arclet-CLI/releases/download/v0.1.2/arclet_cli-0.1.2-py3-none-any.whl" -o wheelhouse/arclet_cli-0.1.2-py3-none-any.whl
+curl -fL "$org/Arclet-SDK/releases/download/v0.1.4/arclet_sdk_manager-0.1.4-py3-none-any.whl" -o wheelhouse/arclet_sdk_manager-0.1.4-py3-none-any.whl
+curl -fL "$org/Arclet-CLI/releases/download/v0.1.3/arclet_cli-0.1.3-py3-none-any.whl" -o wheelhouse/arclet_cli-0.1.3-py3-none-any.whl
 curl -fL "$org/Arclet-Studio/releases/download/v0.1.2/arclet_studio_core-0.1.2-py3-none-any.whl" -o wheelhouse/arclet_studio_core-0.1.2-py3-none-any.whl
-python -m pip install --no-index --find-links ./wheelhouse arclet-sdk-manager==0.1.3 arclet-cli==0.1.2 arclet-studio-core==0.1.2
+python -m pip install --no-index --find-links ./wheelhouse arclet-sdk-manager==0.1.4 arclet-cli==0.1.3 arclet-studio-core==0.1.2
 arclet --version
 ```
 
 ## 2. Install the SDK and compiler
 
 ```sh
-arclet sdk install 0.1.2
+arclet sdk install 0.1.3
 arclet sdk list
 ```
 
-Look for game SDK `0.1.2`. The SDK manager is a separate Python package, version `0.1.3`. The manager checks the release ZIP before installation.
+Look for game SDK `0.1.3`. The SDK manager is a separate Python package, version `0.1.4`. The manager checks the release ZIP before installation.
 
 Separately, extract the **unified Xtensa** toolchain for your host from [Espressif releases](https://github.com/espressif/crosstool-NG/releases) (tested: 15.2.0+20251204). Choose the Xtensa ESP ELF archive, not RISC-V. If PlatformIO already installed it, use the default path below; otherwise change it to the absolute path of the extracted `bin` folder.
 
@@ -44,11 +44,11 @@ done
 ## 3. Build a native package
 
 ```sh
-arclet new jumper "Jumper" --sdk 0.1.2
+arclet new jumper "Jumper" --sdk 0.1.3
 arclet build jumper
 ```
 
-Expect `jumper/build/jumper.arc`. The build report lists **Arclet OS ≥ 0.1.36 · SDK 0.1.2 · ABI 0.1**. Open `jumper/main.cpp` in your editor. Keep running commands from the parent folder.
+Expect `jumper/build/jumper.arc`. The build report lists **Arclet OS ≥ 0.1.36 · SDK 0.1.3 · ABI 0.1**. Open `jumper/main.cpp` in your editor. Keep running commands from the parent folder.
 
 ## 4. Check both screens
 

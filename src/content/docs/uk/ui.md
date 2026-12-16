@@ -14,7 +14,7 @@ sidebar:
 [Встанови CLI та SDK](../cli-install/). Скопіюй демопроєкт у робочий каталог, щоб не змінювати кеш SDK:
 
 ```sh
-SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.2/sdk"
+SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk"
 cp -R "$SDK/examples/ui-kit" dock
 ```
 
@@ -22,7 +22,7 @@ cp -R "$SDK/examples/ui-kit" dock
 
 ```json
 {
-  "sdk": "0.1.2",
+  "sdk": "0.1.3",
   "id": "dock",
   "name": {
     "en": "Dock",

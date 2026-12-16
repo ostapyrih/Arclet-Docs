@@ -3,7 +3,7 @@ title: "Arclet CLI"
 description: "Guides by task and reference by command."
 ---
 
-These pages cover **Arclet CLI 0.1.2** with **SDK Manager 0.1.3**, **game SDK 0.1.2** and optional **Studio Core 0.1.2**. [Start with your first game](../start/) if you still need Python or the compilers. You can use the CLI in the VS Code terminal without a firmware checkout.
+These pages cover **Arclet CLI 0.1.3** with **SDK Manager 0.1.4**, **game SDK 0.1.3** and optional **Studio Core 0.1.2**. [Start with your first game](../start/) if you still need Python or the compilers. You can use the CLI in the VS Code terminal without a firmware checkout.
 
 ## Guides
 

@@ -76,4 +76,4 @@ Nearby multiplayer, achievements, matchmaking and session policies are separate 
 | Matchmaking and server logic | `examples/online-race` | Matchmaking and an optional WASM module are not arbitrary sockets. A manifest's `server` names the server source; the game and server must agree on protocol. |
 | Sessions and worlds | `examples/session-lab`, `examples/pixel-yard` | Declare the applicable policy in the manifest, not by adding capabilities arbitrarily. Test against a matching Development service and handle unavailable sessions. |
 
-These sample paths are relative to `${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.2/sdk`.
+These sample paths are relative to `${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk`.

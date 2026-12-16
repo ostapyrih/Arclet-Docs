@@ -14,7 +14,7 @@ Draw a hull meter over a space station, then open a dialogue without sending the
 [Install the CLI and SDK](../cli-install/). Copy the bundled project to a writable directory so you don't change the SDK cache:
 
 ```sh
-SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.2/sdk"
+SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk"
 cp -R "$SDK/examples/ui-kit" dock
 ```
 
@@ -22,7 +22,7 @@ Keep `dock/assets.json` and `dock/art/`. Replace `dock/game.json`:
 
 ```json
 {
-  "sdk": "0.1.2",
+  "sdk": "0.1.3",
   "id": "dock",
   "name": {
     "en": "Dock",

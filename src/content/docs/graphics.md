@@ -1,6 +1,6 @@
 ---
 title: "Graphics"
-description: "Choose the 2D or 3D guides for SDK 0.1.2."
+description: "Choose the 2D or 3D guides for SDK 0.1.3."
 ---
 
 <span id="2d-on-both-screens"></span>

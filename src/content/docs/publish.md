@@ -18,7 +18,7 @@ A directory upload rebuilds. To send the exact reviewed artifact instead, use `a
 
 Build details show **System version**, **SDK version**, **Display**, **Required capabilities** and **Optional capabilities**. Use `requires` for hardware or features the game needs, and `uses` for enhancements it can run without. The native ABI is a separate firmware contract.
 
-The server rejects a new upload with missing or invalid compatibility metadata before saving the build. Published games and earlier builds are not changed. For a new upload, install SDK 0.1.2, set `"sdk": "0.1.2"` in `game.json`, rebuild the .arc and upload it again. The SDK computes the OS floor; [`min_system`](../versions/) can only raise it.
+The server checks compatibility metadata before saving a new upload. For new uploads, run `arclet sdk install 0.1.3`, set `"sdk": "0.1.3"` in `game.json`, then build and upload the new package. The SDK computes the OS floor; [`min_system`](../versions/) can only raise it. This does not change existing signed builds or published listings.
 
 ## 2. Test and prepare the listing
 
