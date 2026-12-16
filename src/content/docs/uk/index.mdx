@@ -1,0 +1,29 @@
+---
+title: Arclet Developer Hub
+description: Створення й публікація нативних ігор для портативних консолей Arclet.
+template: splash
+hero:
+  title: Створи першу гру для Arclet
+  tagline: Почни з простого платформера. Збери один .arc для ESP32 та ESP32-S3, перевір на Mono й Color і опублікуй у Store.
+  image:
+    html: '<img width="320" height="240" src="/Arclet-Docs/color.png" alt="Jumper · Color" />'
+  actions:
+    - text: Почати
+      link: /Arclet-Docs/uk/start/
+      icon: right-arrow
+    - text: API гри
+      link: /Arclet-Docs/uk/sdk/
+      variant: minimal
+---
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+<a class="phone-locale" href="/Arclet-Docs/" lang="en">English →</a>
+
+<CardGrid>
+<LinkCard title="CLI" description="Офлайн-встановлення, вибір версії та робота з кодом." href="/Arclet-Docs/uk/cli/" />
+<LinkCard title="2D & Jet" description="Рух спрайта й малювання трикутника на полотні гри." href="/Arclet-Docs/uk/graphics/" />
+<LinkCard title="Studio Core" description="Знімки кадрів, емуляція прошивки та профілювання плати." href="/Arclet-Docs/uk/studio/" />
+<LinkCard title="Публікація у Store" description="Від приватної збірки до публічної сторінки гри." href="/Arclet-Docs/uk/publish/" />
+<LinkCard title="Game UI · Preview" description="Панелі та зображення для двох типів дисплеїв." href="/Arclet-Docs/uk/ui/" />
+<LinkCard title="Сумісність" description="Версії інструментів, SDK та нативний ABI." href="/Arclet-Docs/uk/versions/" />
+</CardGrid>

@@ -1,0 +1,29 @@
+---
+title: Arclet Developer Hub
+description: Create and publish native games for Arclet handhelds.
+template: splash
+hero:
+  title: Build your first Arclet game
+  tagline: Start with a small platformer. Build one .arc for ESP32 and ESP32-S3, test on Mono and Color, then ship it to the Store.
+  image:
+    html: '<img width="320" height="240" src="/Arclet-Docs/color.png" alt="Jumper · Color" />'
+  actions:
+    - text: Get started
+      link: /Arclet-Docs/start/
+      icon: right-arrow
+    - text: Game API
+      link: /Arclet-Docs/sdk/
+      variant: minimal
+---
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+<a class="phone-locale" href="/Arclet-Docs/uk/" lang="uk">Українська →</a>
+
+<CardGrid>
+<LinkCard title="CLI" description="Install offline, pin a version or work from source." href="/Arclet-Docs/cli/" />
+<LinkCard title="2D & Jet" description="Move a sprite or draw a triangle on the game canvas." href="/Arclet-Docs/graphics/" />
+<LinkCard title="Studio Core" description="Capture a frame, run firmware or profile a board." href="/Arclet-Docs/studio/" />
+<LinkCard title="Store publishing" description="From a private build to a public listing." href="/Arclet-Docs/publish/" />
+<LinkCard title="Game UI · Preview" description="Design panels and prepare images for two displays." href="/Arclet-Docs/ui/" />
+<LinkCard title="Compatibility" description="Tool versions, SDK payloads and the native ABI." href="/Arclet-Docs/versions/" />
+</CardGrid>
