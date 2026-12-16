@@ -29,3 +29,7 @@ For an SDK update, review the new archive digest, adjust the pin and header sele
 The two PNGs are frame 90 from the documented Jumper commands on Linux. The Arclet mark comes from [Arclet Network](https://github.com/ostapyrih/Arclet-Network/blob/main/web/favicon.svg). Keep the images free of private data. Never include a developer key or token.
 
 Pull requests build only. A successful build on main publishes the static dist directory via GitHub Pages (source: GitHub Actions). The site has no custom domain. No firmware, SDK or Store releases run here.
+
+## License
+
+[MIT](LICENSE), for both the text and the code examples.
