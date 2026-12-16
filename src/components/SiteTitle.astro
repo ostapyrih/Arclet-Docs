@@ -1,0 +1,11 @@
+---
+import ArcletMark from '../assets/arclet.svg';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const [brand, ...product] = siteTitle.split(' ');
+---
+
+<a href={siteTitleHref} class="site-title sl-flex" translate="no">
+  <ArcletMark width="26" height="23" aria-hidden="true" />
+  <span>{brand} <span class="product">{product.join(' ')}</span></span>
+</a>

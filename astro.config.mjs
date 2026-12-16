@@ -8,7 +8,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [starlight({
     title: 'Arclet Docs',
-    logo: { src: './src/assets/arclet.svg', alt: '' },
+    components: { SiteTitle: './src/components/SiteTitle.astro' },
     favicon: '/favicon.svg',
     customCss: ['./src/theme.css'],
     defaultLocale: 'root',
