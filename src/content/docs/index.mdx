@@ -12,7 +12,7 @@ hero:
       link: /Arclet-Docs/start/
       icon: right-arrow
     - text: SDK reference
-      link: /Arclet-Docs/sdk/
+      link: /Arclet-Docs/sdk-reference/
       variant: minimal
 ---
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
@@ -20,8 +20,10 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 <a class="phone-locale" href="/Arclet-Docs/uk/" lang="uk">Українська →</a>
 
 <CardGrid>
+<LinkCard title="CLI guides" description="Install tools, build, replay and upload a package." href="/Arclet-Docs/cli-install/" />
+<LinkCard title="SDK guides" description="Set up game.json, run a frame loop and convert assets." href="/Arclet-Docs/sdk/" />
 <LinkCard title="CLI reference" description="Commands and options to create, build, test and upload a game." href="/Arclet-Docs/cli/" />
-<LinkCard title="SDK reference" description="Game manifests, runtime API, compatibility and asset conversion." href="/Arclet-Docs/sdk/" />
+<LinkCard title="SDK reference" description="Look up signatures, return values, capability requirements and data types." href="/Arclet-Docs/sdk-reference/" />
 <LinkCard title="2D & Jet" description="Move a sprite or draw a triangle on the game canvas." href="/Arclet-Docs/graphics/" />
 <LinkCard title="Studio Core" description="Capture a frame, run firmware or profile a board." href="/Arclet-Docs/studio/" />
 <LinkCard title="Store publishing" description="From a private build to a public listing." href="/Arclet-Docs/publish/" />

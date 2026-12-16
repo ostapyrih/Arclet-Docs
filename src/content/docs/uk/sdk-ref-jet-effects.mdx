@@ -1,0 +1,36 @@
+---
+title: "Jet · Анімація й ефекти"
+description: "Ключові кадри, скелетна анімація, тіні й буфери"
+---
+
+import Api from '../../../components/Api.astro';
+
+[Покажчик API](../sdk-reference/) · [Інструкція](../graphics/) · SDK **0.1.2** · `<arclet/jet.h>`
+
+[Jet View](../sdk-ref-jet/) · `arc::jet`
+
+## Анімація
+
+<Api names="jet.Keyframe jet.samplePose" />
+
+Починай від такту 0 і строго збільшуй час. `Playback::Once` чи `Playback::Loop` задає повтор. Читай вихідну позу лише після успіху.
+
+<Api names="jet.Bone jet.BoneWeights jet.Skeleton jet.SkinTransform jet.SkinWorkspace jet.skin" />
+
+До 64 кісток. Батьківська кістка йде раніше дочірньої, −1 означає корінь. Для кожної вершини потрібен запис ваг із сумою 255. Передай одну локальну позу на кістку або null для початкової пози. Виділи пам’ять для одного перетворення на кістку та однієї вихідної вершини на вершину сітки. Перевір логічний результат.
+
+## Тінь і напівпрозорість
+
+<Api names="jet.DirectionalShadow jet.ShadowPlane View.shadow" />
+
+Після непрозорої геометрії спроєктуй тінь на горизонтальну площину або надай `resolution²` власних 16-бітових комірок (16–128 на сторону). Типові 64×64 займають 8192 байти. `pcf` вмикає фільтрацію 2×2.
+
+<Api names="jet.TranslucentFace jet.Translucency View.translucent" />
+
+Задавай місткість буфера сортування у гранях, не байтах. Перевір результати перед ефектами.
+
+## Ефекти
+
+<Api names="jet.EffectBuffer View.effect" />
+
+Викликай до `blit`. `Scanlines`, `Cel` і `Pixelate` не потребують буфера на весь кадр. `Chromatic`, `Antialias`, `Bloom` і `Motion` потребують 19 200 пікселів RGB565 (38 400 байтів). Motion зберігає історію. При повторному використанні буфера скинь `hasHistory`.

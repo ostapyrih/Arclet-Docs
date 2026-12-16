@@ -1,0 +1,15 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import { declarations } from '../data/sdk.json';
+
+interface Props { names: string }
+const names = Astro.props.names.split(/\s+/);
+const code = names.map(name => {
+  if (!Object.hasOwn(declarations, name)) throw new Error('Unknown SDK declaration: ' + name);
+  return declarations[name as keyof typeof declarations];
+}).join('\n');
+---
+<div class="sdk-declarations">
+  {names.map(name => <span id={name} data-api={name}></span>)}
+  <Code lang="cpp" code={code} wrap />
+</div>

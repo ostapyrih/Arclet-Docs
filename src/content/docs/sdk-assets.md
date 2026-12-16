@@ -3,6 +3,8 @@ title: "Assets and package resources"
 description: "Configure the converter, explain indexing and load binary resources."
 ---
 
+[Resources & memory](../sdk-ref-storage/) · [Symbol index](../sdk-symbols/)
+
 ## Convert the starter's assets
 
 Store media and game data are different: `assets.json` is a list of files relative to the project folder. On build and simulation the converter turns that list into `assets.h`. Include it from source; never modify the generated file. This is the manifest from the unmodified starter:
@@ -32,4 +34,4 @@ Store media and game data are different: `assets.json` is a list of files relati
 
 For a project-owned binary such as `maps.bin`, add `"resources": "maps.bin"` and optionally `"flash_xip": false` to `game.json`. The signed `.arc` stores a read-only byte range. You design its format. When omitted, XIP defaults to enabled with a resource file. Requesting XIP is not a guarantee of flash mapping. Check the capability, inspect `resource_size()` and handle partial `resource_read` calls; use `resource_map` only if it returns a pointer. Do not retain a mapping beyond game exit.
 
-Keep mutable state in [named saves](../sdk-api/), not resources. Use [Studio](../studio/) to test the package, not just the host rendering.
+Keep mutable state in [named saves](../sdk-ref-storage/), not resources. Use [Studio](../studio/) to test the package, not just the host rendering.

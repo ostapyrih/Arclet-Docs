@@ -1,0 +1,44 @@
+---
+title: "Canvas & sprites"
+description: "Color modes, palettes, primitives, sprite frames and maps"
+---
+
+import Api from '../../components/Api.astro';
+
+[API index](../sdk-reference/) · [Guide](../graphics/) · SDK **0.1.2** · `<arclet/arclet.h>`
+
+## Canvas
+
+<Api names="gfx_begin gfx_width gfx_height gfx_end_frame" />
+
+<Api names="arc.width arc.height arc.endFrame" />
+
+`gfx_begin` returns 0 on success, negative on unsupported mode or insufficient memory. `ARC_GFX_MONO` uses 128×64 and 16 dithered levels. `ARC_GFX_COLOR16` and `ARC_GFX_COLOR256` use 160×120 at 4 and 8 bits per pixel respectively. Query logical dimensions **after** success. Present once; the call may wait for a busy display.
+
+## Palette & clipping
+
+<Api names="gfx_palette gfx_mono_map gfx_remap gfx_clip gfx_camera arc.camera" />
+
+Drawing takes palette indices, not RGB565 literals. Upload `count` RGB565 entries starting at `first`. Mono levels are 0–16 per color; null restores luminance mapping. Remap affects later draws; setting `from == to` resets that index. A clip width ≤ 0 restores the full canvas. Camera offsets apply to sprites and maps, not ordinary primitives.
+
+## Primitives
+
+<Api names="gfx_clear gfx_pixel gfx_get_pixel gfx_line gfx_rect gfx_fill_rect gfx_circle gfx_fill_circle" />
+
+<Api names="arc.clear arc.pixel arc.line arc.rect arc.fillRect arc.circle arc.fillCircle" />
+
+Coordinates are pixels. `gfx_get_pixel` reads an index. Lines take two endpoints; rectangles take an origin and dimensions, circles a center and radius. `fill` variants draw the interior.
+
+## Sprite frames & tilemaps
+
+<Api names="gfx_sprite gfx_tilemap arc.sprite arc.tilemap" />
+
+<Api names="ArcSprite ArcTilemap" />
+
+Use zero-based frame indices. Combine `ARC_FLIP_X` and `ARC_FLIP_Y` in `flags`. A sprite row occupies `w` bytes at 8 bpp or `(w+1)/2` at 4 bpp, high nibble first. Each row-major map byte selects a tile frame; `ARC_NO_COLOR` is an empty tile. Keep all referenced arrays valid when drawing.
+
+## Raw Mono
+
+<Api names="present_mono" />
+
+Alternative to the indexed canvas. Pass a 1024-byte Arduboy frame (128×64, eight vertical pixels per byte). The call waits only for pickup of the previous frame.

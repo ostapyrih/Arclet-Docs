@@ -28,3 +28,24 @@
   .phone-locale { display: block; position: absolute; top: calc(var(--sl-nav-height) + .4rem); right: 1rem; padding: .5rem; font-size: .875rem; }
   .hero { padding-top: 3rem; }
 }
+
+.sdk-declarations > span[data-api] {
+  display: block;
+  scroll-margin-top: calc(var(--sl-nav-height) + 4rem);
+}
+.sdk-declarations:has(> span:target) .expressive-code {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 3px;
+  border-radius: .4rem;
+}
+.sl-markdown-content .sdk-symbols {
+  list-style: none;
+  padding: 0;
+  columns: 15rem;
+}
+.sl-markdown-content .sdk-symbols li {
+  margin: 0;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+.sdk-symbols a { display: block; padding-block: .275rem; }

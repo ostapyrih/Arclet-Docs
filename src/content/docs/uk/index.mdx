@@ -12,7 +12,7 @@ hero:
       link: /Arclet-Docs/uk/start/
       icon: right-arrow
     - text: Довідник SDK
-      link: /Arclet-Docs/uk/sdk/
+      link: /Arclet-Docs/uk/sdk-reference/
       variant: minimal
 ---
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
@@ -20,8 +20,10 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 <a class="phone-locale" href="/Arclet-Docs/" lang="en">English →</a>
 
 <CardGrid>
+<LinkCard title="Інструкції CLI" description="Встанови інструменти, збери, перевір і завантаж пакет." href="/Arclet-Docs/uk/cli-install/" />
+<LinkCard title="Інструкції SDK" description="Налаштуй game.json, ігровий цикл та ресурси." href="/Arclet-Docs/uk/sdk/" />
 <LinkCard title="Довідник CLI" description="Команди й параметри для створення, збірки, тестування та завантаження ігор." href="/Arclet-Docs/uk/cli/" />
-<LinkCard title="Довідник SDK" description="Маніфест, API гри, сумісність і конвертація ресурсів." href="/Arclet-Docs/uk/sdk/" />
+<LinkCard title="Довідник SDK" description="Сигнатури, результати викликів, вимоги та типи даних." href="/Arclet-Docs/uk/sdk-reference/" />
 <LinkCard title="2D & Jet" description="Рух спрайта й малювання трикутника на полотні гри." href="/Arclet-Docs/uk/graphics/" />
 <LinkCard title="Studio Core" description="Знімки кадрів, емуляція прошивки та профілювання плати." href="/Arclet-Docs/uk/studio/" />
 <LinkCard title="Публікація у Store" description="Від приватної збірки до публічної сторінки гри." href="/Arclet-Docs/uk/publish/" />

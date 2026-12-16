@@ -3,6 +3,8 @@ title: "SDK overview and manifest"
 description: "Edit the manifest, frame loop, inputs and assets."
 ---
 
+[SDK API reference](../sdk-reference/) · [Symbol index](../sdk-symbols/)
+
 ## Read game.json
 
 Keep the generated fields from [Jumper](../start/). This excerpt shows what to adapt for your own project. Use a unique `id` matching Developer Console. Keep it stable across updates.

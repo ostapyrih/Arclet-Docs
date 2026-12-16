@@ -1,0 +1,40 @@
+---
+title: "Мережа й досягнення"
+description: "HTTPS, кеш, досягнення й локальна гра"
+---
+
+import Api from '../../../components/Api.astro';
+
+[Покажчик API](../sdk-reference/) · [Інструкція](../sdk-api/) · SDK **0.1.2** · `<arclet/arclet.h>`
+
+## Стан мережі
+
+<Api names="net_status arc_network_status arc.networkStatus time_unix" />
+
+`net_status` повертає `ARC_NET_OFF` (0), `ARC_NET_CONNECTING` (1), `ARC_NET_ONLINE` (2) чи `ARC_NET_DENIED` (3). Обгортки додатково повертають `ARC_NETWORK_UNAVAILABLE` (4) за підключення без `ARC_CAP_ARCLET_NETWORK`. `time_unix` повертає секунди UTC, 0 якщо час невідомий.
+
+## HTTPS GET
+
+<Api names="http_get" />
+
+Задай `net` у `requires` чи `uses` і дозволь потрібні хости в `net.hosts`. Потрібна згода гравця. Запит може блокувати гру близько 20 секунд. `buf` вміщує до `size` байтів, результат — довжина тіла. У `status` записується HTTP-статус, можна передати null. Не розраховуй на завершальний нуль.
+
+`ARC_NET_EDENIED` −1 (доступ), `ARC_NET_EOFFLINE` −2 (Wi-Fi), `ARC_NET_EHOST` −3 (URL чи хост), `ARC_NET_ETOOBIG` −4 (буфер), `ARC_NET_EFAIL` −5 (перевір HTTP-статус).
+
+## Завантажені дані
+
+<Api names="content_save content_load content_size content_erase" />
+
+Файли видаляються разом із грою. Імена: 1–24 символи з `[a-z0-9_.-]`. Спільна квота: 256 КіБ. Результати: кількість байтів, 0 за відсутності файла або `ARC_CONTENT_EBADNAME` (−1), `ARC_CONTENT_EQUOTA` (−2), `ARC_CONTENT_EIO` (−3). Це не [іменовані збереження](../sdk-ref-storage/).
+
+## Досягнення
+
+<Api names="achievement Achievement.progress Achievement.unlock" />
+
+`arc::Achievement` використовує згенеровані код, назву й ціль. `progress` передає абсолютний прогрес не вище цілі, `unlock` передає саму ціль. Обидва повертають −1 без `ARC_CAP_ACHIEVEMENTS`, інакше — результат платформи.
+
+## Локальна гра й матч
+
+<Api names="local arc.local arc.match ArcLocal" />
+
+Для гри поруч використовуй `arc::local` (`ARC_CAP_LOCAL`), для мережевого матчу — `arc::match` (`ARC_CAP_MATCH`). Без потрібного біта обгортка повертає −1. Типова операція — опитування. `players` та `ready` є масками. Пакет вміщує до `ARC_LOCAL_MAX` (230) байтів. Для асинхронного керування кімнатами дивись [сесії](../sdk-ref-sessions/).

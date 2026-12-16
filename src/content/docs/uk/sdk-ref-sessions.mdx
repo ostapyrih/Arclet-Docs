@@ -1,0 +1,42 @@
+---
+title: "Сесії та світи"
+description: "Запити кімнат, сервіси даних і знімки світу"
+---
+
+import Api from '../../../components/Api.astro';
+
+[Покажчик API](../sdk-reference/) · [Інструкція](../sdk-api/) · SDK **0.1.2** · `<arclet/sessions.h>`
+
+## arc::Sessions
+
+<Api names="arc.SessionOptions Sessions.busy Sessions.create Sessions.find Sessions.join Sessions.resume Sessions.start Sessions.invite Sessions.leave Sessions.poll" />
+
+Потрібно `ARC_CAP_SESSIONS`. Запускай по одному запиту. True означає **запуск**, а не успіх на сервері. Опитуй, доки busy: 0 — очікування, 200 — успіх, інший HTTP-код — помилка, −1 — немає мережі чи запиту. Читай `result` після успіху.
+
+<Api names="ArcSessionRequest ArcSessionResult ArcSessionEntry" />
+
+Залиш місце під кінцевий нуль: код до 12 байтів, тег і збереження до 24, нік до 20. Сторінка вміщує до чотирьох записів. Для наступної сторінки пошуку передай `next` як курсор.
+
+## arc::Rooms
+
+<Api names="Rooms.request Rooms.host Rooms.started Rooms.ready" />
+
+`<arclet/rooms.h>`. Дії від `ARC_ROOM_CURRENT` до `ARC_WORLD_JOIN`. Опитування успадковане від Sessions. Для готовності потрібно принаймні два записи, кожен із позначкою готовності.
+
+## arc::Services
+
+<Api names="Services.read Services.write Services.erase Services.list Services.rpc Services.value" />
+
+`<arclet/services.h>`. Запит спільний із Sessions. Запис приймає до 128 байтів, RPC до 64. Непорожні дані потребують дійсного вказівника. `value()` вказує всередину поточного результату. Скопіюй потрібні байти до наступної відповіді.
+
+## arc::World
+
+<Api names="World.poll World.seat World.ready World.busy World.lost World.send" />
+
+`<arclet/world.h>`. У `World<State, Command>` обидва типи мають бути тривіально копійованими, максимум 194 і 229 байтів відповідно. Опитуй щокадру, передаючи мілісекунди. True означає свіжий знімок. `send` ставить одну команду в чергу, повертає false до готовності чи під час очікування підтвердження.
+
+## Netcode
+
+<Api names="NetTransform.lerp NetVar.set NetObject.spawn NetObject.despawn NetObject.owns NetObject.snapshot NetObject.encode NetObject.apply" />
+
+`<arclet/netcode.h>`. `lerp` використовує 0–256. `NetVar<T>::set` повідомляє про зміну. Для `NetObject<State>` потрібен тривіально копійований стан до 160 байтів. Використовуй однакову структуру фіксованої ширини без проміжків. Зберігай підтверджену базу для кожного спостерігача. `encode` повертає кількість байтів, `apply` відхиляє застарілі, некоректні кадри й невідповідні бази.

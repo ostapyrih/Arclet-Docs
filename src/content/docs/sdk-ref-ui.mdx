@@ -1,0 +1,46 @@
+---
+title: "Game UI"
+description: "Painter, images, input gating, lists and controls"
+---
+
+import Api from '../../components/Api.astro';
+
+[API index](../sdk-reference/) · [Guide](../ui/) · SDK **0.1.2** · `<arclet/ui.h>`
+
+Namespace `arc::ui`. Draw calls are immediate. Keep state objects between frames, not the painter.
+
+## Layout & theme
+
+<Api names="ui.Rect ui.min ui.max ui.intersect ui.inset ui.Theme ui.Restore" />
+
+<Api names="Painter.Painter Painter.screen Painter.mono Painter.theme" />
+
+Construct `Painter` after world drawing. It sets camera zero, full clip and small font. Destruction applies `Restore`; default is camera zero, full clip and main font. No previous state is inferred. Theme colors index the active palette. The theme reference lives only as long as its painter.
+
+## Panels, text & images
+
+<Api names="Painter.fill Painter.outline Painter.panel Painter.label ui.Image Painter.image Painter.icon" />
+
+`Text::Title` uses the main font only on Color. Negative color selects the theme default. `image` chooses the sprite for the current display and centers frame 0, clipping without scaling. A missing variant draws nothing. Fixed 7×7 icons: `Arrow`, `Check`, `Cross`, `Heart`, `Bag` and `Gear` in `Icon`.
+
+## Painter controls
+
+<Api names="Painter.button Painter.toggle Painter.meter Painter.slider Painter.softkeys" />
+
+These draw only. The meter clamps to maximum; zero maximum gives an empty bar. The slider adds a thumb for a nonzero range. `softkeys` splits the rectangle into two labels.
+
+## Input
+
+<Api names="Input.read Input.press Input.axis InputGate.enter InputGate.update" />
+
+Read the existing frame snapshot. `press` tests an edge; `axis` combines edges and repeats, returning −1, 0 or 1. Call `enter` on a screen transition; `update` filters held opening buttons until release, not HOME.
+
+## Lists & confirmation
+
+<Api names="ui.Entry ui.Event ListState.sync ListState.update ListState.draw" />
+
+`visible` is a row count, `row_h` a pixel height. Disabled rows are skipped. With no selectable row focus is −1. `Action` is `None`, `Focus`, `Activate` or `Cancel`. B cancels before A activates.
+
+<Api names="Toggle.update Steps.update Confirm.reset Confirm.update Confirm.draw" />
+
+`Toggle` switches on A. `Steps` responds to left/right within 0…`maximum`. Their updates report a change. `Confirm` starts on cancel; right selects yes, A confirms the selected choice, B cancels. Reset before reuse.

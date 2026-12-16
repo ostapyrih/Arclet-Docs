@@ -1,0 +1,38 @@
+---
+title: "Виконання й можливості"
+description: "Точка входу, час, події й стан пристрою"
+---
+
+import Api from '../../../components/Api.astro';
+
+[Покажчик API](../sdk-reference/) · [Інструкція](../sdk-api/) · SDK **0.1.2** · `<arclet/arclet.h>`
+
+## Точка входу
+
+`extern "C" int game_main(const SystemApi *sys)` отримує вказівник на системну таблицю. Її перші поля — `uint16_t abi_major` та `uint16_t abi_minor`. Результат функції — код виходу гри. SDK задає `arc_sys` до входу. У C++ пиши `arc::sys().millis()` або `sys->millis()`. Не викликай таблицю з глобальних конструкторів.
+
+<Api names="arc.sys system_version log random32 system_app" />
+
+`system_version` повертає версію прошивки, не SDK. `log` пише повідомлення в послідовний порт. `random32` повертає випадкове 32-бітове число. `system_app` зарезервовано, у звичайній грі результат нульовий вказівник.
+
+## Час кадру
+
+<Api names="set_frame_rate next_frame frame_count millis micros delay_ms" />
+
+<Api names="arc.frameRate arc.nextFrame" />
+
+Типова ціль — 30 FPS. `next_frame` чекає, раз оновлює керування й повертає проміжок у мілісекундах (на першому кадрі — номінальний період). `frame_count` лічить кадри, не час. Для тривалості віднімай беззнакові покази в тих самих одиницях: мілісекундах або мікросекундах. `delay_ms` робить паузу, а не планує кадр.
+
+## Вихід і події
+
+<Api names="should_exit exit_to_launcher poll_event arc.running" />
+
+`arc::running()` заперечує `should_exit()`. HOME і `exit_to_launcher()` дають запит на вихід. Заверши збереження й повернись із функції. `poll_event` повертає `ARC_EVENT_NONE` (0), `PAUSE` (1), `RESUME` (2) або `EXIT` (3), усі з префіксом `ARC_EVENT_`.
+
+## ArcCaps
+
+<Api names="caps display_class battery_percent" />
+
+<Api names="ArcCaps" />
+
+Структура доступна лише для читання. Клас дисплея — `ARC_DISPLAY_MONO` або `ARC_DISPLAY_COLOR`. `battery_percent` повертає −1, якщо рівень невідомий. `ram_free` — найбільший вільний блок внутрішньої пам’яті, не вся RAM. Перевіряй `flags` побітовим І. Після зміни геймпада перечитай доступні кнопки. Прапорець можливості не означає згоду гравця.

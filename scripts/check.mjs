@@ -4,12 +4,25 @@ const base = '/Arclet-Docs/';
 const site = 'https://ostapyrih.github.io';
 const pages = readdirSync('dist', { recursive: true }).filter(x => x.endsWith('index.html'));
 const errors = [];
+const { declarations } = JSON.parse(readFileSync('src/data/sdk.json', 'utf8'));
+const expected = Object.keys(declarations).sort();
+const coverage = { en: [], uk: [] };
+const indexed = { en: [], uk: [] };
 const sdkPages = new Set(['sdk', 'sdk-api', 'sdk-assets', 'graphics', 'ui', 'studio']);
 for (const path of pages) {
   const page = readFileSync(join('dist', path), 'utf8');
   const twin = path.startsWith('uk/') ? path.slice(3) : 'uk/' + path;
   if (!pages.includes(twin)) errors.push('Missing translation: ' + twin);
-  const isSdkPage = sdkPages.has(path.replace(/^uk\//, '').replace(/\/index\.html$/, ''));
+  const slug = path.replace(/^uk\//, '').replace(/\/index\.html$/, '');
+  const lang = path.startsWith('uk/') ? 'uk' : 'en';
+  const isSdkPage = sdkPages.has(slug) || slug.startsWith('sdk-');
+  if (slug.startsWith('sdk-ref-')) {
+    for (const [, name] of page.matchAll(/ data-api="([^"]+)"/g)) coverage[lang].push(name);
+  }
+  if (slug === 'sdk-symbols') {
+    for (const [, name] of page.matchAll(/href="\.\.\/sdk-ref-[^"]+\/#([^"]+)"/g)) indexed[lang].push(name);
+  }
+  if (slug === 'cli' && !page.includes('id="sim"')) errors.push(path + ' → missing legacy #sim');
   for (const [, ref] of page.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const url = new URL(ref, site + base + path);
     if (isSdkPage && url.hostname === 'github.com' &&
@@ -23,5 +36,13 @@ for (const path of pages) {
     else if (url.hash && file.endsWith('.html') && !readFileSync(file, 'utf8').includes('id="' + decodeURIComponent(url.hash.slice(1)) + '"')) errors.push(path + ' → ' + ref);
   }
 }
+for (const lang of ['en', 'uk']) {
+  for (const [label, names] of [['declarations', coverage[lang]], ['index', indexed[lang]]]) {
+    if (JSON.stringify(names.sort()) !== JSON.stringify(expected)) {
+      errors.push(lang + ' → SDK ' + label + ' must contain every snapshot key exactly once');
+    }
+  }
+}
+console.log('Verified SDK declaration groups and symbol links per locale:', expected.length);
 if (!pages.length || errors.length) throw Error([...new Set(errors)].join('\n') || 'No pages');
 console.log('Checked internal links, fragments, assets and locale pairs:', pages.length, 'pages');

@@ -1,0 +1,42 @@
+---
+title: "Збереження, ресурси й пам’ять"
+description: "Транзакції збережень, дані пакета й діагностика пам’яті"
+---
+
+import Api from '../../../components/Api.astro';
+
+[Покажчик API](../sdk-reference/) · [Інструкція](../sdk-assets/) · SDK **0.1.2** · `<arclet/arclet.h>`
+
+Викликай усі три групи лише із задачі гри. Спочатку перевір відповідний біт у `sys->caps()->flags`.
+
+## Іменовані збереження
+
+<Api names="arc.saveRead arc.saveWrite arc_save_write" />
+
+`ARC_CAP_NAMED_SAVES`. Назви мають 1–32 байти. `saveRead` повертає true лише після читання рівно `sizeof(T)` байтів від початку. За false ініціалізуй результат заново. `saveWrite` повертає true після успішного запису. Використовуй записи фіксованої ширини з версією, без вказівників. `arc_save_write` повертає 0 або від’ємний код помилки.
+
+<Api names="named_save_read named_save_list named_save_delete ArcSaveEntry" />
+
+Читання повертає кількість байтів, 0 — кінець файла. Перебирай від індексу 0, не змінюючи збережень: 1 заповнює `entry`, 0 завершує перебір. Видалення повертає 1, якщо запис видалено, 0 — якщо його не було.
+
+## Транзакція
+
+<Api names="named_save_begin named_save_append named_save_finish" />
+
+Одночасно можна відкрити один запис. Передай у begin точну сумарну довжину в байтах (повернений 0 означає успіх). Append повертає кількість записаних байтів. Лише після всіх байтів виклич `named_save_finish(1)`, для скасування — `named_save_finish(0)`. Обидва повертають 0 за успіху. У разі збою запису чи виходу незавершені дані відкидаються.
+
+`ARC_SAVE_ENOGAME` −1 · `ARC_SAVE_EBADNAME` −2 · `ARC_SAVE_EIO` −4 · `ARC_SAVE_ENOTFOUND` −5 · `ARC_SAVE_EBUSY` −6 · `ARC_SAVE_EINVAL` −7.
+
+## Ресурси пакета
+
+<Api names="resource_size resource_read resource_map" />
+
+`ARC_CAP_PACKAGE_RESOURCES`. Розмір і зміщення в байтах. Читання може бути частковим: 0 — кінець, −1 — збій. Відображення повертає вказівник лише для читання до виходу з гри або нульовий вказівник. В останньому випадку використовуй читання. Не звільняй відображення.
+
+## Динамічна пам’ять
+
+<Api names="memory_alloc memory_resize memory_free memory_stats" />
+
+<Api names="ArcMemoryPool ArcMemoryStats" />
+
+`ARC_CAP_GAME_MEMORY`. Ненульовий `prefer_external` просить PSRAM із запасним варіантом у внутрішній пам’яті. Перевіряй результат на null. У resize/free передавай лише блоки цього розподілювача. На виході пам’ять звільняється. `used` включає накладні витрати. Порівняй `available` із `largest`: місця може вистачати загалом, але не одним блоком. `failed_size` — останній невдалий розмір у байтах або 0. Коди: `ARC_MEMORY_OK`, `ARC_MEMORY_BUDGET`, `ARC_MEMORY_CONTIGUOUS`, `ARC_MEMORY_ALLOCATOR`.

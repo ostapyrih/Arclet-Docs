@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+
+const prefix = Astro.currentLocale === 'uk' ? 'uk/' : '';
+const pages = await getCollection('docs', page => page.id.startsWith(prefix + 'sdk-ref-'));
+function displayName(key: string, slug: string) {
+  if (!key.includes('.')) return key;
+  const [scope, member] = key.split('.');
+  const library = slug === 'sdk-ref-2d' ? 'd2' : slug === 'sdk-ref-ui' ? 'ui'
+    : slug.startsWith('sdk-ref-jet') ? 'jet' : '';
+  const ns = library ? 'arc::' + library : 'arc';
+  return [ns, ...(scope === library || scope === 'arc' ? [] : [scope]), member].join('::');
+}
+
+const symbols = pages.flatMap(page =>
+  Array.from((page.body ?? '').matchAll(/<Api names="([^"]+)"/g)).flatMap(match =>
+    match[1].split(/\s+/).map(key => ({
+      slug: page.id.slice(prefix.length), key, name: displayName(key, page.id.slice(prefix.length)),
+    }))
+  )
+).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+---
+<ul class="sdk-symbols" data-pagefind-ignore>
+  {symbols.map(({slug, key, name}) => (
+    <li><a href={'../' + slug + '/#' + key}><code>{name}</code></a></li>
+  ))}
+</ul>

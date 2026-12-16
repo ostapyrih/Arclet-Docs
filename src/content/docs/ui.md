@@ -1,7 +1,9 @@
 ---
-title: "Game UI"
+title: "Build a game UI"
 description: "Game widgets and PNG assets for Mono and Color."
 ---
+
+[Game UI API](../sdk-ref-ui/) · [Symbol index](../sdk-symbols/)
 
 The `<arclet/ui.h>` widgets and `image` asset converter ship in SDK 0.1.2. The 0.1.1 SDK payload was source preview only, not a public release. Ordinary PNG sprites already worked in 0.1.0.
 

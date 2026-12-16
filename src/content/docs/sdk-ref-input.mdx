@@ -1,0 +1,30 @@
+---
+title: "Input & controllers"
+description: "Button masks, edges, repeat and analog axes"
+---
+
+import Api from '../../components/Api.astro';
+
+[API index](../sdk-reference/) · [Guide](../sdk-api/) · SDK **0.1.2** · `<arclet/arclet.h>`
+
+## Snapshot
+
+<Api names="input_update buttons_held buttons_pressed buttons_released" />
+
+<Api names="arc.held arc.pressed arc.released" />
+
+`next_frame()` already updates input. Use `input_update()` only when pacing frames yourself. The three masks represent down now, newly down and newly up respectively. C++ helpers return true for **any** matching bit. To require a chord, compare `(sys->buttons_held() & mask) == mask`.
+
+`ARC_BTN_CORE` = `ARC_BTN_DPAD` (Up, Down, Left, Right) + A and B. Optional `ARC_BTN_` suffixes: X, Y, L1, R1, L2, R2, START, SELECT, L3, R3. Check `caps()->buttons`.
+
+## Repeat
+
+<Api names="button_frames set_repeat buttons_repeat arc.repeat" />
+
+Pass one button bit to `button_frames`; zero frames means up. Repeat includes the first press, then repeats after the delay at the given interval, both in milliseconds. Use `set_repeat(0, 0)` to disable auto-repeat.
+
+## Gamepad
+
+<Api names="input_sources stick rumble" />
+
+`input_sources` returns `ARC_INPUT_BUTTONS` and/or `ARC_INPUT_GAMEPAD` bits. Check `caps()->axes` (0, 2, 4) before querying axes 0–3: left X/Y, right X/Y. Range −32767…32767, negative Y is up. Missing sticks read 0, indistinguishable from neutral. `rumble` requests vibration in milliseconds on hardware with `ARC_CAP_RUMBLE`.

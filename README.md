@@ -10,6 +10,20 @@ Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` and open the URL with t
 
 Edit both `src/content/docs/` (English) and its `uk/` counterpart. Keep paths paired and update the sidebar in `astro.config.mjs`. Keep the CLI and SDK references usable on this site without sending readers to repository READMEs. Derive CLI syntax from the published executable's `--help` and derive SDK behavior from the released payload headers, schemas and examples. Link to GitHub for downloads and release notes; keep the instructions and working examples here. Check the version matrix, release assets, digests and generated starter after each tool release.
 
+## Guides and reference
+
+Use the CLI and SDK guide sections for end-to-end tasks. Keep flags, types, return values, capability checks and failure modes under the matching reference topic. Keep old entry URLs and inbound fragments, including `cli/#sim`, working in both languages.
+
+SDK reference pages use `<Api names="…"/>` in MDX. Each key resolves to one declaration group in `src/data/sdk.json`; an overload set shares a key. The A–Z index links to those groups at build time. Normal builds require neither Python nor the SDK. They fail for mismatched, missing or duplicate declaration groups or index links in either locale.
+
+To verify the snapshot, download the **game payload** `arclet-sdk-0.1.2.zip` from the SDK manager v0.1.3 release, then run:
+
+```sh
+python3 scripts/sdk-signatures.py /path/to/arclet-sdk-0.1.2.zip --check
+```
+
+For an SDK update, review the new archive digest, adjust the pin and header selectors in the extractor, run without `--check` and inspect the diff. This is a release-specific extractor, not a general C++ parser. It preserves all SystemApi function slots, the arclet.h wrappers and selected public library declarations. Review behavioral changes separately and update both locales. SDK declarations: see [MIT notice](public/SDK-LICENSE.txt).
+
 ## Verification and deployment
 
 The two PNGs are frame 90 from the documented Jumper commands on Linux. The Arclet mark comes from [Arclet Network](https://github.com/ostapyrih/Arclet-Network/blob/main/web/favicon.svg). Keep the images free of private data. Never include a developer key or token.

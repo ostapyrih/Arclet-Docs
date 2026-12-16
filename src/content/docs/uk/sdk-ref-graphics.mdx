@@ -1,0 +1,44 @@
+---
+title: "Полотно й спрайти"
+description: "Режими кольору, палітри, примітиви, кадри спрайтів і карти"
+---
+
+import Api from '../../../components/Api.astro';
+
+[Покажчик API](../sdk-reference/) · [Інструкція](../graphics/) · SDK **0.1.2** · `<arclet/arclet.h>`
+
+## Полотно
+
+<Api names="gfx_begin gfx_width gfx_height gfx_end_frame" />
+
+<Api names="arc.width arc.height arc.endFrame" />
+
+`gfx_begin` повертає 0 у разі успіху, від’ємне значення за непідтримуваного режиму або браку пам’яті. `ARC_GFX_MONO` — 128×64 і 16 градацій із дизерингом. `ARC_GFX_COLOR16` та `ARC_GFX_COLOR256` — 160×120, відповідно 4 і 8 бітів на піксель. Читай логічні розміри **після** успіху. Показуй один раз за кадр. Якщо дисплей зайнятий, виклик може чекати.
+
+## Палітра й обрізання
+
+<Api names="gfx_palette gfx_mono_map gfx_remap gfx_clip gfx_camera arc.camera" />
+
+Малювання приймає індекси палітри, не значення RGB565. Запиши `count` кольорів RGB565 від `first`. Рівні Mono — 0–16 на колір; нульовий вказівник повертає перетворення за яскравістю. Заміна кольору діє на наступні виклики. `from == to` скидає заміну. Ширина обрізання ≤ 0 повертає все полотно. Камера зміщує спрайти й карти, але не звичайні примітиви.
+
+## Примітиви
+
+<Api names="gfx_clear gfx_pixel gfx_get_pixel gfx_line gfx_rect gfx_fill_rect gfx_circle gfx_fill_circle" />
+
+<Api names="arc.clear arc.pixel arc.line arc.rect arc.fillRect arc.circle arc.fillCircle" />
+
+Координати в пікселях. `gfx_get_pixel` читає індекс. Лінія приймає дві точки, прямокутник — початок і розміри, коло — центр і радіус. Варіанти `fill` заповнюють фігуру.
+
+## Кадри спрайтів і карти
+
+<Api names="gfx_sprite gfx_tilemap arc.sprite arc.tilemap" />
+
+<Api names="ArcSprite ArcTilemap" />
+
+Кадри нумеруються з нуля. Поєднуй `ARC_FLIP_X` та `ARC_FLIP_Y` у `flags`. Рядок спрайта займає `w` байтів за 8 bpp або `(w+1)/2` за 4 bpp, старша тетрада перша. Карта зберігається рядками: байт вибирає кадр плитки, `ARC_NO_COLOR` означає порожню плитку. Масиви мають існувати під час малювання.
+
+## Прямий вивід Mono
+
+<Api names="present_mono" />
+
+Альтернатива індексованому полотну. Передай 1024-байтовий кадр Arduboy (128×64, вісім вертикальних пікселів на байт). Виклик чекає лише на прийняття попереднього кадру.

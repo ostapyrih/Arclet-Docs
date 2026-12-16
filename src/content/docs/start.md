@@ -7,7 +7,7 @@ Use a new folder on Linux or macOS with Python 3.10+, curl, a host C++17 compile
 
 ## 1. Install the CLI
 
-Download the official wheels for the CLI, SDK manager and Studio Core. The last one adds simulation. For an air-gapped machine, use the [offline guide](../cli/).
+Download the official wheels for the CLI, SDK manager and Studio Core. The last one adds simulation. For an air-gapped machine, use the [offline guide](../cli-install/).
 
 ```sh
 python3 -m venv .venv

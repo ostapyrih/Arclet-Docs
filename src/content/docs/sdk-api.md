@@ -1,7 +1,9 @@
 ---
-title: "Native lifecycle and API"
-description: "Reference for callbacks, capabilities, input, saves, memory and services."
+title: "Write a game loop"
+description: "Handle input and persist a counter in a native game."
 ---
+
+[Runtime API](../sdk-ref-runtime/) · [Symbol index](../sdk-symbols/)
 
 ## What the OS calls
 

@@ -1,7 +1,9 @@
 ---
-title: "2D & Jet"
+title: "Малювання у 2D та Jet"
 description: "Спрайти та додатковий растеризатор Jet."
 ---
+
+[2D API](../sdk-ref-2d/) · [Jet API](../sdk-ref-jet/) · [Покажчик символів](../sdk-symbols/)
 
 ## 2D на обох екранах
 

@@ -1,0 +1,46 @@
+---
+title: "Game UI"
+description: "Малювання, зображення, фільтрування вводу, списки й елементи керування"
+---
+
+import Api from '../../../components/Api.astro';
+
+[Покажчик API](../sdk-reference/) · [Інструкція](../ui/) · SDK **0.1.2** · `<arclet/ui.h>`
+
+Простір імен `arc::ui`. Малювання виконується відразу. Між кадрами зберігай стан елементів, не Painter.
+
+## Розміщення й тема
+
+<Api names="ui.Rect ui.min ui.max ui.intersect ui.inset ui.Theme ui.Restore" />
+
+<Api names="Painter.Painter Painter.screen Painter.mono Painter.theme" />
+
+Створюй `Painter` після малювання світу. Він обнуляє камеру, відкриває все полотно й вибирає малий шрифт. Деструктор застосовує `Restore`: типово нульова камера, повне полотно, основний шрифт. Попередній стан автоматично не читається. Кольори теми — індекси поточної палітри. Посилання на тему дійсне, поки існує Painter.
+
+## Панелі, текст і зображення
+
+<Api names="Painter.fill Painter.outline Painter.panel Painter.label ui.Image Painter.image Painter.icon" />
+
+`Text::Title` використовує основний шрифт лише на Color. Від’ємний колір вибирає колір теми. `image` вибирає спрайт для дисплея й центрує кадр 0 з обрізанням без масштабування. Без потрібного варіанта нічого не малюється. Піктограми `Icon` розміром 7×7: `Arrow`, `Check`, `Cross`, `Heart`, `Bag` та `Gear`.
+
+## Елементи Painter
+
+<Api names="Painter.button Painter.toggle Painter.meter Painter.slider Painter.softkeys" />
+
+Ці методи тільки малюють. Індикатор обмежує значення максимумом. За нульового максимуму смуга порожня. Повзунок додає маркер за ненульового діапазону. `softkeys` розділяє прямокутник на два підписи.
+
+## Ввід
+
+<Api names="Input.read Input.press Input.axis InputGate.enter InputGate.update" />
+
+Читай поточний стан кадру. `press` перевіряє нове натискання, `axis` поєднує натискання й повтори, повертаючи −1, 0 або 1. При переході виклич `enter`. `update` відсіює затиснуті кнопки відкриття до відпускання, не HOME.
+
+## Списки й підтвердження
+
+<Api names="ui.Entry ui.Event ListState.sync ListState.update ListState.draw" />
+
+`visible` — кількість рядків, `row_h` — висота в пікселях. Вимкнені рядки пропускаються. Без доступних рядків фокус −1. Варіанти `Action`: `None`, `Focus`, `Activate` або `Cancel`. Скасування B має пріоритет над активацією A.
+
+<Api names="Toggle.update Steps.update Confirm.reset Confirm.update Confirm.draw" />
+
+`Toggle` перемикається кнопкою A. `Steps` реагує на вліво/вправо у межах 0…`maximum`. Обидва оновлення повідомляють про зміну. `Confirm` починає зі скасування. Вправо вибирає «так», A підтверджує вибір, B скасовує. Перед повторним використанням скинь стан.

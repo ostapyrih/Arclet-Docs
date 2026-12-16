@@ -1,7 +1,9 @@
 ---
-title: "2D & Jet"
+title: "Draw in 2D and Jet"
 description: "Draw sprites and try the optional Jet rasterizer."
 ---
+
+[2D API](../sdk-ref-2d/) · [Jet API](../sdk-ref-jet/) · [Symbol index](../sdk-symbols/)
 
 ## 2D on both screens
 

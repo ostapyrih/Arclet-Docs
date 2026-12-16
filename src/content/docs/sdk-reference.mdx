@@ -1,0 +1,30 @@
+---
+title: "SDK API reference"
+description: "Browse native API signatures by domain or look up a symbol."
+---
+
+[A–Z symbol index](../sdk-symbols/) · [Manifest guide](../sdk/) · [Build and inspect](../cli-ref-project/)
+
+**Game SDK 0.1.2 · ABI 0.1.** Browse all 85 function pointers in `SystemApi`, the C++ wrappers from `arclet.h` and selected public game libraries. Signatures come from the verified SDK archive, not the SDK Manager 0.1.3 version number. This is not a catalog of private helpers, host or server internals.
+
+For `uint32_t (*millis)(void)` call `sys->millis()`. C++ declarations appear inside their named namespace or class: `arc::nextFrame()` for a wrapper, `view.begin()` on an `arc::jet::View` instance.
+
+## System calls & wrappers
+
+- [Runtime & capabilities](../sdk-ref-runtime/) · Entry point, timers, events and device state
+- [Input & controllers](../sdk-ref-input/) · Button masks, edges, repeat and analog axes
+- [Canvas & sprites](../sdk-ref-graphics/) · Color modes, palettes, primitives, sprite frames and maps
+- [Fonts & localization](../sdk-ref-text/) · UTF-8 layout, bitmap fonts and string lookup
+- [Audio & music](../sdk-ref-audio/) · Tone sequences, mixer channels and tracker data
+- [Saves, resources & memory](../sdk-ref-storage/) · Save transactions, package data and heap diagnostics
+- [Network & achievements](../sdk-ref-network/) · HTTPS, cached content, achievements and nearby play
+
+## Game libraries
+
+- [Sessions & worlds](../sdk-ref-sessions/) · Room requests, data services and world snapshots
+- [2D motion & collisions](../sdk-ref-2d/) · Animation, collision sweeps, camera and draw order
+- [Game UI](../sdk-ref-ui/) · Painter, images, input gating, lists and controls
+- [Jet · Rendering](../sdk-ref-jet/) · View, scene geometry, materials and rendering passes
+- [Jet · Animation & effects](../sdk-ref-jet-effects/) · Keyframes, skinning, shadows and scratch buffers
+
+[SDK declaration license](/Arclet-Docs/SDK-LICENSE.txt)

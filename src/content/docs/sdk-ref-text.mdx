@@ -1,0 +1,26 @@
+---
+title: "Fonts & localization"
+description: "UTF-8 layout, bitmap fonts and string lookup"
+---
+
+import Api from '../../components/Api.astro';
+
+[API index](../sdk-reference/) · [Guide](../sdk-assets/) · SDK **0.1.2** · `<arclet/arclet.h>`
+
+## Fonts
+
+<Api names="font_builtin text_font arc.font ArcFont" />
+
+`ARC_FONT_SMALL`, `ARC_FONT_MAIN` and `ARC_FONT_LARGE` select 4×6, 5×7 and 8×16 cells. A custom 1-bit font needs sorted codepoints. Bitmap rows use `(w+7)/8` bytes, most significant bit leftmost. Null `advance` means fixed cell width. Keep the font and data alive while selected.
+
+## Measure & draw
+
+<Api names="text_draw text_width text_box arc.text" />
+
+`text_width` measures UTF-8 without drawing. `text_draw` returns width and anchors at `x` according to `ARC_ALIGN_LEFT`, `ARC_ALIGN_CENTER` or `ARC_ALIGN_RIGHT`. `text_box` wraps at width `w` and returns **height**. All dimensions are pixels.
+
+## Strings
+
+<Api names="language tr arc.tr ArcStrings" />
+
+`language()` gives `ARC_LANG_EN` or `ARC_LANG_UK`. Use an ID below `count`. The table index is `language * count + id`. A null translation falls back to English. Treat the returned string as borrowed.

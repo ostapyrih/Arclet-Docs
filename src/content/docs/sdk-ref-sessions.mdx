@@ -1,0 +1,42 @@
+---
+title: "Sessions & worlds"
+description: "Room requests, data services and world snapshots"
+---
+
+import Api from '../../components/Api.astro';
+
+[API index](../sdk-reference/) · [Guide](../sdk-api/) · SDK **0.1.2** · `<arclet/sessions.h>`
+
+## arc::Sessions
+
+<Api names="arc.SessionOptions Sessions.busy Sessions.create Sessions.find Sessions.join Sessions.resume Sessions.start Sessions.invite Sessions.leave Sessions.poll" />
+
+`ARC_CAP_SESSIONS` is required. Start only one request at a time. True means **started**, not accepted by the server. Poll while busy: 0 pending, 200 success, another HTTP status for errors, −1 offline or no pending request. Read `result` after success.
+
+<Api names="ArcSessionRequest ArcSessionResult ArcSessionEntry" />
+
+Leave space for terminating zero: code 12 bytes, tag/save 24, nick 20. A page has up to four entries. Use `next` as the cursor for the next search page.
+
+## arc::Rooms
+
+<Api names="Rooms.request Rooms.host Rooms.started Rooms.ready" />
+
+`<arclet/rooms.h>`. Request actions span `ARC_ROOM_CURRENT` through `ARC_WORLD_JOIN`. Use the inherited poll contract. Ready requires at least two entries, each marked ready.
+
+## arc::Services
+
+<Api names="Services.read Services.write Services.erase Services.list Services.rpc Services.value" />
+
+`<arclet/services.h>`. Shares the pending request with Sessions. Writes accept up to 128 bytes, RPC up to 64. Nonempty data requires a valid pointer. `value()` aliases the current result. Copy needed bytes before the next result.
+
+## arc::World
+
+<Api names="World.poll World.seat World.ready World.busy World.lost World.send" />
+
+`<arclet/world.h>`. For `World<State, Command>` both types must be trivially copyable, maximum 194 and 229 bytes respectively. Poll every frame with milliseconds; true means a fresh snapshot. `send` queues one command, returning false until ready or while waiting for an acknowledgement.
+
+## Netcode
+
+<Api names="NetTransform.lerp NetVar.set NetObject.spawn NetObject.despawn NetObject.owns NetObject.snapshot NetObject.encode NetObject.apply" />
+
+`<arclet/netcode.h>`. `lerp` uses 0–256. `NetVar<T>::set` reports a change. `NetObject<State>` requires a trivially copyable state up to 160 bytes. Use identical fixed-width layouts without padding. Keep an acknowledged baseline per observer. `encode` returns bytes; `apply` rejects stale or malformed frames and mismatched baselines.

@@ -1,0 +1,26 @@
+---
+title: "Шрифти й локалізація"
+description: "Розміщення UTF-8, растрові шрифти й пошук рядків"
+---
+
+import Api from '../../../components/Api.astro';
+
+[Покажчик API](../sdk-reference/) · [Інструкція](../sdk-assets/) · SDK **0.1.2** · `<arclet/arclet.h>`
+
+## Шрифти
+
+<Api names="font_builtin text_font arc.font ArcFont" />
+
+`ARC_FONT_SMALL`, `ARC_FONT_MAIN` і `ARC_FONT_LARGE` задають комірки 4×6, 5×7 та 8×16. Власному 1-бітовому шрифту потрібні відсортовані коди символів. Рядок растра займає `(w+7)/8` байтів, найстарший біт зліва. Нульовий `advance` означає фіксовану ширину. Не звільняй дані вибраного шрифту.
+
+## Вимірювання й вивід
+
+<Api names="text_draw text_width text_box arc.text" />
+
+`text_width` вимірює UTF-8 без малювання. `text_draw` повертає ширину, а `x` задає опорну точку для `ARC_ALIGN_LEFT`, `ARC_ALIGN_CENTER` чи `ARC_ALIGN_RIGHT`. `text_box` переносить рядки за шириною `w` й повертає **висоту**. Одиниці — пікселі.
+
+## Рядки
+
+<Api names="language tr arc.tr ArcStrings" />
+
+`language()` дає `ARC_LANG_EN` чи `ARC_LANG_UK`. ID має бути меншим за `count`. Індекс у таблиці: `language * count + id`. Якщо переклад має нульовий вказівник, використовується англійський рядок. Результат не потрібно звільняти.

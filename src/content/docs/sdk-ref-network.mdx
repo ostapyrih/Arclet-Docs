@@ -1,0 +1,40 @@
+---
+title: "Network & achievements"
+description: "HTTPS, cached content, achievements and nearby play"
+---
+
+import Api from '../../components/Api.astro';
+
+[API index](../sdk-reference/) · [Guide](../sdk-api/) · SDK **0.1.2** · `<arclet/arclet.h>`
+
+## Connectivity
+
+<Api names="net_status arc_network_status arc.networkStatus time_unix" />
+
+`net_status` returns `ARC_NET_OFF` (0), `ARC_NET_CONNECTING` (1), `ARC_NET_ONLINE` (2) or `ARC_NET_DENIED` (3). The helpers also return `ARC_NETWORK_UNAVAILABLE` (4) if online but without `ARC_CAP_ARCLET_NETWORK`. `time_unix` returns UTC seconds, 0 if unknown.
+
+## HTTPS GET
+
+<Api names="http_get" />
+
+Declare `net` under `requires` or `uses` and list allowed hosts in `net.hosts`. The player must grant permission. The request can block for about 20 seconds. `buf` holds up to `size` bytes; the result is the body length. `status` receives the HTTP status or can be null. Do not assume a terminating zero.
+
+`ARC_NET_EDENIED` −1 (permission), `ARC_NET_EOFFLINE` −2 (Wi-Fi), `ARC_NET_EHOST` −3 (URL or host), `ARC_NET_ETOOBIG` −4 (buffer), `ARC_NET_EFAIL` −5 (inspect HTTP status).
+
+## Downloaded content
+
+<Api names="content_save content_load content_size content_erase" />
+
+Game-owned files, deleted with the game. Use names of 1–24 characters from `[a-z0-9_.-]`. Shared quota: 256 KiB. Results are byte counts, 0 for an absent file or `ARC_CONTENT_EBADNAME` (−1), `ARC_CONTENT_EQUOTA` (−2), `ARC_CONTENT_EIO` (−3). This is separate from [named saves](../sdk-ref-storage/).
+
+## Achievements
+
+<Api names="achievement Achievement.progress Achievement.unlock" />
+
+`arc::Achievement` uses the generated code, title and goal. `progress` sends an absolute value capped at the goal. `unlock` sends the goal. Both return −1 without `ARC_CAP_ACHIEVEMENTS`, otherwise the platform result.
+
+## Nearby & match
+
+<Api names="local arc.local arc.match ArcLocal" />
+
+Use `arc::local` for nearby play (`ARC_CAP_LOCAL`) or `arc::match` for a network match (`ARC_CAP_MATCH`). Without the bit the wrapper returns −1. Poll is the default. `players` and `ready` are masks. A payload holds up to `ARC_LOCAL_MAX` (230) bytes. See [sessions](../sdk-ref-sessions/) for asynchronous room control.

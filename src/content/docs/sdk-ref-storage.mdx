@@ -1,0 +1,42 @@
+---
+title: "Saves, resources & memory"
+description: "Save transactions, package data and heap diagnostics"
+---
+
+import Api from '../../components/Api.astro';
+
+[API index](../sdk-reference/) · [Guide](../sdk-assets/) · SDK **0.1.2** · `<arclet/arclet.h>`
+
+All three groups are for the game task only. Check the corresponding bit in `sys->caps()->flags` before use.
+
+## Named saves
+
+<Api names="arc.saveRead arc.saveWrite arc_save_write" />
+
+`ARC_CAP_NAMED_SAVES`. Names are 1–32 bytes. `saveRead` returns true only after reading exactly `sizeof(T)` bytes from offset 0. If false, reinitialize the destination before use. `saveWrite` returns true on successful commit. Use versioned, fixed-width records without pointers. `arc_save_write` returns 0 or a negative error.
+
+<Api names="named_save_read named_save_list named_save_delete ArcSaveEntry" />
+
+Read returns bytes copied, 0 at EOF. List from index 0 without modifying saves: 1 fills `entry`, 0 ends enumeration. Delete returns 1 for removed and 0 for absent.
+
+## Transaction
+
+<Api names="named_save_begin named_save_append named_save_finish" />
+
+Only one write can be open. Begin with the exact total byte count (0 means success as a **return value**). Append returns the number of bytes written. Commit with `named_save_finish(1)` only after writing the entire payload. Abort with `named_save_finish(0)`. Both return 0 on success. Failed writes and game exit discard unfinished data.
+
+`ARC_SAVE_ENOGAME` −1 · `ARC_SAVE_EBADNAME` −2 · `ARC_SAVE_EIO` −4 · `ARC_SAVE_ENOTFOUND` −5 · `ARC_SAVE_EBUSY` −6 · `ARC_SAVE_EINVAL` −7.
+
+## Package resources
+
+<Api names="resource_size resource_read resource_map" />
+
+`ARC_CAP_PACKAGE_RESOURCES`. Size and offsets are bytes. Reads may be short; 0 means EOF, −1 means failure. Mapping returns a read-only pointer valid until game exit, or null. Fall back to reads. Do not free the mapping.
+
+## Heap
+
+<Api names="memory_alloc memory_resize memory_free memory_stats" />
+
+<Api names="ArcMemoryPool ArcMemoryStats" />
+
+`ARC_CAP_GAME_MEMORY`. A nonzero `prefer_external` requests PSRAM with internal fallback. Check for null before use; pass only game allocator blocks to resize/free. Blocks are reclaimed on exit. `used` includes overhead. Compare `available` against `largest`: a request may fit in total but not contiguously. `failed_size` is the last failed size in bytes, or 0. Failure codes: `ARC_MEMORY_OK`, `ARC_MEMORY_BUDGET`, `ARC_MEMORY_CONTIGUOUS`, `ARC_MEMORY_ALLOCATOR`.
