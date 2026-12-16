@@ -271,6 +271,9 @@
     "jet.Pass": "enum class Pass : uint8_t { All, Opaque, Translucent };",
     "jet.Playback": "enum class Playback : uint8_t { Once, Loop };",
     "jet.Effect": "enum class Effect : uint8_t { Scanlines, Cel, Pixelate, Chromatic, Antialias, Bloom, Motion };",
+    "ui.Icon": "enum class Icon { Arrow, Check, Cross, Heart, Bag, Gear };",
+    "ui.Text": "enum class Text { Body, Title };",
+    "ui.Action": "enum class Action { None, Focus, Activate, Cancel };",
     "jet.Camera": "using Camera = Pose;"
   }
 }

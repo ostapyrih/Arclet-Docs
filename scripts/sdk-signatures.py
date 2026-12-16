@@ -85,8 +85,8 @@ def extract(archive):
                 raise ValueError(f"Check record {name}")
             entries[prefix + "." + name] = "\n".join(line.rstrip() for line in record[0].splitlines())
     # Keep enum choices and aliases next to their consuming APIs in the index.
-    for source, prefix in [(d2, "d2"), (header("jet"), "jet")]:
-        for match in re.finditer(r"^enum (?:class )?(\w+)\s*:[^{}]*\{[^{}]*\};", source, re.M):
+    for source, prefix in [(d2, "d2"), (header("jet"), "jet"), (header("ui"), "ui")]:
+        for match in re.finditer(r"^enum (?:class )?(\w+)(?:\s*:[^{}]*)?\s*\{[^{}]*\};", source, re.M):
             entries[prefix + "." + match[1]] = match[0]
     entries["jet.Camera"] = re.search(r"^using Camera = Pose;", header("jet"), re.M)[0]
     return entries

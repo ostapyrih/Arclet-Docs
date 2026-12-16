@@ -37,6 +37,14 @@
 .hero img { image-rendering: pixelated; }
 .sl-markdown-content .card { border-radius: 1rem; }
 .sl-markdown-content .arclet-shot { image-rendering: pixelated; width: min(100%, 22rem); border: 1px solid var(--sl-color-hairline); border-radius: .5rem; }
+.sl-markdown-content .arclet-shot-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+  gap: .75rem;
+}
+.sl-markdown-content .arclet-shot-pair figure { margin: 0; }
+.sl-markdown-content .arclet-shot-pair figcaption { margin-top: .2rem; }
 .hero .hero-html img { width: 100%; height: auto; border: 8px solid #252f39; border-radius: 1.25rem; box-shadow: 0 1rem 2rem #0002; }
 .phone-locale { display: none; }
 @media (max-width: 49.99rem) {

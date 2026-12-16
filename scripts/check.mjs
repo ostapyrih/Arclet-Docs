@@ -8,15 +8,15 @@ const { declarations } = JSON.parse(readFileSync('src/data/sdk.json', 'utf8'));
 const expected = Object.keys(declarations).sort();
 const coverage = { en: [], uk: [] };
 const indexed = { en: [], uk: [] };
-const sdkPages = new Set(['sdk', 'sdk-api', 'sdk-assets', 'graphics', '2d', '2d-world', '3d', '3d-scene', 'ui', 'studio']);
+const sdkPages = new Set(['sdk', 'sdk-api', 'sdk-assets', 'graphics', '2d', '2d-world', '3d', '3d-scene', 'ui', 'ui-settings', 'studio']);
 const graphicsAnchors = {
   en: ['2d-on-both-screens', 'a-2d-frame-in-order', 'opt-into-jet', 'a-minimal-jet-scene'],
   uk: ['2d-на-обох-екранах', 'порядок-кадру-2d', 'як-увімкнути-jet', 'найпростіша-сцена-jet'],
 };
 for (const prefix of ['', 'uk/']) {
-  for (const slug of ['graphics', '2d', '2d-world', '3d', '3d-scene']) {
+  for (const slug of ['graphics', '2d', '2d-world', '3d', '3d-scene', 'ui', 'ui-settings', 'sdk-ref-ui']) {
     const route = prefix + slug + '/index.html';
-    if (!pages.includes(route)) errors.push('Missing graphics page: ' + route);
+    if (!pages.includes(route)) errors.push('Missing SDK guide or reference: ' + route);
   }
 }
 for (const path of pages) {
@@ -34,6 +34,13 @@ for (const path of pages) {
   }
   if (slug === 'graphics') {
     for (const anchor of graphicsAnchors[lang]) {
+      if (!page.includes('id="' + anchor + '"')) errors.push(path + ' → missing legacy #' + anchor);
+    }
+  }
+  if (slug === 'ui') {
+    const anchors = lang === 'uk' ? ['одне-зображення-два-макети', 'повний-приклад-панелі-зі-списком']
+                                 : ['one-image-two-layouts', 'a-complete-list-panel'];
+    for (const anchor of anchors) {
       if (!page.includes('id="' + anchor + '"')) errors.push(path + ' → missing legacy #' + anchor);
     }
   }

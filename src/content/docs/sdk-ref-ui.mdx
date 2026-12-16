@@ -1,11 +1,13 @@
 ---
-title: "Game UI"
+title: "Game UI API"
 description: "Painter, images, input gating, lists and controls"
+sidebar:
+  label: "API reference"
 ---
 
 import Api from '../../components/Api.astro';
 
-[API index](../sdk-reference/) · [Guide](../ui/) · SDK **0.1.2** · `<arclet/ui.h>`
+[API index](../sdk-reference/) · [Guide](../ui/) · [Focus and settings](../ui-settings/) · SDK **0.1.2** · `<arclet/ui.h>`
 
 Namespace `arc::ui`. Draw calls are immediate. Keep state objects between frames, not the painter.
 
@@ -17,11 +19,15 @@ Namespace `arc::ui`. Draw calls are immediate. Keep state objects between frames
 
 Construct `Painter` after world drawing. It sets camera zero, full clip and small font. Destruction applies `Restore`; default is camera zero, full clip and main font. No previous state is inferred. Theme colors index the active palette. The theme reference lives only as long as its painter.
 
+`Rect` stores a pixel size, not the right and bottom coordinates. Zero clip width in `Restore` means full canvas. Create `Painter` only after `gfx_begin` succeeds.
+
 ## Panels, text & images
 
-<Api names="Painter.fill Painter.outline Painter.panel Painter.label ui.Image Painter.image Painter.icon" />
+<Api names="Painter.fill Painter.outline Painter.panel ui.Text Painter.label ui.Image Painter.image ui.Icon Painter.icon" />
 
 `Text::Title` uses the main font only on Color. Negative color selects the theme default. `image` chooses the sprite for the current display and centers frame 0, clipping without scaling. A missing variant draws nothing. Fixed 7×7 icons: `Arrow`, `Check`, `Cross`, `Heart`, `Bag` and `Gear` in `Icon`.
+
+`label` clips to its rectangle instead of wrapping. Insert `\n` for a line break. `Text::Title` does not change the rectangle size. [Prepare both image variants](../ui/#one-image-two-layouts).
 
 ## Painter controls
 
@@ -35,12 +41,16 @@ These draw only. The meter clamps to maximum; zero maximum gives an empty bar. T
 
 Read the existing frame snapshot. `press` tests an edge; `axis` combines edges and repeats, returning −1, 0 or 1. Call `enter` on a screen transition; `update` filters held opening buttons until release, not HOME.
 
+Pass the original button snapshot to `enter`, not the filtered one. The gate changes an `Input` value, not the OS input state.
+
 ## Lists & confirmation
 
-<Api names="ui.Entry ui.Event ListState.sync ListState.update ListState.draw" />
+<Api names="ui.Entry ui.Action ui.Event ListState.sync ListState.update ListState.draw" />
 
 `visible` is a row count, `row_h` a pixel height. Disabled rows are skipped. With no selectable row focus is −1. `Action` is `None`, `Focus`, `Activate` or `Cancel`. B cancels before A activates.
 
 <Api names="Toggle.update Steps.update Confirm.reset Confirm.update Confirm.draw" />
 
 `Toggle` switches on A. `Steps` responds to left/right within 0…`maximum`. Their updates report a change. `Confirm` starts on cancel; right selects yes, A confirms the selected choice, B cancels. Reset before reuse.
+
+`Focus` signals navigation, not activation. `top` is the index of the first visible row. `sync` repairs invalid focus after an entry change and keeps it in view. Use the [save API](../sdk-ref-storage/) to persist values.
