@@ -5,13 +5,13 @@ description: "Animation, collision sweeps, camera and draw order"
 
 import Api from '../../components/Api.astro';
 
-[API index](../sdk-reference/) · [Guide](../graphics/) · SDK **0.1.2** · `<arclet/arclet_2d.h>`
+[API index](../sdk-reference/) · [Guide](../2d/) · SDK **0.1.2** · `<arclet/arclet_2d.h>`
 
 Namespace `arc::d2`. These helpers use the existing canvas and do not allocate a second one.
 
 ## Collision queries
 
-<Api names="d2.Rect d2.contacts d2.grounded" />
+<Api names="d2.Rect d2.Contact d2.contacts d2.grounded" />
 
 World pixels, excluding right and bottom edges. Start inside the map in free space. `solid(id)` decides which tiles block motion; `ARC_NO_COLOR` never reaches it. World edges are solid; a corner alone offers no support. The returned mask combines `ContactLeft`, `ContactRight`, `ContactCeiling` and `ContactFloor`. An invalid body yields 0 or false.
 
@@ -36,3 +36,5 @@ Use one `Motion` per body. Velocity is pixels per second. Elapsed time is millis
 <Api names="d2.follow Camera.apply d2.ActorSprite d2.drawActors" />
 
 `follow` clamps the centered camera to the map. `apply` sets the offset. `drawActors` sorts the caller's array in place by ascending depth, preserving ties. Null sprites are skipped. Restore `arc::camera(0, 0)` before HUD sprites.
+
+Example: [stop at a wall and follow the player](../2d-world/).

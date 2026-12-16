@@ -1,17 +1,17 @@
 ---
-title: "Jet · Animation & effects"
+title: "3D · Animation & effects"
 description: "Keyframes, skinning, shadows and scratch buffers"
 ---
 
 import Api from '../../components/Api.astro';
 
-[API index](../sdk-reference/) · [Guide](../graphics/) · SDK **0.1.2** · `<arclet/jet.h>`
+[API index](../sdk-reference/) · [Guide](../3d/) · SDK **0.1.2** · `<arclet/jet.h>`
 
-[Jet View](../sdk-ref-jet/) · `arc::jet`
+[3D · View](../sdk-ref-jet/) · `arc::jet`
 
 ## Animation
 
-<Api names="jet.Keyframe jet.samplePose" />
+<Api names="jet.Keyframe jet.Playback jet.samplePose" />
 
 Keys must start at tick 0 and increase strictly. `Playback::Once` or `Playback::Loop` controls repetition. Read the output pose only after success.
 
@@ -31,6 +31,8 @@ Supply sorting space in faces, not bytes. Check results before proceeding to eff
 
 ## Effects
 
-<Api names="jet.EffectBuffer View.effect" />
+<Api names="jet.Effect jet.EffectBuffer View.effect" />
 
 Run before `blit`. `Scanlines`, `Cel` and `Pixelate` need no full-frame scratch. `Chromatic`, `Antialias`, `Bloom` and `Motion` need 19,200 RGB565 pixels (38,400 bytes). Motion retains history; reset `hasHistory` on buffer reuse.
+
+Example: [rotate a model and choose a pass order](../3d-scene/).

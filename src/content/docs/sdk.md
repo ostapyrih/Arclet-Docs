@@ -63,7 +63,7 @@ The first build creates a developer key in `$ARCLET_HOME/keys` (default `~/.arcl
 | `requires`, `uses` | Both take `buttons`, `features`, and a count of analog `axes`. Put necessities in `requires` and offer fallbacks for `uses`. |
 | `ram`, `ram_wanted` | Minimum and preferred game heap in bytes. Preferred must not be smaller. Task stack, code/data and system overhead are separate. |
 | `min_system` | Optional higher OS requirement. The builder derives a conservative floor of 0.1.36 for the current SDK. This field cannot lower it or change the ABI. |
-| `jet` | Set to `true` to link Jet into a native game, not into the OS. |
+| `jet` | Set to `true` to link the [3D renderer](../3d/) into a native game, not into the OS. |
 
 For a game that needs D-pad/A/B but can run silently, add these fields to the starter manifest:
 
@@ -74,4 +74,4 @@ For a game that needs D-pad/A/B but can run silently, add these fields to the st
 
 `dpad` expands to four directions. The starter already uses these controls. Read actual hardware via `caps()` at runtime and keep the game playable with optional features absent. Do not copy Store media or descriptions into compatibility fields. [Build metadata and Store review](../publish/).
 
-**Next:** [Native lifecycle and API](../sdk-api/) · [Asset pipeline](../sdk-assets/) · [2D and Jet](../graphics/) · [Game UI](../ui/)
+**Next:** [Native lifecycle and API](../sdk-api/) · [Asset pipeline](../sdk-assets/) · [2D](../2d/) · [3D](../3d/) · [Game UI](../ui/)

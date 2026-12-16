@@ -54,7 +54,7 @@ arclet sim counter --display mono --buttons core --frames 60
 |---|---|
 | Time | `arc::frameRate(fps)` sets the target, not a measured FPS. `millis()` and `micros()` measure elapsed time. |
 | Input | `held` is continuous; `pressed` and `released` are edges. For menu repeat configure `set_repeat`, then use `arc::repeat`. Use `caps()->buttons` and `caps()->axes` before relying on optional controls. `stick` returns signed axis values. |
-| Drawing | Check `gfx_begin` for failure. Use `arc::width()` and `arc::height()` instead of panel resolution; call `arc::endFrame()` once. See [graphics](../graphics/). |
+| Drawing | Check `gfx_begin` for failure. Use `arc::width()` and `arc::height()` instead of panel resolution; call `arc::endFrame()` once. See [2D](../2d/) or [3D](../3d/). |
 | Text | `arc::font(ARC_FONT_MAIN)` sets a built-in font. `arc::text` draws UTF-8; `text_width` measures it; `text_box` wraps to a width. `arc::tr` reads a generated string with English fallback. |
 | Sound | `arc::note(channel, wave, hz, volume, ms)` uses volume 0–15. Channel 0 works on a one-voice piezo; test the actual mixer capability before layering voices. |
 | Saves | Check `ARC_CAP_NAMED_SAVES`. Small records use `saveRead`/`saveWrite`. For larger saves, declare total bytes with `named_save_begin`, append chunks, and finish with 1 to commit or 0 to abort. Keep a versioned save layout of fixed-width data, not raw pointers. |

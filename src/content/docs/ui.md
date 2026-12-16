@@ -67,4 +67,4 @@ A selects; B exits; Up/Down skip disabled rows. For nested panels, use `InputGat
 
 For an image entry named `pilot`, include `assets.h` and call `ui.image({8, 8, 40, 32}, pilot)` with the painter. The image is centered and clipped. Add Mono artwork with `mono_file` when the high-contrast shapes matter. Otherwise adjust `mono_threshold` or use ordered `mono_dither` for textures. 4-bpp art takes roughly `ceil(width / 2) * height` bytes per variant plus metadata; both variants are in the package. Mono is always 4 bpp. UI reserves index 15 (4 bpp) or 255 (8 bpp) for image transparency. No PNG decoder runs on the console.
 
-Use [assets](../sdk-assets/) for other files and [graphics](../graphics/) to draw the world beneath the UI.
+Use [assets](../sdk-assets/) for other files and [2D](../2d/) or [3D](../3d/) to draw the world beneath the UI.

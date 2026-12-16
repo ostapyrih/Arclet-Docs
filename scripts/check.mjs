@@ -8,7 +8,17 @@ const { declarations } = JSON.parse(readFileSync('src/data/sdk.json', 'utf8'));
 const expected = Object.keys(declarations).sort();
 const coverage = { en: [], uk: [] };
 const indexed = { en: [], uk: [] };
-const sdkPages = new Set(['sdk', 'sdk-api', 'sdk-assets', 'graphics', 'ui', 'studio']);
+const sdkPages = new Set(['sdk', 'sdk-api', 'sdk-assets', 'graphics', '2d', '2d-world', '3d', '3d-scene', 'ui', 'studio']);
+const graphicsAnchors = {
+  en: ['2d-on-both-screens', 'a-2d-frame-in-order', 'opt-into-jet', 'a-minimal-jet-scene'],
+  uk: ['2d-на-обох-екранах', 'порядок-кадру-2d', 'як-увімкнути-jet', 'найпростіша-сцена-jet'],
+};
+for (const prefix of ['', 'uk/']) {
+  for (const slug of ['graphics', '2d', '2d-world', '3d', '3d-scene']) {
+    const route = prefix + slug + '/index.html';
+    if (!pages.includes(route)) errors.push('Missing graphics page: ' + route);
+  }
+}
 for (const path of pages) {
   const page = readFileSync(join('dist', path), 'utf8');
   const twin = path.startsWith('uk/') ? path.slice(3) : 'uk/' + path;
@@ -21,6 +31,11 @@ for (const path of pages) {
   }
   if (slug === 'sdk-symbols') {
     for (const [, name] of page.matchAll(/href="\.\.\/sdk-ref-[^"]+\/#([^"]+)"/g)) indexed[lang].push(name);
+  }
+  if (slug === 'graphics') {
+    for (const anchor of graphicsAnchors[lang]) {
+      if (!page.includes('id="' + anchor + '"')) errors.push(path + ' → missing legacy #' + anchor);
+    }
   }
   if (slug === 'cli' && !page.includes('id="sim"')) errors.push(path + ' → missing legacy #sim');
   for (const [, ref] of page.matchAll(/\s(?:href|src)="([^"]+)"/g)) {

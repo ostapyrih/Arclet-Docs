@@ -1,11 +1,11 @@
 ---
-title: "Jet · Рендеринг"
+title: "3D · Рендеринг"
 description: "View, геометрія сцени, матеріали та проходи рендерингу"
 ---
 
 import Api from '../../../components/Api.astro';
 
-[Покажчик API](../sdk-reference/) · [Інструкція](../graphics/) · SDK **0.1.2** · `<arclet/jet.h>`
+[Покажчик API](../sdk-reference/) · [Інструкція](../3d/) · SDK **0.1.2** · `<arclet/jet.h>`
 
 Простір імен `arc::jet`, нативна гра з `"jet": true` у `game.json`. Полотно Color належить одному некопійованому `View` у задачі гри. Рендерера Mono немає.
 
@@ -17,18 +17,20 @@ import Api from '../../../components/Api.astro';
 
 ## Геометрія
 
-<Api names="jet.Point jet.Pose jet.Vertex View.triangle View.quad View.face" />
+<Api names="jet.Point jet.Pose jet.Camera jet.Vertex View.triangle View.quad View.face" />
 
 X вправо, Y вгору, Z вперед. Примітиви задаються в координатах камери. Кути у градусах зі знаком. Текстурні координати 0…1024 відповідають одному повтору від лівого верхнього кута. Нульові нормалі вершин замінюються нормаллю грані.
 
 ## Матеріали
 
-<Api names="jet.Texture jet.Material jet.Light" />
+<Api names="jet.Filter jet.Address jet.Texture jet.Shading jet.Blend jet.Cull jet.Material jet.Light" />
 
 Текстура замінює колір. `count` — кількість **пікселів** RGB565, записаних рядками. Для прозорого кольору потрібен Nearest. Затінення: `Legacy` (lit вибирає Flat), `Unlit`, `Flat`, `Gouraud` чи `Phong`. Змішування: `Alpha` або `Additive`. Від’ємний depthBias наближає грань.
 
 ## Сцена й проходи
 
-<Api names="jet.Face jet.Mesh jet.Instance jet.Scene View.render" />
+<Api names="jet.Face jet.Mesh jet.Instance jet.Scene jet.Pass View.render" />
 
-`Camera` — інша назва `Pose`. Кількості мають відповідати довжинам масивів. Дані сцени потрібні протягом виклику. Навіть за false коректні грані можуть бути намальовані. Проходи: `All`, `Opaque`, `Translucent`. Для тіней між непрозорим і напівпрозорим проходами дивись [ефекти Jet](../sdk-ref-jet-effects/).
+`Camera` — інша назва `Pose`. Кількості мають відповідати довжинам масивів. Дані сцени потрібні протягом виклику. Навіть за false коректні грані можуть бути намальовані. Проходи: `All`, `Opaque`, `Translucent`. Для тіней між непрозорим і напівпрозорим проходами дивись [ефекти 3D](../sdk-ref-jet-effects/).
+
+Приклад: [екземпляр моделі й порядок проходів](../3d-scene/).

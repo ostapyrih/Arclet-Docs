@@ -5,13 +5,13 @@ description: "Анімація, перевірка зіткнень, камер�
 
 import Api from '../../../components/Api.astro';
 
-[Покажчик API](../sdk-reference/) · [Інструкція](../graphics/) · SDK **0.1.2** · `<arclet/arclet_2d.h>`
+[Покажчик API](../sdk-reference/) · [Інструкція](../2d/) · SDK **0.1.2** · `<arclet/arclet_2d.h>`
 
 Простір імен `arc::d2`. Функції використовують поточне полотно, не виділяючи другого.
 
 ## Перевірка зіткнень
 
-<Api names="d2.Rect d2.contacts d2.grounded" />
+<Api names="d2.Rect d2.Contact d2.contacts d2.grounded" />
 
 Координати у пікселях світу без правого й нижнього країв. Починай на вільній ділянці карти. `solid(id)` визначає непрохідні плитки, `ARC_NO_COLOR` пропускається. Краї світу тверді, дотик кутом не є опорою. Маска поєднує `ContactLeft`, `ContactRight`, `ContactCeiling` та `ContactFloor`. Некоректне тіло дає 0 або false.
 
@@ -36,3 +36,5 @@ import Api from '../../../components/Api.astro';
 <Api names="d2.follow Camera.apply d2.ActorSprite d2.drawActors" />
 
 `follow` центрує камеру в межах карти. `apply` застосовує зміщення. `drawActors` сортує переданий масив на місці за зростанням глибини, зберігаючи порядок рівних значень. Нульові спрайти пропускаються. Перед спрайтами HUD поверни `arc::camera(0, 0)`.
+
+Приклад: [зіткнення зі стіною й камера](../2d-world/).
