@@ -15,8 +15,9 @@ export default defineConfig({
     locales: { root: { label: 'English', lang: 'en' }, uk: { label: 'Українська', lang: 'uk' } },
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/ostapyrih/Arclet-Docs' }],
     sidebar: [
-      group('Start here', 'Перші кроки', 'start', 'cli', 'versions'),
-      group('Game SDK', 'Розробка ігор', 'sdk', 'graphics', 'ui'),
+      group('Start here', 'Перші кроки', 'start', 'versions'),
+      group('Command line', 'Командний рядок', 'cli'),
+      group('Game SDK', 'Розробка ігор', 'sdk', 'sdk-api', 'sdk-assets', 'graphics', 'ui'),
       group('Test & ship', 'Перевірка й реліз', 'studio', 'publish', 'help'),
     ],
   })],

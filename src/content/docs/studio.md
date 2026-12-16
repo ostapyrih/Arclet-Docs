@@ -14,7 +14,7 @@ printf '30 A+RIGHT\n45 -\n' > run.txt
 arclet sim jumper --display color --frames 90 --input run.txt --snap 30,90 --out replay
 ```
 
-Virtual time is not a hardware FPS measurement. For interactive controls and audio install SDL2 and add `--window`. [Simulator options](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.3/sdk/docs/en/simulator.md).
+Virtual time is not a hardware FPS measurement. For interactive controls and audio install SDL2 and add `--window`. [Simulator options](../cli/#sim).
 
 ## QEMU: load the actual package
 

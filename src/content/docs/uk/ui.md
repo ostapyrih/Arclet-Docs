@@ -26,4 +26,43 @@ arclet sim "$SDK/examples/ui-kit" --display color --frames 90
 
 Додай елемент до `assets.json` зі своїми файлами. `contain` додає поля, `cover` обрізає, `stretch` змінює пропорції. Перетворення відбувається під час збірки. Віджет центрує й обрізає готовий спрайт, не масштабує його в кадрі.
 
-[Game UI · SDK](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.3/sdk/docs/uk/game-ui.md)
+## Повний приклад панелі зі списком
+
+Візьми [стартову гру](../start/) як основу проєкту й заміни `main.cpp`. Керування та стан меню належать грі. Зберігай стан між кадрами й обирай дію за активним рядком, а не за першим доступним.
+
+```cpp
+#include <arclet/arclet.h>
+#include <arclet/ui.h>
+
+extern "C" int game_main(const SystemApi *sys) {
+  using namespace arc::ui;
+  const bool mono = sys->display_class() == ARC_DISPLAY_MONO;
+  if (sys->gfx_begin(mono ? ARC_GFX_MONO : ARC_GFX_COLOR16) < 0) return 1;
+  constexpr Entry rows[] = {{"Play"}, {"Locked", false}, {"Exit"}};
+  ListState menu;
+  bool played = false;
+  while (arc::running()) {
+    arc::nextFrame();
+    const auto event = menu.update(rows, 3, 3, Input::read(*sys));
+    if (event.action == Action::Cancel ||
+        (event.action == Action::Activate && event.index == 2)) break;
+    if (event.action == Action::Activate && event.index == 0) played = true;
+    arc::clear(0);
+    {
+      const int width = arc::width();
+      Painter ui(*sys);
+      ui.panel({4,4,width-8,56});
+      menu.draw(ui, {8,9,width-16,30}, rows, 3, 10);
+      ui.softkeys({8,45,width-16,10}, played ? "Played" : "A Select", "B Exit");
+    }
+    arc::endFrame();
+  }
+  return 0;
+}
+```
+
+A вибирає пункт, B виходить, Up/Down пропускають недоступні рядки. Для вкладених панелей використовуй `InputGate` під час переходу, щоб натискання відкриття не активувало перший елемент. `Confirm` починає зі скасування; перед повторним відкриттям скинь стан. Малювання панелі не показує кадр. Обмеж область життя `Painter`, щоб відновити камеру, відсікання й шрифт (передай стан явно, якщо типові значення не підходять).
+
+Для ресурсу `pilot` підключи `assets.h` і виклич `ui.image({8, 8, 40, 32}, pilot)` через painter. Зображення центрується й обрізається. Якщо потрібен особливий силует у високому контрасті, додай `mono_file`. Інакше налаштуй `mono_threshold` або застосуй впорядкований `mono_dither` до текстури. Варіант 4 bpp займає приблизно `ceil(width / 2) * height` байтів плюс метадані. Обидва варіанти входять у пакет. Mono завжди 4 bpp. Для прозорості UI резервує індекс 15 (4 bpp) або 255 (8 bpp). Консоль не декодує PNG.
+
+Інші файли описано в [ресурсах](../sdk-assets/), а малювання світу під UI — у [графіці](../graphics/).

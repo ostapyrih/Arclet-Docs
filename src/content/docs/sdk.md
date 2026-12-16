@@ -1,5 +1,5 @@
 ---
-title: "Game API & assets"
+title: "SDK overview and manifest"
 description: "Edit the manifest, frame loop, inputs and assets."
 ---
 
@@ -52,4 +52,24 @@ The starter’s `assets.json` describes a PNG sprite sheet, localized strings an
 
 The first build creates a developer key in `$ARCLET_HOME/keys` (default `~/.arclet/keys`). Keep a private backup. Set `ARCLET_SIGN_KEY` to a trusted existing key if needed. Never commit keys or build output. A developer signature does not authorize public distribution.
 
-[SystemApi](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.3/engine/include/arclet/system_api.h) · [API](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.3/sdk/docs/en/api.md) · [Assets](https://github.com/ostapyrih/Arclet-SDK/blob/v0.1.3/sdk/docs/en/assets.md)
+## Manifest and compatibility
+
+| Field | What to set |
+|---|---|
+| `id`, `version`, `name` | Keep the ID unchanged across releases; increment version when uploading a new build. Give the name in English and optionally Ukrainian. |
+| `type`, `sdk`, `display` | Use `native` for this tutorial, pin SDK `0.1.2` explicitly and declare only the displays you test. |
+| `requires`, `uses` | Both take `buttons`, `features`, and a count of analog `axes`. Put necessities in `requires` and offer fallbacks for `uses`. |
+| `ram`, `ram_wanted` | Minimum and preferred game heap in bytes. Preferred must not be smaller. Task stack, code/data and system overhead are separate. |
+| `min_system` | Optional higher OS requirement. The builder derives a conservative floor of 0.1.36 for the current SDK. This field cannot lower it or change the ABI. |
+| `jet` | Set to `true` to link Jet into a native game, not into the OS. |
+
+For a game that needs D-pad/A/B but can run silently, add these fields to the starter manifest:
+
+```json
+"requires": {"buttons": ["dpad", "a", "b"]},
+"uses": {"features": ["audio"]}
+```
+
+`dpad` expands to four directions. The starter already uses these controls. Read actual hardware via `caps()` at runtime and keep the game playable with optional features absent. Do not copy Store media or descriptions into compatibility fields. [Build metadata and Store review](../publish/).
+
+**Next:** [Native lifecycle and API](../sdk-api/) · [Asset pipeline](../sdk-assets/) · [2D and Jet](../graphics/) · [Game UI](../ui/)

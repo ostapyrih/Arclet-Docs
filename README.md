@@ -8,7 +8,7 @@ One documentation site for developers building games for Arclet handhelds. The q
 
 Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` and open the URL with the **/Arclet-Docs/** base. Run `npm run build` for static output, Pagefind search and link, fragment and locale checks. Inspect the result with `npm run preview`.
 
-Edit both `src/content/docs/` (English) and its `uk/` counterpart. Keep paths paired and update the sidebar in `astro.config.mjs`. Prefer tagged upstream references for stable features and explicit pinned commits for previews. Check the version matrix, release assets, digests and generated starter after each tool release. Do not copy upstream READMEs into the site.
+Edit both `src/content/docs/` (English) and its `uk/` counterpart. Keep paths paired and update the sidebar in `astro.config.mjs`. Keep the CLI and SDK references usable on this site without sending readers to repository READMEs. Derive CLI syntax from the published executable's `--help` and derive SDK behavior from the released payload headers, schemas and examples. Link to GitHub for downloads and release notes; keep the instructions and working examples here. Check the version matrix, release assets, digests and generated starter after each tool release.
 
 ## Verification and deployment
 
