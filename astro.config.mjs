@@ -21,7 +21,7 @@ export default defineConfig({
         group('Command reference', 'Довідник команд', 'cli-ref-sdk', 'cli-ref-project',
           'cli-ref-sim', 'cli-ref-run', 'cli-ref-console', 'cli-ref-online', 'cli-ref-environment')),
       group('Game SDK', 'Ігровий SDK',
-        group('Guides', 'Інструкції', 'sdk', 'sdk-api', 'sdk-assets'),
+        group('Guides', 'Інструкції', 'sdk', 'sdk-api', 'sdk-assets', 'cloud-database'),
         group('2D', '2D', '2d', '2d-world', 'sdk-ref-graphics', 'sdk-ref-2d'),
         group('3D', '3D', '3d', '3d-scene', 'sdk-ref-jet', 'sdk-ref-jet-effects'),
         group('Game UI', 'Game UI', 'ui', 'ui-settings', 'sdk-ref-ui'),

@@ -18,11 +18,11 @@ A directory upload rebuilds. To send the exact reviewed artifact instead, use `a
 
 Build details show **System version**, **SDK version**, **Display**, **Required capabilities** and **Optional capabilities**. Use `requires` for hardware or features the game needs, and `uses` for enhancements it can run without. The native ABI is a separate firmware contract.
 
-The server checks compatibility metadata before saving a new upload. For new uploads, run `arclet sdk install 0.1.3`, set `"sdk": "0.1.3"` in `game.json`, then build and upload the new package. The SDK computes the OS floor; [`min_system`](../versions/) can only raise it. This does not change existing signed builds or published listings.
+The server checks compatibility metadata before saving a new upload. For new uploads, run `arclet sdk install 0.1.6`, set `"sdk": "0.1.6"` in `game.json`, then build and upload the new package. The SDK computes the OS floor; [`min_system`](../versions/) can only raise it. This does not change existing signed builds or published listings.
 
 ## 2. Test and prepare the listing
 
-Invite players under **Testers** for private builds. For a one-time offline **Test build** on your own console, use only trusted native code up to 2 MiB. Compare the first 12 SHA-512 characters and confirm within 30 minutes. Saves are temporary. Test online games against a separate Development installation.
+Invite players under **Testers** for private builds. For a one-time offline **Test build** on your own console, use only trusted native code up to 2 MiB. Compare the first 12 SHA-512 characters and confirm within 30 minutes. Saves are temporary. For a live Cloud Database test, launch the signed build through Testers.
 
 In **Store listing**, fill in the English title and description. Ukrainian is optional. Choose a category, add 2–6 distinct gameplay screenshots, then save. Use PNG/JPEG up to 1 MiB per file. Check the square icon and wide cover separately.
 
@@ -33,3 +33,5 @@ In **Store listing**, fill in the English title and description. Ukrainian is op
 **Published game, text or media only:** save actual differences under **Store listing** and select **Submit listing for review**. No new build is necessary. A reviewer publishes the approved listing separately. If no changes are saved or a review is open, do not upload another binary to force submission.
 
 After launch, inspect **Analytics** for downloads and activity. Use **Services** for online configuration and usage.
+
+[Cloud Database: setup, environments and a console write/read test](../cloud-database/).

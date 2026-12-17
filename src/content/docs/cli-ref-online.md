@@ -23,8 +23,10 @@ Use 1–32 unique names (case-insensitive), each 3–20 ASCII letters, digits or
 
 `--players` defaults to 2. Use a numeric ID with `--server`.
 
-## Network and saves
+## Network conditions and Save Backups
 
-`--lag MS`, `--loss PERCENT`, `--cut SECONDS` simulate network conditions; `--stats` reports link stats. `--cloud` syncs saves, even for offline games, and may upload changed saves after a successful run. Use test accounts and saves.
+`--lag MS`, `--loss PERCENT`, `--cut SECONDS` simulate network conditions; `--stats` reports link stats. `--cloud` syncs OS Save Backups, even for offline games, and may upload changed saves after a successful run. This does not enable Cloud Data or grant access to Database or File Storage. Use test accounts and saves.
 
 Inbound UDP delay: 0–5000 ms. Loss: 0–100%. Disconnect after 0–86400 seconds. All three default to 0 (off).
+
+[Cloud Database: setup, environments and a console write/read test](../cloud-database/).
