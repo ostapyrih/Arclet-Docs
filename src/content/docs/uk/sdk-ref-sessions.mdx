@@ -1,6 +1,6 @@
 ---
 title: "Сесії та світи"
-description: "Запити кімнат, сервіси даних і знімки світу"
+description: "Запити кімнат, WASM RPC і знімки світу"
 ---
 
 import Api from '../../../components/Api.astro';
@@ -25,9 +25,11 @@ import Api from '../../../components/Api.astro';
 
 ## arc::Services
 
-<Api names="Services.read Services.write Services.erase Services.list Services.rpc Services.value" />
+<Api names="Services.rpc Services.value" />
 
-`<arclet/services.h>`. Запит спільний із Sessions. Запис приймає до 128 байтів, RPC до 64. Непорожні дані потребують дійсного вказівника. `value()` вказує всередину поточного результату. Скопіюй потрібні байти до наступної відповіді.
+`<arclet/services.h>`. RPC приймає до 64 байтів і використовує ту саму чергу запитів, що й Sessions. Непорожні дані потребують дійсного вказівника. `value()` вказує всередину поточного результату. Скопіюй потрібні байти до наступної відповіді.
+
+Старий API записів гри більше не працює на сервері. Cloud Data Database — окремий сервіс. Він доступний лише там, де його явно ввімкнули в Development, і тільки для авторизованих приватних тестових збірок. Клієнта в ігровому SDK ще немає. Системні резервні копії сейвів не змінюються.
 
 ## arc::World
 

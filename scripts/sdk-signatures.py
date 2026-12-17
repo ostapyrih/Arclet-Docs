@@ -89,6 +89,10 @@ def extract(archive):
         for match in re.finditer(r"^enum (?:class )?(\w+)(?:\s*:[^{}]*)?\s*\{[^{}]*\};", source, re.M):
             entries[prefix + "." + match[1]] = match[0]
     entries["jet.Camera"] = re.search(r"^using Camera = Pose;", header("jet"), re.M)[0]
+    # The archive is immutable, but the live reference should not teach
+    # removed network operations or expose them through the symbol index.
+    for retired in ("read", "write", "erase", "list"):
+        entries.pop(f"Services.{retired}", None)
     return entries
 
 
