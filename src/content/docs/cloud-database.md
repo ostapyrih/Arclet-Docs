@@ -7,7 +7,7 @@ Cloud Database stores JSON objects addressed by collection and key. A key belong
 
 ## Run the SDK example in Testers
 
-Use **game SDK 0.1.6**, **CLI 0.1.5** and **Arclet OS 0.1.44** for this walkthrough. A compatible build report alone does not prove that the game has access to a collection.
+Use **game SDK 0.1.6**, **CLI 0.1.5** and **Arclet OS 0.1.45** for this walkthrough. A compatible build report alone does not prove that the game has access to a collection.
 
 1. In [Developer Console](https://arclet.ostapyrih.com/developer/), open your project → **Services → Cloud Data**. Select **Testers**, enable Database and create a private collection named `diagnostics`. Use a console connected to Wi-Fi with its active profile linked to Arclet ID.
 2. With the [native toolchain installed](../start/), copy the example to your own working directory:
@@ -30,11 +30,21 @@ Use **game SDK 0.1.6**, **CLI 0.1.5** and **Arclet OS 0.1.44** for this walkthro
 
 | Launch | Database behavior |
 |---|---|
-| Development / local simulator | An ordinary local build has no signed Testers job or Store publication. Studio’s host simulator does not connect the game to live Cloud Database in this release. `--development` for multiplayer is not a Database grant. Use Testers for the hardware walkthrough above. |
+| USB development session | A local game started over the one-boot USB flag on supported standard firmware uses Development after the server verifies the exact uploaded build and linked project owner. The Studio host simulator stays offline for Database. The multiplayer `--development` flag does not affect Database. |
 | Testers | A signed build launched for an assigned Testers job uses the private Testers environment. Enable the collection here even if Production is already configured. |
 | Store / Production | A matching published, Store-signed package uses Production. Enable Database and create its collection separately. Testers documents are not promoted to Store; a failed check never falls back to another environment. |
 
 The OS and Arclet Network resolve the environment from the launch. No game-side mode switch, embedded credential or second server is required.
+
+## Test a local build in Development
+
+Development is available on projects enrolled for Cloud Database. Open **Services → Cloud Data → Development**, enable Database and create the `diagnostics` collection there. Link the console’s active Arclet ID profile to the project owner. Build the example above and upload the exact `.arc` to **Builds**. Run those same bytes on a physical console running standard Arclet OS 0.1.46 or later. The USB runner from the matching Arclet OS checkout resets the console and sends `--arclet-dev` automatically:
+
+```sh
+./arclet run /path/to/database-demo.arc --port /dev/cu.usbserial-0001
+```
+
+Use your own port from `./arclet run --devices`. The runner supplies your usual public developer key for this launch only; for a different key, use `--local-key /path/to/key.pub`. The game runs once without replacing an installed Store package or its saves. A verified Store-signed package still uses Production. Press **A**; **Database OK** confirms a round trip in Development. Check the document count under Development, not Testers or Store.
 
 ## Use it in your game
 
