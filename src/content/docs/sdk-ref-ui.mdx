@@ -6,14 +6,15 @@ sidebar:
 ---
 
 import Api from '../../components/Api.astro';
+import { sdk } from '../../data/sdk.json';
 
-[API index](../sdk-reference/) · [Guide](../ui/) · [Focus and settings](../ui-settings/) · SDK **0.1.2** · `<arclet/ui.h>`
+[API index](../sdk-reference/) · [Guide](../ui/) · [Focus and settings](../ui-settings/) · SDK **{sdk}** · `<arclet/game_ui.h>`
 
-Namespace `arc::ui`. Draw calls are immediate. Keep state objects between frames, not the painter.
+Namespace `arc::game_ui`. Draw calls are immediate. Keep state objects between frames, not the painter.
 
 ## Layout & theme
 
-<Api names="ui.Rect ui.min ui.max ui.intersect ui.inset ui.Theme ui.Restore" />
+<Api names="game_ui.Rect game_ui.min game_ui.max game_ui.intersect game_ui.inset game_ui.Theme game_ui.Restore" />
 
 <Api names="Painter.Painter Painter.screen Painter.mono Painter.theme" />
 
@@ -23,7 +24,7 @@ Construct `Painter` after world drawing. It sets camera zero, full clip and smal
 
 ## Panels, text & images
 
-<Api names="Painter.fill Painter.outline Painter.panel ui.Text Painter.label ui.Image Painter.image ui.Icon Painter.icon" />
+<Api names="Painter.fill Painter.outline Painter.panel game_ui.Text Painter.label game_ui.Image Painter.image game_ui.Icon Painter.icon" />
 
 `Text::Title` uses the main font only on Color. Negative color selects the theme default. `image` chooses the sprite for the current display and centers frame 0, clipping without scaling. A missing variant draws nothing. Fixed 7×7 icons: `Arrow`, `Check`, `Cross`, `Heart`, `Bag` and `Gear` in `Icon`.
 
@@ -45,7 +46,7 @@ Pass the original button snapshot to `enter`, not the filtered one. The gate cha
 
 ## Lists & confirmation
 
-<Api names="ui.Entry ui.Action ui.Event ListState.sync ListState.update ListState.draw" />
+<Api names="game_ui.Entry game_ui.Action game_ui.Event ListState.sync ListState.update ListState.draw" />
 
 `visible` is a row count, `row_h` a pixel height. Disabled rows are skipped. With no selectable row focus is −1. `Action` is `None`, `Focus`, `Activate` or `Cancel`. B cancels before A activates.
 

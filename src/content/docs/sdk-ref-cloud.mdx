@@ -1,0 +1,31 @@
+---
+title: "Cloud Database & Files"
+description: "Per-player JSON documents and files with revision checks"
+---
+
+import Api from '../../components/Api.astro';
+import { sdk } from '../../data/sdk.json';
+
+[API index](../sdk-reference/) · [Database guide](../cloud-database/) · [Files guide](../cloud-files/) · SDK **{sdk}** · `<arclet/database.h>` · `<arclet/files.h>`
+
+Both clients run in the game task and send one request at a time. The OS adds the player, project and environment; a game never names an account or a server. Enable the service and create the collection in Developer Console before testing.
+
+## arc::Database
+
+<Api names="Database.available Database.busy Database.get Database.put Database.erase Database.poll Database.read Database.cancel" />
+
+Declare the `cloud-database` feature; Arclet OS 0.1.43 or newer. `available()` checks `ARC_CAP_CLOUD_DATABASE`; when false, no request is sent. `get`, `put` and `erase` return **0 when the request started**, or a local error: `ARC_DATABASE_UNAVAILABLE` (−100), `ARC_DATABASE_BUSY` (−99), `ARC_DATABASE_INVALID` (−98), `ARC_DATABASE_NO_MEMORY` (−97), `ARC_DATABASE_OFFLINE` (−96), `ARC_DATABASE_CANCELLED` (−95), `ARC_DATABASE_PROTOCOL` (−94).
+
+`put` takes a JSON **object** of 2–4,096 bytes (`ARC_DATABASE_MAX_JSON`) and a nonzero `schema`. Pass revision 0 to create a document, otherwise the exact revision from the last read or write. `erase` needs both the schema and the revision. Collection names and keys are 1–48 ASCII letters, digits, hyphens or underscores.
+
+Call `poll` once per frame (`ARC_DATABASE_INVALID` when nothing is pending): 0 is pending, 200 a read, 204 a completed write or delete, any other positive value the HTTP status (404 missing, 409 revision changed, 403 not allowed, 413 too large, 429 quota). After 200, call `read(buffer, capacity)` until `busy()` is false; each call returns the bytes copied, up to `ARC_LOCAL_MAX` (230). `cancel` drops the wait locally; a write the server already committed stays.
+
+<Api names="ArcDatabaseResult" />
+
+`revision` and `schema` describe the stored document after a read or write; `length` is the JSON size of a read. A delete returns zeros.
+
+## arc::Files
+
+<Api names="Files.available Files.busy Files.get Files.put Files.erase Files.poll Files.read Files.cancel" />
+
+Declare the `cloud-files` feature; game SDK 0.1.7 and Arclet OS 0.1.48 or newer. The calls, return values and revision rules are those of `arc::Database`, with three differences: `available()` checks `ARC_CAP_CLOUD_FILES`, `put` takes any 1–4,096 bytes (`ARC_FILES_MAX_BYTES`), and the result type `ArcFilesResult` is the same structure as `ArcDatabaseResult`. Files and Database collections are separate.

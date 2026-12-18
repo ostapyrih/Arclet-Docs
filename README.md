@@ -22,13 +22,13 @@ Use the CLI and SDK guide sections for end-to-end tasks. Keep flags, types, retu
 
 SDK reference pages use `<Api names="…"/>` in MDX. Each key resolves to one declaration group in `src/data/sdk.json`; an overload set shares a key. The A–Z index links to those groups at build time. Normal builds require neither Python nor the SDK. They fail for mismatched, missing or duplicate declaration groups or index links in either locale.
 
-To verify the snapshot, download the **game payload** `arclet-sdk-0.1.2.zip` from the SDK manager v0.1.3 release, then run:
+To verify the snapshot, download the **game payload** `arclet-sdk-0.1.8.zip` from the SDK v0.1.8 release, then run:
 
 ```sh
-python3 scripts/sdk-signatures.py /path/to/arclet-sdk-0.1.2.zip --check
+python3 scripts/sdk-signatures.py /path/to/arclet-sdk-0.1.8.zip --check
 ```
 
-For an SDK update, review the new archive digest, adjust the pin and header selectors in the extractor, run without `--check` and inspect the diff. This is a release-specific extractor, not a general C++ parser. It preserves all SystemApi function slots, the arclet.h wrappers and selected public library declarations. Review behavioral changes separately and update both locales. SDK declarations: see [MIT notice](public/SDK-LICENSE.txt).
+For an SDK update, review the new archive digest, adjust the pin and header selectors in the extractor, run without `--check` and inspect the diff. This is a release-specific extractor, not a general C++ parser. It preserves all SystemApi function slots, the arclet.h wrappers and selected public library declarations. Review behavioral changes separately and update both locales. Reference pages show the snapshot's version from `src/data/sdk.json`; the build warns when it is older than the current SDK in `src/data/versions.json`. SDK declarations: see [MIT notice](public/SDK-LICENSE.txt).
 
 ## Verification and deployment
 

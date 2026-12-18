@@ -10,14 +10,16 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-VERSION = "0.1.2"
-DIGEST = "c5e2218dfdc47319675020da40d8d702ddaa1140bc636c7def8be24db6e645f6"
+VERSION = "0.1.8"
+DIGEST = "cfeebe3969d71825322f8bda063209be473da5ecf8629798c5f39103aa1a49c5"
 OUTPUT = Path(__file__).resolve().parents[1] / "src/data/sdk.json"
 
 
 def extract(archive):
     def header(name, folder="sdk"):
         source = archive.read(f"{folder}/include/arclet/{name}.h").decode()
+        # Usage markers only tag calls for the build report; show plain inline.
+        source = source.replace("ARCLET_INPUT_INLINE", "inline")
         if name == "arclet_2d":
             source = re.sub(r"namespace detail \{.*?\}\s*// namespace detail", "", source, flags=re.S)
         return re.sub(r"/\*[\s\S]*?\*/|//.*", "", source)
@@ -39,6 +41,13 @@ def extract(archive):
             if struct[1] == "SystemApi":
                 continue  # Table members already have individual entries.
             entries[struct[1]] = "\n".join(line.rstrip() for line in struct[0].splitlines())
+    # Results of the Cloud Data, matchmaking and Runtime instance clients.
+    for filename, name in [("database_abi", "ArcDatabaseResult"), ("queue_wire", "ArcQueueResult"),
+                           ("instance_wire", "ArcInstanceResult")]:
+        struct = re.search(r"typedef struct " + name + r" \{[^{}]*\}\s+" + name + ";", header(filename, "engine"))
+        if not struct:
+            raise ValueError(f"Check record {name}")
+        entries[name] = "\n".join(line.rstrip() for line in struct[0].splitlines())
 
     def functions(source, scope="", indent=0):
         # Public functions only, no nested bodies. Keep template parameters,
@@ -63,18 +72,20 @@ def extract(archive):
     d2 = header("arclet_2d")
     functions(d2, "d2.")
     methods(d2, ["Animation", "Camera", "MoveResult", "Motion"])
-    functions(header("ui"), "ui.")
-    methods(header("ui"), ["Painter", "Input", "InputGate", "ListState", "Toggle", "Steps", "Confirm"])
+    functions(header("game_ui"), "game_ui.")
+    methods(header("game_ui"), ["Painter", "Input", "InputGate", "ListState", "Toggle", "Steps", "Confirm"])
     functions(header("jet"), "jet.")
     methods(header("jet"), ["View"])
     for filename, names in [
         ("sessions", ["Sessions"]), ("services", ["Services"]),
         ("netcode", ["NetTransform", "NetVar", "NetObject"]),
+        ("database", ["Database"]), ("files", ["Files"]),
+        ("matchmaking", ["Matchmaking"]), ("runtime_instances", ["RuntimeInstances"]),
     ]:
         methods(header(filename), names)
     for filename, prefix, names in [
         ("arclet_2d", "d2", "Rect ActorSprite"),
-        ("ui", "ui", "Rect Theme Image Restore Entry Event"),
+        ("game_ui", "game_ui", "Rect Theme Image Restore Entry Event"),
         ("jet", "jet", "Point Pose Vertex Texture Material Light Face Mesh Instance Scene Keyframe Bone BoneWeights SkinTransform Skeleton SkinWorkspace TranslucentFace Translucency DirectionalShadow ShadowPlane EffectBuffer"),
         ("sessions", "arc", "SessionOptions"),
     ]:
@@ -84,7 +95,7 @@ def extract(archive):
                 raise ValueError(f"Check record {name}")
             entries[prefix + "." + name] = "\n".join(line.rstrip() for line in record[0].splitlines())
     # Keep enum choices and aliases next to their consuming APIs in the index.
-    for source, prefix in [(d2, "d2"), (header("jet"), "jet"), (header("ui"), "ui")]:
+    for source, prefix in [(d2, "d2"), (header("jet"), "jet"), (header("game_ui"), "game_ui")]:
         for match in re.finditer(r"^enum (?:class )?(\w+)(?:\s*:[^{}]*)?\s*\{[^{}]*\};", source, re.M):
             entries[prefix + "." + match[1]] = match[0]
     entries["jet.Camera"] = re.search(r"^using Camera = Pose;", header("jet"), re.M)[0]

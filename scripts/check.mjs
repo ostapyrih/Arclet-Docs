@@ -75,5 +75,7 @@ for (const lang of ['en', 'uk']) {
   }
 }
 console.log('Verified SDK declaration groups and symbol links per locale:', expected.length);
+const snapshot = JSON.parse(readFileSync('src/data/sdk.json', 'utf8')).sdk;
+if (snapshot !== versions.sdk) console.warn(`SDK reference snapshot ${snapshot} is older than the current SDK ${versions.sdk}: run scripts/sdk-signatures.py`);
 if (!pages.length || errors.length) throw Error([...new Set(errors)].join('\n') || 'No pages');
 console.log('Checked internal links, fragments, assets and locale pairs:', pages.length, 'pages');

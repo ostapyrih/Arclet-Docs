@@ -1,11 +1,12 @@
 ---
 title: "Sessions"
-description: "Session requests, WASM RPC and netcode"
+description: "Session requests, matchmaking, Runtime instances, WASM RPC and netcode"
 ---
 
 import Api from '../../components/Api.astro';
+import { sdk } from '../../data/sdk.json';
 
-[API index](../sdk-reference/) · [Guide](../sdk-api/) · SDK **0.1.2** · `<arclet/sessions.h>`
+[API index](../sdk-reference/) · [Guide](../sdk-api/) · SDK **{sdk}** · `<arclet/sessions.h>`
 
 ## arc::Sessions
 
@@ -23,7 +24,28 @@ Leave space for terminating zero: code 12 bytes, tag/save 24, nick 20. A page ha
 
 `<arclet/services.h>`. RPC accepts up to 64 bytes and shares the pending request with Sessions. Nonempty data requires a valid pointer. `value()` aliases the current result. Copy needed bytes before the next result.
 
-Store durable game state in [Cloud Database](../cloud-database/). Run the live simulation on your game server or in a session.
+Store durable game state in [Cloud Database or Cloud Files](../sdk-ref-cloud/). Run the live simulation on your game server or in a session.
+
+## arc::Matchmaking
+
+<Api names="Matchmaking.busy Matchmaking.join Matchmaking.refresh Matchmaking.cancel Matchmaking.poll ArcQueueResult" />
+
+`<arclet/matchmaking.h>`, Arclet OS 0.1.50 or newer and a Sessions policy in `game.json`. `join` starts a search for this build's queue; `refresh` and `cancel` use the ticket saved in `result`. Each returns true when the request **started**. `poll` returns 0 while pending, 200 when `result` is updated, another HTTP status for errors and −1 with no pending request. `result.state` is `ARC_QUEUE_WAITING`, `ARC_QUEUE_ASSIGNED`, `ARC_QUEUE_CANCELLED`, `ARC_QUEUE_DISABLED`, `ARC_QUEUE_EXPIRED` or `ARC_QUEUE_ENDED`. Call `refresh` about every two seconds while waiting. After assignment, `result.code` is the Session code; reconnect with `Sessions::resume`. [Guide](../matchmaking/).
+
+## arc::RuntimeInstances
+
+<Api names="RuntimeInstances.busy RuntimeInstances.prepare RuntimeInstances.join RuntimeInstances.transfer RuntimeInstances.poll RuntimeInstances.activeCode ArcInstanceResult" />
+
+`<arclet/runtime_instances.h>`. Each call takes a registered template and a key of 1–64 UTF-8 bytes and starts one request. `poll` returns 0 while waiting, 200 when ready, −1 on a transport failure, otherwise the HTTP status: 403 denied, 409 stopped, full or incompatible, 429 quota, 503 retry later. `prepare` checks a destination without a seat; `join` and `transfer` admit the player. `result.id` is the stable instance; `result.code` is the admission room. `activeCode()` changes only after the new instance accepts a transfer. Devices need Arclet OS 0.1.51 or newer.
+
+On the WASM server, `<arclet/runtime_server.h>` defines two optional hooks; `packet` holds exactly `length` bytes:
+
+```cpp
+ARC_INSTANCE_KEY(length) { /* the instance key, before arc_init; return 1 to accept */ }
+ARC_INSTANCE_TRANSFER_ALLOWED(account, length) { /* template, NUL, key; return 1 to allow */ }
+```
+
+Matchmaking, Runtime instances, Sessions and Services share one request channel: start the next request only after `poll` has finished the current one.
 
 ## Netcode
 

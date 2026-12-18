@@ -4,8 +4,9 @@ description: "Button masks, edges, repeat and analog axes"
 ---
 
 import Api from '../../components/Api.astro';
+import { sdk } from '../../data/sdk.json';
 
-[API index](../sdk-reference/) · [Guide](../sdk-api/) · SDK **0.1.2** · `<arclet/arclet.h>`
+[API index](../sdk-reference/) · [Guide](../sdk-api/) · SDK **{sdk}** · `<arclet/arclet.h>`
 
 ## Snapshot
 
@@ -25,6 +26,6 @@ Pass one button bit to `button_frames`; zero frames means up. Repeat includes th
 
 ## Gamepad
 
-<Api names="input_sources stick rumble" />
+<Api names="input_sources stick rumble arc.rumble" />
 
-`input_sources` returns `ARC_INPUT_BUTTONS` and/or `ARC_INPUT_GAMEPAD` bits. Check `caps()->axes` (0, 2, 4) before querying axes 0–3: left X/Y, right X/Y. Range −32767…32767, negative Y is up. Missing sticks read 0, indistinguishable from neutral. `rumble` requests vibration in milliseconds on hardware with `ARC_CAP_RUMBLE`.
+`input_sources` returns `ARC_INPUT_BUTTONS` and/or `ARC_INPUT_GAMEPAD` bits. Check `caps()->axes` (0, 2, 4) before querying axes 0–3: left X/Y, right X/Y. Range −32767…32767, negative Y is up. Missing sticks read 0, indistinguishable from neutral. `rumble` requests vibration in milliseconds on hardware with `ARC_CAP_RUMBLE`; `arc::rumble` is the C++ wrapper.
