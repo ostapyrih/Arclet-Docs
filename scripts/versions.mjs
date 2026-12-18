@@ -17,9 +17,16 @@ if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GI
 const version = /^\d+\.\d+\.\d+$/;
 
 async function json(url, auth = true) {
-  const reply = await fetch(url, { headers: auth ? headers : { 'User-Agent': 'arclet-docs' } });
-  if (!reply.ok) throw Error(url + ': HTTP ' + reply.status);
-  return reply.json();
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const reply = await fetch(url, { headers: auth ? headers : { 'User-Agent': 'arclet-docs' } });
+      if (reply.ok) return await reply.json();
+      if (reply.status < 500 || attempt === 3) throw Error(url + ': HTTP ' + reply.status);
+    } catch (error) {
+      if (attempt === 3 || /HTTP 4/.test(error.message)) throw error;
+    }
+    await new Promise(done => setTimeout(done, 2000 * attempt));
+  }
 }
 
 // The release.json manifest attached to a release by its build_release tool.

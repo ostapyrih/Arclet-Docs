@@ -12,7 +12,7 @@ Edit both `src/content/docs/` (English) and its `uk/` counterpart. Keep paths pa
 
 ## Current versions
 
-Write the current tool and firmware versions as tokens, not numbers: `%SDK%` (game SDK for new projects), `%SDK_TAG%` and `%SDK_MANAGER%` (its SDK release and manager), `%SDK_ZIP_SHA256%`, `%CLI%`, `%STUDIO%` and `%OS%`. `src/remark-versions.mjs` replaces them in text, code blocks and links at build time. Keep minimum versions ("needs SDK 0.1.7 or newer") as plain numbers.
+Write the current tool and firmware versions as tokens, not numbers: `%SDK%` (game SDK for new projects), `%SDK_TAG%` and `%SDK_MANAGER%` (its SDK release and manager), `%SDK_ZIP_SHA256%`, `%CLI%`, `%STUDIO%` and `%OS%`. `src/versions-plugin.mjs`, an mdast plugin for Astro's Sätteri Markdown processor, replaces them in text, code blocks and links at build time. Keep minimum versions ("needs SDK 0.1.7 or newer") as plain numbers.
 
 `scripts/versions.mjs` reads the values from the `release.json` of the latest Arclet-CLI, Arclet-Studio and Arclet releases and of the SDK release that ships the CLI's new-project SDK, and writes `src/data/versions.json` and `public/versions.json`. CI runs it before every build, and every hour; the hourly run rebuilds and deploys only when the values differ from the live site's `versions.json`. Offline, the committed `src/data/versions.json` is used. The build fails if a token is left unreplaced.
 
