@@ -1,11 +1,12 @@
 ---
 title: "Сесії"
-description: "Запити сесій, WASM RPC і мережевий код"
+description: "Запити сесій, автопідбір, Runtime-інстанси, WASM RPC і мережевий код"
 ---
 
 import Api from '../../../components/Api.astro';
+import { sdk } from '../../../data/sdk.json';
 
-[Покажчик API](../sdk-reference/) · [Інструкція](../sdk-api/) · SDK **0.1.2** · `<arclet/sessions.h>`
+[Покажчик API](../sdk-reference/) · [Інструкція](../sdk-api/) · SDK **{sdk}** · `<arclet/sessions.h>`
 
 ## arc::Sessions
 
@@ -23,7 +24,28 @@ import Api from '../../../components/Api.astro';
 
 `<arclet/services.h>`. RPC приймає до 64 байтів і використовує ту саму чергу запитів, що й Sessions. Непорожні дані потребують дійсного вказівника. `value()` вказує всередину поточного результату. Скопіюй потрібні байти до наступної відповіді.
 
-Стійкий стан гри зберігай у [Cloud Database](../cloud-database/), а симуляцію запускай на ігровому сервері чи в сесії.
+Стійкий стан гри зберігай у [Cloud Database або Cloud Files](../sdk-ref-cloud/), а симуляцію запускай на ігровому сервері чи в сесії.
+
+## arc::Matchmaking
+
+<Api names="Matchmaking.busy Matchmaking.join Matchmaking.refresh Matchmaking.cancel Matchmaking.poll ArcQueueResult" />
+
+`<arclet/matchmaking.h>`, Arclet OS 0.1.50 або новіша й політика Sessions у `game.json`. `join` починає пошук у черзі цієї збірки; `refresh` і `cancel` використовують квиток, збережений у `result`. Кожен повертає true, коли запит **запущено**. `poll` повертає 0 під час очікування, 200 — коли `result` оновлено, інший HTTP-код — при помилці й −1, якщо запиту нема. `result.state` — це `ARC_QUEUE_WAITING`, `ARC_QUEUE_ASSIGNED`, `ARC_QUEUE_CANCELLED`, `ARC_QUEUE_DISABLED`, `ARC_QUEUE_EXPIRED` або `ARC_QUEUE_ENDED`. Поки чекаєш, викликай `refresh` приблизно кожні дві секунди. Після призначення `result.code` — код сесії; щоб перепід’єднатися, використовуй `Sessions::resume`. [Інструкція](../matchmaking/).
+
+## arc::RuntimeInstances
+
+<Api names="RuntimeInstances.busy RuntimeInstances.prepare RuntimeInstances.join RuntimeInstances.transfer RuntimeInstances.poll RuntimeInstances.activeCode ArcInstanceResult" />
+
+`<arclet/runtime_instances.h>`. Кожен виклик бере зареєстрований шаблон і ключ на 1–64 байти UTF-8 та запускає один запит. `poll` повертає 0 під час очікування, 200 — коли готово, −1 — при збої транспорту, інакше HTTP-код: 403 — відмовлено, 409 — зупинено, заповнено чи несумісно, 429 — квота, 503 — спробуй пізніше. `prepare` перевіряє ціль без місця; `join` і `transfer` впускають гравця. `result.id` — сталий інстанс; `result.code` — кімната допуску. `activeCode()` змінюється лише після того, як новий інстанс прийме перехід. На приставках потрібна Arclet OS 0.1.51 або новіша.
+
+На сервері WASM `<arclet/runtime_server.h>` визначає два необов’язкові обробники; `packet` містить рівно `length` байтів:
+
+```cpp
+ARC_INSTANCE_KEY(length) { /* ключ інстансу до arc_init; поверни 1, щоб прийняти */ }
+ARC_INSTANCE_TRANSFER_ALLOWED(account, length) { /* шаблон, NUL, ключ; поверни 1, щоб дозволити */ }
+```
+
+Matchmaking, Runtime-інстанси, Sessions і Services мають один канал запитів: наступний запит запускай лише після того, як `poll` завершить поточний.
 
 ## Netcode
 

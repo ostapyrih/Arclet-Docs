@@ -6,14 +6,15 @@ sidebar:
 ---
 
 import Api from '../../../components/Api.astro';
+import { sdk } from '../../../data/sdk.json';
 
-[Покажчик API](../sdk-reference/) · [Інструкція](../ui/) · [Фокус і налаштування](../ui-settings/) · SDK **0.1.2** · `<arclet/ui.h>`
+[Покажчик API](../sdk-reference/) · [Інструкція](../ui/) · [Фокус і налаштування](../ui-settings/) · SDK **{sdk}** · `<arclet/game_ui.h>`
 
-Простір імен `arc::ui`. Малювання виконується відразу. Між кадрами зберігай стан елементів, не Painter.
+Простір імен `arc::game_ui`. Малювання виконується відразу. Між кадрами зберігай стан елементів, не Painter.
 
 ## Розміщення й тема
 
-<Api names="ui.Rect ui.min ui.max ui.intersect ui.inset ui.Theme ui.Restore" />
+<Api names="game_ui.Rect game_ui.min game_ui.max game_ui.intersect game_ui.inset game_ui.Theme game_ui.Restore" />
 
 <Api names="Painter.Painter Painter.screen Painter.mono Painter.theme" />
 
@@ -23,7 +24,7 @@ import Api from '../../../components/Api.astro';
 
 ## Панелі, текст і зображення
 
-<Api names="Painter.fill Painter.outline Painter.panel ui.Text Painter.label ui.Image Painter.image ui.Icon Painter.icon" />
+<Api names="Painter.fill Painter.outline Painter.panel game_ui.Text Painter.label game_ui.Image Painter.image game_ui.Icon Painter.icon" />
 
 `Text::Title` використовує основний шрифт лише на Color. Від’ємний колір вибирає колір теми. `image` вибирає спрайт для дисплея й центрує кадр 0 з обрізанням без масштабування. Без потрібного варіанта нічого не малюється. Піктограми `Icon` розміром 7×7: `Arrow`, `Check`, `Cross`, `Heart`, `Bag` та `Gear`.
 
@@ -45,7 +46,7 @@ import Api from '../../../components/Api.astro';
 
 ## Списки й підтвердження
 
-<Api names="ui.Entry ui.Action ui.Event ListState.sync ListState.update ListState.draw" />
+<Api names="game_ui.Entry game_ui.Action game_ui.Event ListState.sync ListState.update ListState.draw" />
 
 `visible` — кількість рядків, `row_h` — висота в пікселях. Вимкнені рядки пропускаються. Без доступних рядків фокус −1. Варіанти `Action`: `None`, `Focus`, `Activate` або `Cancel`. Скасування B має пріоритет над активацією A.
 

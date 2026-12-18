@@ -4,8 +4,9 @@ description: "Маски кнопок, натискання, повтори й �
 ---
 
 import Api from '../../../components/Api.astro';
+import { sdk } from '../../../data/sdk.json';
 
-[Покажчик API](../sdk-reference/) · [Інструкція](../sdk-api/) · SDK **0.1.2** · `<arclet/arclet.h>`
+[Покажчик API](../sdk-reference/) · [Інструкція](../sdk-api/) · SDK **{sdk}** · `<arclet/arclet.h>`
 
 ## Стан кнопок
 
@@ -25,6 +26,6 @@ import Api from '../../../components/Api.astro';
 
 ## Геймпад
 
-<Api names="input_sources stick rumble" />
+<Api names="input_sources stick rumble arc.rumble" />
 
-`input_sources` повертає біти `ARC_INPUT_BUTTONS` та/або `ARC_INPUT_GAMEPAD`. Перевір `caps()->axes` (0, 2, 4) перед читанням осей 0–3: ліві X/Y, праві X/Y. Діапазон −32767…32767, від’ємний Y — вгору. Без стіка результат 0, як у нейтральній позиції. `rumble` запитує вібрацію в мілісекундах на пристрої з `ARC_CAP_RUMBLE`.
+`input_sources` повертає біти `ARC_INPUT_BUTTONS` та/або `ARC_INPUT_GAMEPAD`. Перевір `caps()->axes` (0, 2, 4) перед читанням осей 0–3: ліві X/Y, праві X/Y. Діапазон −32767…32767, від’ємний Y — вгору. Без стіка результат 0, як у нейтральній позиції. `rumble` запитує вібрацію в мілісекундах на пристрої з `ARC_CAP_RUMBLE`; `arc::rumble` — обгортка C++.
