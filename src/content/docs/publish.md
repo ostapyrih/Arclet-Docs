@@ -18,7 +18,7 @@ A directory upload rebuilds. To send the exact reviewed artifact instead, use `a
 
 Build details show **System version**, **SDK version**, **Display**, **Required capabilities** and **Optional capabilities**. Use `requires` for hardware or features the game needs, and `uses` for enhancements it can run without. The native ABI is a separate firmware contract.
 
-The server checks compatibility metadata before saving a new upload. New uploads accept game SDK 0.1.6, 0.1.7 and 0.1.8. For a new project use the current one: run `arclet sdk install %SDK%`, set `"sdk": "%SDK%"` in `game.json`, then build and upload the new package. The SDK computes the OS floor; [`min_system`](../versions/) can only raise it. This does not change existing signed builds or published listings.
+The server checks compatibility metadata before saving a new upload. New uploads accept game SDK 0.1.6–0.1.9. For a new project use the current one: run `arclet sdk install %SDK%`, set `"sdk": "%SDK%"` in `game.json`, then build and upload the new package. The SDK computes the OS floor; [`min_system`](../versions/) can only raise it. This does not change existing signed builds or published listings.
 
 ## 2. Test and prepare the listing
 

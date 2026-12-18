@@ -1,8 +1,8 @@
 {
-  "sdk": "0.1.8",
-  "sdkTag": "v0.1.8",
-  "sdkManager": "0.1.8",
-  "sdkZipSha256": "cfeebe3969d71825322f8bda063209be473da5ecf8629798c5f39103aa1a49c5",
+  "sdk": "0.1.9",
+  "sdkTag": "v0.1.9",
+  "sdkManager": "0.1.9",
+  "sdkZipSha256": "ca57060ff951815cfaf12db4192442c34af966cd9395ad064833093cbd813ca4",
   "cli": "0.1.9",
   "studio": "0.1.4",
   "os": "0.1.51"

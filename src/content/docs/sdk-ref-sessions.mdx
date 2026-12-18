@@ -16,7 +16,11 @@ import { sdk } from '../../data/sdk.json';
 
 <Api names="ArcSessionRequest ArcSessionResult ArcSessionEntry" />
 
-Leave space for terminating zero: code 12 bytes, tag/save 24, nick 20. A page has up to four entries. Use `next` as the cursor for the next search page.
+Leave space for terminating zero: code 12 bytes, tag 24, nick 20. A page has up to four entries. Use `next` as the cursor for the next search page.
+
+For an ordinary room, set `SessionOptions.maxPlayers` to 1–32 on each `create` call. The signed Sessions policy still determines who can create rooms and whether Relay or WASM is allowed. Its `max_players` applies to [new automatic queues and Runtime templates](../matchmaking/), not to ordinary room capacity.
+
+**Named session checkpoints have been removed.** Reserved bytes in the request are not a supported API. Store durable game state in [Cloud Database](../cloud-database/). Player Save Backups are separate.
 
 ## arc::Services
 
@@ -24,7 +28,7 @@ Leave space for terminating zero: code 12 bytes, tag/save 24, nick 20. A page ha
 
 `<arclet/services.h>`. RPC accepts up to 64 bytes and shares the pending request with Sessions. Nonempty data requires a valid pointer. `value()` aliases the current result. Copy needed bytes before the next result.
 
-Store durable game state in [Cloud Database or Cloud Files](../sdk-ref-cloud/). Run the live simulation on your game server or in a session.
+Run the live simulation on your game server or in a session. Use [Cloud Files](../cloud-files/) for files rather than structured game state.
 
 ## arc::Matchmaking
 

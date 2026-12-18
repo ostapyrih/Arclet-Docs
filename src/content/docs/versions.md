@@ -7,7 +7,7 @@ description: "Know what to update and what to pin."
 |---|---|---|
 | CLI | %CLI% | `arclet --version` |
 | SDK Manager | %SDK_MANAGER% | `python -m pip list` |
-| Game SDK for new builds | %SDK% (uploads accept 0.1.6–0.1.8) | `game.json` → `sdk`; `arclet sdk list` |
+| Game SDK for new builds | %SDK% (uploads accept 0.1.6–0.1.9) | `game.json` → `sdk`; `arclet sdk list` |
 | Studio Core (optional) | %STUDIO% | `python -m pip list` |
 | First release of Game UI and the `image` converter | [SDK 0.1.2](../ui/) | 0.1.1 payload was not published |
 | Native ABI | 0.1 | `SystemApi` contract |
@@ -28,7 +28,7 @@ Target **ABI 0.1** for OS %OS%. The [loader policy](https://github.com/ostapyrih
 | [Matchmaking](../matchmaking/) | 0.1.50 | 0.1.8 |
 | [Runtime instances](../matchmaking/#runtime-instances) | 0.1.50; works on consoles from 0.1.51 | 0.1.8 |
 
-The optional `min_system` in `game.json` may raise that requirement, not lower it. This is separate from the ABI. Existing projects keep their SDK pins until you change them. For a new Store upload, [use SDK 0.1.6, 0.1.7 or 0.1.8 and rebuild](../publish/).
+The optional `min_system` in `game.json` may raise that requirement, not lower it. This is separate from the ABI. Existing projects keep their SDK pins until you change them. For a new Store upload, [use SDK 0.1.6–0.1.9 and rebuild](../publish/).
 
 [Arclet Network](https://github.com/ostapyrih/Arclet-Network) manages identity, projects, private builds, reviews and online services. The [Store](https://github.com/ostapyrih/Arclet-Store) distributes the published catalog. Neither is required to iterate locally. Board designs live in [Arclet Hardware](https://github.com/ostapyrih/Arclet-Hardware), work in progress, open under CC BY-SA 4.0.
 
