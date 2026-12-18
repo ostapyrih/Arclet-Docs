@@ -74,6 +74,6 @@ Nearby multiplayer, achievements, matchmaking and session policies are separate 
 | Nearby multiplayer | `examples/tap-race` | Declare `local` and check its capability. Use `ArcLocal` and poll through `arc::local()`; games and protocol versions must match. |
 | HTTPS and downloaded content | `examples/online-clock` | Allowlist hosts in `net.hosts`. Download into a bounded buffer; `content_save/load/size/erase` manage a separate game-owned cache under a 256 KiB quota. |
 | Matchmaking and server logic | `examples/online-race` | Matchmaking and an optional WASM module are not arbitrary sockets. A manifest's `server` names the server source; the game and server must agree on protocol. |
-| Sessions and worlds | `examples/session-lab`, `examples/pixel-yard` | Declare the applicable policy in the manifest, not by adding capabilities arbitrarily. Test against a matching Development service and handle unavailable sessions. |
+| Sessions | `examples/session-lab` | Declare the applicable policy in the manifest, not by adding capabilities arbitrarily. Test against a matching Development service and handle unavailable sessions. |
 
 These sample paths are relative to `${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk`.

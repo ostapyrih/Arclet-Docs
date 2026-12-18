@@ -69,7 +69,6 @@ def extract(archive):
     methods(header("jet"), ["View"])
     for filename, names in [
         ("sessions", ["Sessions"]), ("services", ["Services"]),
-        ("world", ["World"]), ("rooms", ["Rooms"]),
         ("netcode", ["NetTransform", "NetVar", "NetObject"]),
     ]:
         methods(header(filename), names)

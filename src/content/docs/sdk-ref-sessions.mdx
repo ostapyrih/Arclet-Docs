@@ -1,6 +1,6 @@
 ---
-title: "Sessions & worlds"
-description: "Room requests, WASM RPC and world snapshots"
+title: "Sessions"
+description: "Session requests, WASM RPC and netcode"
 ---
 
 import Api from '../../components/Api.astro';
@@ -17,25 +17,13 @@ import Api from '../../components/Api.astro';
 
 Leave space for terminating zero: code 12 bytes, tag/save 24, nick 20. A page has up to four entries. Use `next` as the cursor for the next search page.
 
-## arc::Rooms
-
-<Api names="Rooms.request Rooms.host Rooms.started Rooms.ready" />
-
-`<arclet/rooms.h>`. Request actions span `ARC_ROOM_CURRENT` through `ARC_WORLD_JOIN`. Use the inherited poll contract. Ready requires at least two entries, each marked ready.
-
 ## arc::Services
 
 <Api names="Services.rpc Services.value" />
 
 `<arclet/services.h>`. RPC accepts up to 64 bytes and shares the pending request with Sessions. Nonempty data requires a valid pointer. `value()` aliases the current result. Copy needed bytes before the next result.
 
-The old Game Records API no longer works on the server. Cloud Data Database is separate: it is available only in explicitly enabled Development setups for authorized private test builds and does not have a game SDK binding yet. The OS’s Save Backups feature is unaffected.
-
-## arc::World
-
-<Api names="World.poll World.seat World.ready World.busy World.lost World.send" />
-
-`<arclet/world.h>`. For `World<State, Command>` both types must be trivially copyable, maximum 194 and 229 bytes respectively. Poll every frame with milliseconds; true means a fresh snapshot. `send` queues one command, returning false until ready or while waiting for an acknowledgement.
+Store durable game state in [Cloud Database](../cloud-database/). Run the live simulation on your game server or in a session.
 
 ## Netcode
 

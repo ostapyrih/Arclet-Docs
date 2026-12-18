@@ -6,22 +6,14 @@ description: "Multiplayer modes, test accounts and network simulation."
 ```text
 arclet online PROJECT --nick NICK [--nick OTHER...] [--cloud] [--development]
               [--network URL] [--lag MS] [--loss PERCENT] [--cut SECONDS] [--stats]
-              [--players 2|3|4] [MODE]
+              [--in-game]
 ```
 
 The command prompts for your Arclet ID password and launches Studio's host simulator. Use a separate development server for tests; `--development` selects the existing local Compose service at `http://127.0.0.1:8787` rather than starting it. Without that flag it uses production, unless you choose a test server with `--network URL`. With multiple client windows, repeat `--nick` with distinct test accounts.
 
 Use 1–32 unique names (case-insensitive), each 3–20 ASCII letters, digits or underscores. `--development` overrides `--network`. Use HTTPS for custom servers.
 
-## Choose at most one mode
-
-```text
---in-game | --host | --join CODE | --resume | --servers | --server ID | --create-server NAME
-```
-
-`--in-game` lets a game with sessions handle its own rooms. `--host`, `--join CODE`, `--resume` and `--players 2|3|4` are for compatible lobbies. Persistent-world games use `--servers`, `--server ID` or `--create-server NAME`.
-
-`--players` defaults to 2. Use a numeric ID with `--server`.
+Use `--in-game` to let the game create or join its own multiplayer Session.
 
 ## Network conditions and Save Backups
 
