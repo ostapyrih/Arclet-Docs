@@ -9,7 +9,7 @@ description: "Project IDs, starter templates, output paths and compatibility che
 arclet new DIR [TITLE] [--sdk VERSION] [--sessions]
 ```
 
-`TITLE` is an optional display title. The default SDK is `0.1.8`. `DIR` must not exist. Its final component becomes the game ID: use 1–27 lowercase letters, digits, underscores or hyphens, starting with a letter or digit. `--sdk VERSION` chooses a different installed SDK. Use `--sessions` for a multiplayer starter.
+`TITLE` is an optional display title. The default SDK is `%SDK%`. `DIR` must not exist. Its final component becomes the game ID: use 1–27 lowercase letters, digits, underscores or hyphens, starting with a letter or digit. `--sdk VERSION` chooses a different installed SDK. Use `--sessions` for a multiplayer starter.
 
 ## arclet build
 

@@ -11,7 +11,7 @@ Keep the generated fields from [Jumper](../start/). This excerpt shows what to a
 
 ```json
 {
-  "sdk": "0.1.8",
+  "sdk": "%SDK%",
   "id": "jumper",
   "type": "native",
   "version": "0.1.0",
@@ -59,7 +59,7 @@ The first build creates a developer key in `$ARCLET_HOME/keys` (default `~/.arcl
 | Field | What to set |
 |---|---|
 | `id`, `version`, `name` | Keep the ID unchanged across releases; increment version when uploading a new build. Give the name in English and optionally Ukrainian. |
-| `type`, `sdk`, `display` | Use `native` for this tutorial, pin SDK `0.1.8` explicitly and declare only the displays you test. |
+| `type`, `sdk`, `display` | Use `native` for this tutorial, pin SDK `%SDK%` explicitly and declare only the displays you test. |
 | `requires`, `uses` | Both take `buttons`, `features`, and a count of analog `axes`. Put necessities in `requires` and offer fallbacks for `uses`. |
 | `ram`, `ram_wanted` | Minimum and preferred game heap in bytes. Preferred must not be smaller. Task stack, code/data and system overhead are separate. |
 | `min_system` | Optional higher OS requirement. The builder derives a conservative floor of 0.1.36 for the current SDK. This field cannot lower it or change the ABI. |

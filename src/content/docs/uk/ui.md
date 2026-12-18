@@ -5,7 +5,7 @@ sidebar:
   label: "HUD і діалоги"
 ---
 
-Намалюй індикатор корпусу над космічною станцією. Потім відкрий діалог так, щоб те саме натискання не закрило його. **Ігровий SDK 0.1.2** містить `<arclet/ui.h>` і конвертер `image`. Вони не додають функцій до ABI прошивки й не змінюють меню Arclet. Версія 0.1.1 лишилася попередньою і не вийшла публічно; звичайні PNG-спрайти працювали вже в 0.1.0. Дивись [сумісність версій](../versions/).
+Намалюй індикатор корпусу над космічною станцією. Потім відкрий діалог так, щоб те саме натискання не закрило його. Ігровий SDK містить `<arclet/game_ui.h>` (простір імен `arc::game_ui`; до SDK 0.1.5 це були `<arclet/ui.h>` і `arc::ui`) і конвертер `image`. Вони не додають функцій до ABI прошивки й не змінюють меню Arclet. Дивись [сумісність версій](../versions/).
 
 <div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/Arclet-Docs/ui-hud-color.png" alt="Індикатор корпусу над станцією" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/Arclet-Docs/ui-hud-mono.png" alt="Індикатор корпусу над станцією" /><figcaption>Mono</figcaption></figure></div>
 
@@ -14,7 +14,7 @@ sidebar:
 [Встанови CLI та SDK](../cli-install/). Скопіюй демопроєкт у робочий каталог, щоб не змінювати кеш SDK:
 
 ```sh
-SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk"
+SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/%SDK%/sdk"
 cp -R "$SDK/examples/ui-kit" dock
 ```
 
@@ -22,7 +22,7 @@ cp -R "$SDK/examples/ui-kit" dock
 
 ```json
 {
-  "sdk": "0.1.3",
+  "sdk": "%SDK%",
   "id": "dock",
   "name": {
     "en": "Dock",
@@ -50,10 +50,10 @@ cp -R "$SDK/examples/ui-kit" dock
 
 ```cpp
 #include <arclet/arclet.h>
-#include <arclet/ui.h>
+#include <arclet/game_ui.h>
 #include "assets.h"
 
-using namespace arc::ui;
+using namespace arc::game_ui;
 
 extern "C" int game_main(const SystemApi *sys) {
   const bool mono = sys->display_class() == ARC_DISPLAY_MONO;

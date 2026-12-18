@@ -1,23 +1,23 @@
 ---
 title: "Cloud Database"
-description: "Збери приклад із SDK 0.1.8 і перевір запис та читання JSON-документа на консолі."
+description: "Збери приклад із SDK і перевір запис та читання JSON-документа на консолі."
 ---
 
 Cloud Database зберігає JSON-об’єкти за назвою колекції та ключем. Ключ належить поточному гравцю в межах одного проєкту й середовища. Гра не вибирає чужий акаунт і не задає URL сервера. **Save Backups** – окремий сервіс ОС для резервних копій файлів збереження гравця. Прапорець CLI `--cloud` керує цими копіями, а не доступом до Database. Для двійкових файлів є окремий сервіс [Cloud Files](../cloud-files/).
 
 ## Запусти приклад із SDK через Testers
 
-Для цієї перевірки використовуй **ігровий SDK 0.1.6** або новіший (тут — 0.1.8), **CLI 0.1.9** та **Arclet OS 0.1.46** або новішу. Позначка сумісності у звіті про збірку сама по собі не надає доступу до колекції.
+Для цієї перевірки використовуй **ігровий SDK 0.1.6** або новіший (тут — %SDK%), **CLI %CLI%** та **Arclet OS 0.1.46** або новішу. Позначка сумісності у звіті про збірку сама по собі не надає доступу до колекції.
 
 1. У [Developer Console](https://arclet.ostapyrih.com/developer/) відкрий свій проєкт → **Services → Cloud Database**. Вибери **Testers**, увімкни Database і створи приватну колекцію `diagnostics`. Підключи консоль до Wi-Fi. Її активний профіль має бути прив’язаний до Arclet ID.
 2. Після [встановлення компілятора](../start/) скопіюй приклад у власну робочу теку:
 
    ```sh
-   arclet sdk install 0.1.8
-   cp -R "${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.8/sdk/examples/database-demo" ./database-demo
+   arclet sdk install %SDK%
+   cp -R "${ARCLET_HOME:-$HOME/.arclet}/sdks/%SDK%/sdk/examples/database-demo" ./database-demo
    ```
 
-3. У скопійованому `game.json` заміни `id` на ідентифікатор свого проєкту. Залиши `"sdk": "0.1.8"` і `"cloud-database"` у `requires.features`. Якщо вже завантажував цю версію гри, підвищ її номер. Збери пакет:
+3. У скопійованому `game.json` заміни `id` на ідентифікатор свого проєкту. Залиши `"sdk": "%SDK%"` і `"cloud-database"` у `requires.features`. Якщо вже завантажував цю версію гри, підвищ її номер. Збери пакет:
 
    ```sh
    arclet build ./database-demo
@@ -48,7 +48,7 @@ Development доступне кожному власнику проєкту. В�
 
 ## Використай Database у своїй грі
 
-Підключи `<arclet/database.h>` і створи один екземпляр `arc::Database`. [Повний приклад](https://github.com/ostapyrih/Arclet-SDK/tree/v0.1.8/sdk/examples/database-demo) містить ігровий цикл, обробку помилок і читання частинами. Ось виклик запису з прикладу:
+Підключи `<arclet/database.h>` і створи один екземпляр `arc::Database`. [Повний приклад](https://github.com/ostapyrih/Arclet-SDK/tree/%SDK_TAG%/sdk/examples/database-demo) містить ігровий цикл, обробку помилок і читання частинами. Ось виклик запису з прикладу:
 
 ```cpp
 // kObject – JSON-об’єкт у масиві const char. prior – попередня ревізія або 0 для створення.

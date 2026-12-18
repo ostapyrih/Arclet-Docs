@@ -5,7 +5,7 @@ description: "Build the SDK files example and verify a per-player file on a cons
 
 Cloud Files stores binary files addressed by collection and key, with the same revision checks as [Cloud Database](../cloud-database/). Files and Database collections are separate namespaces: a Database collection cannot hold files and a Files collection cannot hold JSON documents. Neither is related to the OS **Save Backups**.
 
-You need **game SDK 0.1.7** or newer (0.1.8 is current), **CLI 0.1.8** or newer and a console running **Arclet OS 0.1.48** or newer. A console sends files of up to **4 KiB**.
+You need **game SDK 0.1.7** or newer (%SDK% is current), **CLI 0.1.8** or newer and a console running **Arclet OS 0.1.48** or newer. A console sends files of up to **4 KiB**.
 
 ## Run the SDK example in Testers
 
@@ -13,8 +13,8 @@ You need **game SDK 0.1.7** or newer (0.1.8 is current), **CLI 0.1.8** or newer 
 2. Copy the example to your own working directory:
 
    ```sh
-   arclet sdk install 0.1.8
-   cp -R "${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.8/sdk/examples/files-demo" ./files-demo
+   arclet sdk install %SDK%
+   cp -R "${ARCLET_HOME:-$HOME/.arclet}/sdks/%SDK%/sdk/examples/files-demo" ./files-demo
    ```
 
 3. In the copy’s `game.json`, change `id` to your project ID. Keep `"cloud-files"` under `requires.features`. If you already uploaded this version, increment the game version. Then build:

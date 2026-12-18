@@ -4,11 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Pick up new SDK, CLI, Studio and Arclet OS releases without a docs commit.
+  schedule:
+    - cron: '17 * * * *'
 permissions:
   contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.versions.outputs.changed }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -17,15 +22,25 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run build
+      - id: versions
+        name: Read current release versions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          out=$(node scripts/versions.mjs --strict --changed)
+          echo "$out"
+          echo "$out" | grep '^changed=' >> "$GITHUB_OUTPUT"
+      - if: github.event_name != 'schedule' || steps.versions.outputs.changed == 'true'
+        run: npm ci
+      - if: github.event_name != 'schedule' || steps.versions.outputs.changed == 'true'
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || steps.versions.outputs.changed == 'true')
         with:
           path: dist
   deploy:
     needs: build
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || needs.build.outputs.changed == 'true')
     runs-on: ubuntu-latest
     permissions:
       pages: write

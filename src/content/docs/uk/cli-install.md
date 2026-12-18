@@ -14,48 +14,48 @@ python3 -m venv .venv
 . .venv/bin/activate
 mkdir -p wheelhouse
 org=https://github.com/ostapyrih
-curl -fL "$org/Arclet-SDK/releases/download/v0.1.8/arclet_sdk_manager-0.1.8-py3-none-any.whl" -o wheelhouse/arclet_sdk_manager-0.1.8-py3-none-any.whl
-curl -fL "$org/Arclet-CLI/releases/download/v0.1.9/arclet_cli-0.1.9-py3-none-any.whl" -o wheelhouse/arclet_cli-0.1.9-py3-none-any.whl
-curl -fL "$org/Arclet-Studio/releases/download/v0.1.4/arclet_studio_core-0.1.4-py3-none-any.whl" -o wheelhouse/arclet_studio_core-0.1.4-py3-none-any.whl
-python -m pip install --no-index --find-links ./wheelhouse arclet-sdk-manager==0.1.8 arclet-cli==0.1.9 arclet-studio-core==0.1.4
+curl -fL "$org/Arclet-SDK/releases/download/%SDK_TAG%/arclet_sdk_manager-%SDK_MANAGER%-py3-none-any.whl" -o wheelhouse/arclet_sdk_manager-%SDK_MANAGER%-py3-none-any.whl
+curl -fL "$org/Arclet-CLI/releases/download/v%CLI%/arclet_cli-%CLI%-py3-none-any.whl" -o wheelhouse/arclet_cli-%CLI%-py3-none-any.whl
+curl -fL "$org/Arclet-Studio/releases/download/v%STUDIO%/arclet_studio_core-%STUDIO%-py3-none-any.whl" -o wheelhouse/arclet_studio_core-%STUDIO%-py3-none-any.whl
+python -m pip install --no-index --find-links ./wheelhouse arclet-sdk-manager==%SDK_MANAGER% arclet-cli==%CLI% arclet-studio-core==%STUDIO%
 arclet --version
 ```
 
 ```sh
-arclet sdk install 0.1.8
+arclet sdk install %SDK%
 arclet sdk list
 ```
 
-У списку має бути SDK гри `0.1.8`. Менеджер SDK — окремий пакет Python версії `0.1.8`. Перед встановленням менеджер перевіряє ZIP релізу.
+У списку має бути SDK гри `%SDK%`. Менеджер SDK — окремий пакет Python версії `%SDK_MANAGER%`. Перед встановленням менеджер перевіряє ZIP релізу.
 
 ## Встановлення без мережі
 
 Завантаж потрібні файли й звір кожен із `SHA256SUMS` відповідного релізу. Перенеси їх у теці `wheelhouse/`; Python і [нативні компілятори](../start/) встанови окремо.
 
-- [SDK Manager v0.1.8](https://github.com/ostapyrih/Arclet-SDK/releases/tag/v0.1.8): `arclet_sdk_manager-0.1.8-py3-none-any.whl` і `arclet-sdk-0.1.8.zip`
-- [CLI v0.1.9](https://github.com/ostapyrih/Arclet-CLI/releases/tag/v0.1.9): `arclet_cli-0.1.9-py3-none-any.whl`
-- [Studio Core v0.1.4](https://github.com/ostapyrih/Arclet-Studio/releases/tag/v0.1.4), необов’язково: `arclet_studio_core-0.1.4-py3-none-any.whl`
+- [SDK Manager %SDK_TAG%](https://github.com/ostapyrih/Arclet-SDK/releases/tag/%SDK_TAG%): `arclet_sdk_manager-%SDK_MANAGER%-py3-none-any.whl` і `arclet-sdk-%SDK%.zip`
+- [CLI v%CLI%](https://github.com/ostapyrih/Arclet-CLI/releases/tag/v%CLI%): `arclet_cli-%CLI%-py3-none-any.whl`
+- [Studio Core v%STUDIO%](https://github.com/ostapyrih/Arclet-Studio/releases/tag/v%STUDIO%), необов’язково: `arclet_studio_core-%STUDIO%-py3-none-any.whl`
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index --find-links ./wheelhouse arclet-sdk-manager==0.1.8 arclet-cli==0.1.9 arclet-studio-core==0.1.4
-arclet sdk install 0.1.8 --archive wheelhouse/arclet-sdk-0.1.8.zip --archive-sha256 cfeebe3969d71825322f8bda063209be473da5ecf8629798c5f39103aa1a49c5
+python -m pip install --no-index --find-links ./wheelhouse arclet-sdk-manager==%SDK_MANAGER% arclet-cli==%CLI% arclet-studio-core==%STUDIO%
+arclet sdk install %SDK% --archive wheelhouse/arclet-sdk-%SDK%.zip --archive-sha256 %SDK_ZIP_SHA256%
 arclet sdk list
 ```
 
-Якщо машина потрібна лише для збірки, не додавай файл Studio та аргумент `arclet-studio-core==0.1.4`.
+Якщо машина потрібна лише для збірки, не додавай файл Studio та аргумент `arclet-studio-core==%STUDIO%`.
 
 ## Встановлення з тегів Git
 
 Виконай ці команди в новій теці з активованим віртуальним середовищем. Бери узгоджені теги: вміст `main` може відрізнятися від релізу.
 
 ```sh
-git clone --depth 1 --branch v0.1.8 https://github.com/ostapyrih/Arclet-SDK.git
-git clone --depth 1 --branch v0.1.9 https://github.com/ostapyrih/Arclet-CLI.git
-git clone --depth 1 --branch v0.1.4 https://github.com/ostapyrih/Arclet-Studio.git
+git clone --depth 1 --branch %SDK_TAG% https://github.com/ostapyrih/Arclet-SDK.git
+git clone --depth 1 --branch v%CLI% https://github.com/ostapyrih/Arclet-CLI.git
+git clone --depth 1 --branch v%STUDIO% https://github.com/ostapyrih/Arclet-Studio.git
 python -m pip install ./Arclet-SDK ./Arclet-CLI ./Arclet-Studio
-arclet sdk install 0.1.8 --from ./Arclet-SDK
+arclet sdk install %SDK% --from ./Arclet-SDK
 ```
 
 ## Перевір компілятори для обох цілей

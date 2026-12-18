@@ -1,11 +1,14 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { satteri } from '@astrojs/markdown-satteri';
+import { versionsPlugin } from './src/versions-plugin.mjs';
 
 const group = (label, uk, ...items) => ({ label, translations: { uk }, items });
 export default defineConfig({
   site: 'https://ostapyrih.github.io',
   base: '/Arclet-Docs/',
   trailingSlash: 'always',
+  markdown: { processor: satteri({ mdastPlugins: [versionsPlugin] }) },
   integrations: [starlight({
     title: 'Arclet Docs',
     components: { SiteTitle: './src/components/SiteTitle.astro' },

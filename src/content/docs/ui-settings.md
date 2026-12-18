@@ -9,10 +9,10 @@ The [HUD and dialogue](../ui/) route input one screen at a time. In this example
 
 ## Replay the bundled project
 
-Start from the complete `ui-kit` example shipped with SDK 0.1.3. Copy it before editing:
+Start from the complete `ui-kit` example shipped with SDK %SDK%. Copy it before editing:
 
 ```sh
-SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk"
+SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/%SDK%/sdk"
 cp -R "$SDK/examples/ui-kit" ui-demo
 ```
 
