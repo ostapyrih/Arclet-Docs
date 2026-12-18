@@ -1,23 +1,23 @@
 ---
 title: "Cloud Database"
-description: "Build the SDK 0.1.6 example and verify a per-player JSON document on a console."
+description: "Build the SDK 0.1.8 example and verify a per-player JSON document on a console."
 ---
 
-Cloud Database stores JSON objects addressed by collection and key. A key belongs to the current player, project and environment. The game never selects another player’s account or supplies a server URL. **Save Backups** are a separate OS service for the player’s save files; the CLI’s `--cloud` flag controls those backups, not Database access. **Cloud Files** is not available in this release.
+Cloud Database stores JSON objects addressed by collection and key. A key belongs to the current player, project and environment. The game never selects another player’s account or supplies a server URL. **Save Backups** are a separate OS service for the player’s save files; the CLI’s `--cloud` flag controls those backups, not Database access. Binary files use the separate [Cloud Files](../cloud-files/) service.
 
 ## Run the SDK example in Testers
 
-Use **game SDK 0.1.6**, **CLI 0.1.5** and **Arclet OS 0.1.45** for this walkthrough. A compatible build report alone does not prove that the game has access to a collection.
+Use **game SDK 0.1.6** or newer (this walkthrough uses 0.1.8), **CLI 0.1.9** and **Arclet OS 0.1.46** or newer. A compatible build report alone does not prove that the game has access to a collection.
 
-1. In [Developer Console](https://arclet.ostapyrih.com/developer/), open your project → **Services → Cloud Data**. Select **Testers**, enable Database and create a private collection named `diagnostics`. Use a console connected to Wi-Fi with its active profile linked to Arclet ID.
+1. In [Developer Console](https://arclet.ostapyrih.com/developer/), open your project → **Services → Cloud Database**. Select **Testers**, enable Database and create a private collection named `diagnostics`. Use a console connected to Wi-Fi with its active profile linked to Arclet ID.
 2. With the [native toolchain installed](../start/), copy the example to your own working directory:
 
    ```sh
-   arclet sdk install 0.1.6
-   cp -R "${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.6/sdk/examples/database-demo" ./database-demo
+   arclet sdk install 0.1.8
+   cp -R "${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.8/sdk/examples/database-demo" ./database-demo
    ```
 
-3. In the copy’s `game.json`, change `id` to your project ID. Keep `"sdk": "0.1.6"` and `"cloud-database"` under `requires.features`. If you already uploaded this version, increment the game version. Then build:
+3. In the copy’s `game.json`, change `id` to your project ID. Keep `"sdk": "0.1.8"` and `"cloud-database"` under `requires.features`. If you already uploaded this version, increment the game version. Then build:
 
    ```sh
    arclet build ./database-demo
@@ -38,7 +38,7 @@ The OS and Arclet Network resolve the environment from the launch. No game-side 
 
 ## Test a local build in Development
 
-Development is available on projects enrolled for Cloud Database. Open **Services → Cloud Data → Development**, enable Database and create the `diagnostics` collection there. Link the console’s active Arclet ID profile to the project owner. Build the example above and upload the exact `.arc` to **Builds**. Run those same bytes on a physical console running standard Arclet OS 0.1.46 or later. The USB runner from the matching Arclet OS checkout resets the console and sends `--arclet-dev` automatically:
+Any project owner can use Development. Open **Services → Cloud Database → Development**, enable Database and create the `diagnostics` collection there. Link the console’s active Arclet ID profile to the project owner. Build the example above and upload the exact `.arc` to **Builds**. Run those same bytes on a physical console running standard Arclet OS 0.1.46 or later. The USB runner from the matching Arclet OS checkout resets the console and sends `--arclet-dev` automatically:
 
 ```sh
 ./arclet run /path/to/database-demo.arc --port /dev/cu.usbserial-0001
@@ -48,7 +48,7 @@ Use your own port from `./arclet run --devices`. The runner supplies your usual 
 
 ## Use it in your game
 
-Include `<arclet/database.h>` and keep one `arc::Database` instance. [The runnable example](https://github.com/ostapyrih/Arclet-SDK/tree/v0.1.6/sdk/examples/database-demo) includes the complete frame loop, error handling and reads in chunks. Its write call is:
+Include `<arclet/database.h>` and keep one `arc::Database` instance. [The runnable example](https://github.com/ostapyrih/Arclet-SDK/tree/v0.1.8/sdk/examples/database-demo) includes the complete frame loop, error handling and reads in chunks. Its write call is:
 
 ```cpp
 // kObject is a JSON object in a const char array. prior is the last revision, or 0 to create.

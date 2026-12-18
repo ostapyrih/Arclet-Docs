@@ -3,7 +3,7 @@ title: "Arclet CLI"
 description: "Guides by task and reference by command."
 ---
 
-These pages cover **Arclet CLI 0.1.3** with **SDK Manager 0.1.4**, **game SDK 0.1.3** and optional **Studio Core 0.1.2**. [Start with your first game](../start/) if you still need Python or the compilers. You can use the CLI in the VS Code terminal without a firmware checkout.
+These pages cover **Arclet CLI 0.1.9** with **SDK Manager 0.1.8**, **game SDK 0.1.8** and optional **Studio Core 0.1.4**. [Start with your first game](../start/) if you still need Python or the compilers. You can use the CLI in the VS Code terminal without a firmware checkout.
 
 ## Guides
 
@@ -20,6 +20,7 @@ These pages cover **Arclet CLI 0.1.3** with **SDK Manager 0.1.4**, **game SDK 0.
 - <span id="native-firmware-arclet-run-and-arclet-usb"></span>[`run` · `usb`](../cli-ref-run/) · Board profiles and diagnostics
 - <span id="developer-console"></span>[`login` · `logout` · `upload` · `services`](../cli-ref-console/) · Accounts, uploads and sync
 - <span id="multiplayer-and-cloud-tests-arclet-online-project---nick-nick"></span>[`online`](../cli-ref-online/) · Multiplayer and cloud saves
+- [`cloud-data` · `rules` · `runtime`](../cli-ref-services/) · Cloud Data access, collection rules and Runtime instances
 - <span id="environment-and-common-errors"></span>[Environment and errors](../cli-ref-environment/) · Paths, overrides and troubleshooting
 
 Use `arclet --version` for the CLI version, `arclet --help` to list commands and `arclet COMMAND --help` for syntax. In the reference, `[ ]` means optional. Do not type the brackets.

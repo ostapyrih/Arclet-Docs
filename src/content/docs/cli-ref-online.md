@@ -13,7 +13,7 @@ The command prompts for your Arclet ID password and launches Studio's host simul
 
 Use 1–32 unique names (case-insensitive), each 3–20 ASCII letters, digits or underscores. `--development` overrides `--network`. Use HTTPS for custom servers.
 
-Use `--in-game` to let the game create or join its own multiplayer Session.
+Use `--in-game` to let the game create or join its own multiplayer Session. With Studio Core 0.1.4 this also covers SDK 0.1.8 [matchmaking and Runtime instances](../matchmaking/).
 
 ## Network conditions and Save Backups
 
