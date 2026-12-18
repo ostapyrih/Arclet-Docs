@@ -5,7 +5,7 @@ sidebar:
   label: "HUD and dialogue"
 ---
 
-Draw a hull meter over a space station, then open a dialogue without sending the opening press to the new screen. The **0.1.2 game SDK** ships `<arclet/ui.h>` and the `image` converter. Neither adds firmware ABI slots nor changes the Arclet launcher. The 0.1.1 payload was an unreleased preview; ordinary PNG sprites already worked in 0.1.0. See [version compatibility](../versions/).
+Draw a hull meter over a space station, then open a dialogue without sending the opening press to the new screen. The game SDK ships `<arclet/game_ui.h>` (namespace `arc::game_ui`; before SDK 0.1.5 it was `<arclet/ui.h>` and `arc::ui`) and the `image` converter. Neither adds firmware ABI slots nor changes the Arclet launcher. See [version compatibility](../versions/).
 
 <div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/Arclet-Docs/ui-hud-color.png" alt="Hull indicator over the station" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/Arclet-Docs/ui-hud-mono.png" alt="Hull indicator over the station" /><figcaption>Mono</figcaption></figure></div>
 
@@ -14,7 +14,7 @@ Draw a hull meter over a space station, then open a dialogue without sending the
 [Install the CLI and SDK](../cli-install/). Copy the bundled project to a writable directory so you don't change the SDK cache:
 
 ```sh
-SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk"
+SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/%SDK%/sdk"
 cp -R "$SDK/examples/ui-kit" dock
 ```
 
@@ -22,7 +22,7 @@ Keep `dock/assets.json` and `dock/art/`. Replace `dock/game.json`:
 
 ```json
 {
-  "sdk": "0.1.3",
+  "sdk": "%SDK%",
   "id": "dock",
   "name": {
     "en": "Dock",
@@ -50,10 +50,10 @@ Replace `dock/main.cpp`:
 
 ```cpp
 #include <arclet/arclet.h>
-#include <arclet/ui.h>
+#include <arclet/game_ui.h>
 #include "assets.h"
 
-using namespace arc::ui;
+using namespace arc::game_ui;
 
 extern "C" int game_main(const SystemApi *sys) {
   const bool mono = sys->display_class() == ARC_DISPLAY_MONO;

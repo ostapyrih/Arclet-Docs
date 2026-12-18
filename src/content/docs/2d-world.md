@@ -5,7 +5,7 @@ sidebar:
   label: "Maps and collisions"
 ---
 
-Start a second project with `arclet new wall "Wall" --sdk 0.1.3`. Use the same [button requirements and starter assets](../2d/) as before. This time the world is **256 × 64** pixels. The camera follows the character until it reaches a wall. The label stays still.
+Start a second project with `arclet new wall "Wall" --sdk %SDK%`. Use the same [button requirements and starter assets](../2d/) as before. This time the world is **256 × 64** pixels. The camera follows the character until it reaches a wall. The label stays still.
 
 <img class="arclet-shot" src="/Arclet-Docs/graphics-wall.png" alt="Mono simulator, frame 90: the character stands beside the wall and the HUD reads WALL." />
 
@@ -72,6 +72,6 @@ arclet build wall
 
 For several actors, build an `ActorSprite` array with foot Y as the `depth` field. `drawActors` sorts it in place, smallest first. Equal values retain submission order. Keep a separate array if game logic depends on the original order.
 
-Try a full game with `arclet sim "${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk/examples/firefly-hollow" --display mono --buttons core --frames 90`. With SDL2, replace `--frames 90` with `--window` and hold B to dash.
+Try a full game with `arclet sim "${ARCLET_HOME:-$HOME/.arclet}/sdks/%SDK%/sdk/examples/firefly-hollow" --display mono --buttons core --frames 90`. With SDL2, replace `--frames 90` with `--window` and hold B to dash.
 
 [Motion and camera API](../sdk-ref-2d/) · [Sprites and maps](../sdk-ref-graphics/) · [UI overlays](../ui/)

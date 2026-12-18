@@ -5,20 +5,20 @@ description: "Know what to update and what to pin."
 
 | Component | Baseline | Where to check |
 |---|---|---|
-| CLI | 0.1.9 | `arclet --version` |
-| SDK Manager | 0.1.8 | `python -m pip list` |
-| Game SDK for new builds | 0.1.8 (uploads accept 0.1.6–0.1.8) | `game.json` → `sdk`; `arclet sdk list` |
-| Studio Core (optional) | 0.1.4 | `python -m pip list` |
+| CLI | %CLI% | `arclet --version` |
+| SDK Manager | %SDK_MANAGER% | `python -m pip list` |
+| Game SDK for new builds | %SDK% (uploads accept 0.1.6–0.1.8) | `game.json` → `sdk`; `arclet sdk list` |
+| Studio Core (optional) | %STUDIO% | `python -m pip list` |
 | First release of Game UI and the `image` converter | [SDK 0.1.2](../ui/) | 0.1.1 payload was not published |
 | Native ABI | 0.1 | `SystemApi` contract |
-| Arclet OS | [0.1.51](https://github.com/ostapyrih/Arclet/releases/tag/v0.1.51) | Device firmware; `system_version()` |
+| Arclet OS | [%OS%](https://github.com/ostapyrih/Arclet/releases/tag/v%OS%) | Device firmware; `system_version()` |
 | Game release | Your choice | `game.json` → `version`; increase for each release |
 
 ## Who owns the code?
 
-The [SDK](https://github.com/ostapyrih/Arclet-SDK) supplies headers, build tools and game-side helpers. [Arclet OS](https://github.com/ostapyrih/Arclet/tree/v0.1.51) implements system calls and loads the package. Updating the CLI does not upgrade the game SDK, console or an already built game. Rebuild to ship changes to game-side code.
+The [SDK](https://github.com/ostapyrih/Arclet-SDK) supplies headers, build tools and game-side helpers. [Arclet OS](https://github.com/ostapyrih/Arclet/tree/v%OS%) implements system calls and loads the package. Updating the CLI does not upgrade the game SDK, console or an already built game. Rebuild to ship changes to game-side code.
 
-Target **ABI 0.1** for OS 0.1.51. The [loader policy](https://github.com/ostapyrih/Arclet/blob/v0.1.51/os/kernel/native_abi.h) starts at minor 1, excludes experimental 0.0 and rejects newer minors than the runtime supports. Check the target and display separately. The SDK calculates the OS floor from the package:
+Target **ABI 0.1** for OS %OS%. The [loader policy](https://github.com/ostapyrih/Arclet/blob/v%OS%/os/kernel/native_abi.h) starts at minor 1, excludes experimental 0.0 and rejects newer minors than the runtime supports. Check the target and display separately. The SDK calculates the OS floor from the package:
 
 | The game uses | Lowest Arclet OS | Lowest game SDK |
 |---|---|---|

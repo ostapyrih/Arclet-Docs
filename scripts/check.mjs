@@ -5,6 +5,8 @@ const site = 'https://ostapyrih.github.io';
 const pages = readdirSync('dist', { recursive: true }).filter(x => x.endsWith('index.html'));
 const errors = [];
 const { declarations } = JSON.parse(readFileSync('src/data/sdk.json', 'utf8'));
+const versions = JSON.parse(readFileSync('src/data/versions.json', 'utf8'));
+const leftover = /%(SDK_TAG|SDK_MANAGER|SDK_ZIP_SHA256|SDK|CLI|STUDIO|OS)%/;
 const expected = Object.keys(declarations).sort();
 const coverage = { en: [], uk: [] };
 const indexed = { en: [], uk: [] };
@@ -21,6 +23,8 @@ for (const prefix of ['', 'uk/']) {
 }
 for (const path of pages) {
   const page = readFileSync(join('dist', path), 'utf8');
+  const token = page.match(leftover);
+  if (token) errors.push(path + ' → unreplaced version token ' + token[0]);
   const twin = path.startsWith('uk/') ? path.slice(3) : 'uk/' + path;
   if (!pages.includes(twin)) errors.push('Missing translation: ' + twin);
   const slug = path.replace(/^uk\//, '').replace(/\/index\.html$/, '');
@@ -45,6 +49,11 @@ for (const path of pages) {
     }
   }
   if (slug === 'cli' && !page.includes('id="sim"')) errors.push(path + ' → missing legacy #sim');
+  if (slug === 'versions') {
+    for (const key of ['cli', 'sdkManager', 'sdk', 'studio', 'os']) {
+      if (!page.includes(versions[key])) errors.push(path + ' → missing current ' + key + ' ' + versions[key]);
+    }
+  }
   for (const [, ref] of page.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const url = new URL(ref, site + base + path);
     if (isSdkPage && url.hostname === 'github.com' &&

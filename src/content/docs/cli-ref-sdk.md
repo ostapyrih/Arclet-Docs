@@ -10,7 +10,7 @@ arclet sdk install [VERSION] [--from SDK_DIR | --commit FULL_SHA | --archive SDK
                    [--archive-sha256 ZIP_HASH] [--sha256 PAYLOAD_HASH]
 ```
 
-Outside a project, `sdk install` and `new` both default to SDK **0.1.8**. Inside a folder with a `game.json`, `sdk install` without a version reads that file's exact SDK pin. An explicit version installs that SDK beside the others; it does not change the local project's pin. `arclet build` uses the existing pin and never downloads the SDK on your behalf.
+Outside a project, `sdk install` and `new` both default to SDK **%SDK%**. Inside a folder with a `game.json`, `sdk install` without a version reads that file's exact SDK pin. An explicit version installs that SDK beside the others; it does not change the local project's pin. `arclet build` uses the existing pin and never downloads the SDK on your behalf.
 
 Use `arclet sdk install VERSION` to download that exact version from the manager's published catalog with checksum verification. If it is not in the catalog, use a newer manager or one trusted source:
 

@@ -9,10 +9,10 @@ sidebar:
 
 ## Відтвори дії в демопроєкті
 
-Повний приклад `ui-kit` входить до SDK 0.1.3. Скопіюй його перед редагуванням:
+Повний приклад `ui-kit` входить до SDK %SDK%. Скопіюй його перед редагуванням:
 
 ```sh
-SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk"
+SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/%SDK%/sdk"
 cp -R "$SDK/examples/ui-kit" ui-demo
 ```
 

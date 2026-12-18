@@ -5,15 +5,15 @@ sidebar:
   label: "Models and passes"
 ---
 
-Use the crystal bundled with SDK 0.1.3. Unlike the [first scene](../3d/), this example stores geometry once and changes an instance pose instead of submitting vertices by hand.
+Use the crystal bundled with SDK %SDK%. Unlike the [first scene](../3d/), this example stores geometry once and changes an instance pose instead of submitting vertices by hand.
 
 <img class="arclet-shot" src="/Arclet-Docs/graphics-gem.png" alt="Color simulator, frame 30: a blue faceted crystal under the CRYSTAL label." />
 
 ## Convert geometry offline
 
 ```sh
-arclet new gem "Gem" --sdk 0.1.3
-SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/0.1.3/sdk"
+arclet new gem "Gem" --sdk %SDK%
+SDK="${ARCLET_HOME:-$HOME/.arclet}/sdks/%SDK%/sdk"
 ART="$SDK/examples/jet-lab/assets"
 python3 "$SDK/tools/jet_obj.py" "$ART/crystal.obj" gem/crystal.h \
   --materials "$ART/crystal.json" --namespace gem --scale 20

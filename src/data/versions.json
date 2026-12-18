@@ -1,0 +1,9 @@
+{
+  "sdk": "0.1.8",
+  "sdkTag": "v0.1.8",
+  "sdkManager": "0.1.8",
+  "sdkZipSha256": "cfeebe3969d71825322f8bda063209be473da5ecf8629798c5f39103aa1a49c5",
+  "cli": "0.1.9",
+  "studio": "0.1.4",
+  "os": "0.1.51"
+}

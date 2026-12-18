@@ -1,11 +1,13 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import remarkVersions from './src/remark-versions.mjs';
 
 const group = (label, uk, ...items) => ({ label, translations: { uk }, items });
 export default defineConfig({
   site: 'https://ostapyrih.github.io',
   base: '/Arclet-Docs/',
   trailingSlash: 'always',
+  markdown: { remarkPlugins: [remarkVersions] },
   integrations: [starlight({
     title: 'Arclet Docs',
     components: { SiteTitle: './src/components/SiteTitle.astro' },

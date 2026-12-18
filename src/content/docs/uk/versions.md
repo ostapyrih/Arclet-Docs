@@ -5,20 +5,20 @@ description: "Що оновлювати, а що фіксувати у проє�
 
 | Компонент | Версія | Де перевірити |
 |---|---|---|
-| CLI | 0.1.9 | `arclet --version` |
-| Менеджер SDK | 0.1.8 | `python -m pip list` |
-| Ігровий SDK для нових збірок | 0.1.8 (завантаження приймають 0.1.6–0.1.8) | `game.json` → `sdk`; `arclet sdk list` |
-| Studio Core (необов’язково) | 0.1.4 | `python -m pip list` |
+| CLI | %CLI% | `arclet --version` |
+| Менеджер SDK | %SDK_MANAGER% | `python -m pip list` |
+| Ігровий SDK для нових збірок | %SDK% (завантаження приймають 0.1.6–0.1.8) | `game.json` → `sdk`; `arclet sdk list` |
+| Studio Core (необов’язково) | %STUDIO% | `python -m pip list` |
 | Перший реліз Game UI та конвертера `image` | [SDK 0.1.2](../ui/) | 0.1.1 не публікувалась |
 | Нативний ABI | 0.1 | Контракт `SystemApi` |
-| Arclet OS | [0.1.51](https://github.com/ostapyrih/Arclet/releases/tag/v0.1.51) | Прошивка на пристрої; `system_version()` |
+| Arclet OS | [%OS%](https://github.com/ostapyrih/Arclet/releases/tag/v%OS%) | Прошивка на пристрої; `system_version()` |
 | Реліз гри | Визначаєш ти | `game.json` → `version`; підвищуй для кожного релізу |
 
 ## Де живе код?
 
-[SDK](https://github.com/ostapyrih/Arclet-SDK) містить заголовки, засоби збірки та код, що входить у гру. [Arclet OS](https://github.com/ostapyrih/Arclet/tree/v0.1.51) реалізує системні виклики й завантажує пакет. Оновлення CLI не змінює SDK проєкту, консоль чи готову гру. Щоб поширити зміни коду на боці гри, перебудуй її.
+[SDK](https://github.com/ostapyrih/Arclet-SDK) містить заголовки, засоби збірки та код, що входить у гру. [Arclet OS](https://github.com/ostapyrih/Arclet/tree/v%OS%) реалізує системні виклики й завантажує пакет. Оновлення CLI не змінює SDK проєкту, консоль чи готову гру. Щоб поширити зміни коду на боці гри, перебудуй її.
 
-Для OS 0.1.51 орієнтуйся на **ABI 0.1**. [Завантажувач](https://github.com/ostapyrih/Arclet/blob/v0.1.51/os/kernel/native_abi.h) не приймає експериментальний ABI 0.0 або молодший номер вище підтримуваного. Окремо перевір платформу й дисплей. SDK обчислює мінімум ОС за вмістом пакета:
+Для OS %OS% орієнтуйся на **ABI 0.1**. [Завантажувач](https://github.com/ostapyrih/Arclet/blob/v%OS%/os/kernel/native_abi.h) не приймає експериментальний ABI 0.0 або молодший номер вище підтримуваного. Окремо перевір платформу й дисплей. SDK обчислює мінімум ОС за вмістом пакета:
 
 | Гра використовує | Найнижча Arclet OS | Найнижчий ігровий SDK |
 |---|---|---|
