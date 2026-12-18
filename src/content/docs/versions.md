@@ -20,6 +20,6 @@ The [SDK](https://github.com/ostapyrih/Arclet-SDK) supplies headers, build tools
 
 Target **ABI 0.1** for OS 0.1.44. The [loader policy](https://github.com/ostapyrih/Arclet/blob/v0.1.44/os/kernel/native_abi.h) starts at minor 1, excludes experimental 0.0 and rejects newer minors than the runtime supports. Check the target and display separately. SDK 0.1.6 calculates the OS floor from the package: **0.1.36** for the basic native starter and **0.1.43** for a game using Cloud Database. The optional `min_system` in `game.json` may raise that requirement, not lower it. This is separate from the ABI. Existing projects keep their SDK pins until you change them. For a new Store upload, [use SDK 0.1.6 and rebuild](../publish/).
 
-[Arclet Network](https://github.com/ostapyrih/Arclet-Network) manages identity, projects, private builds, reviews and online services. The [Store](https://github.com/ostapyrih/Arclet-Store) distributes the published catalog. Neither is required to iterate locally.
+[Arclet Network](https://github.com/ostapyrih/Arclet-Network) manages identity, projects, private builds, reviews and online services. The [Store](https://github.com/ostapyrih/Arclet-Store) distributes the published catalog. Neither is required to iterate locally. Board designs live in [Arclet Hardware](https://github.com/ostapyrih/Arclet-Hardware), work in progress, open under CC BY-SA 4.0.
 
 [Use OS 0.1.44 to test Cloud Database with SDK 0.1.6](../cloud-database/). The package metadata floor does not imply older firmware contains the read/write fixes.
