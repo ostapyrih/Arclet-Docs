@@ -1,0 +1,47 @@
+---
+title: "3D · Рендеринг"
+description: "Текстури, сітки, кадр із викликами draw, тіні, ефекти й pick"
+---
+
+import Api from '../../../components/Api.astro';
+import { sdk } from '../../../data/sdk.json';
+
+[Покажчик API](../sdk-reference/) · [Інструкція](../3d/) · SDK **{sdk}** · `<arclet/r3d.h>`, `<arclet/render3d.h>`
+
+Простір імен `arc::r3d` над викликами `r3d_*` у `SystemApi`. Додай функцію `3d` у `game.json` (`requires` або `uses`) і кольоровий дисплей. Сцену малює 3D-драйвер консолі: `soft3d` на ESP32 і ESP32-S3, а на платі з прискорювачем — драйвер для нього. Гра ніколи не читає готовий 3D-кадр і його глибину.
+
+## Драйвер
+
+<Api names="r3d.available r3d.hasEffect r3d.canvas r3d.color" />
+
+`available()` істинне, поки для гри завантажено драйвер (`caps()->render3d` — його `ARC_R3D_VERSION`). Без драйвера, на моно консолі чи коли його не встановлено, кожен виклик повертає `ARC_GFX_EUNSUPPORTED`. `canvas()` один раз просить кольорове полотно з палітрою RGB332, спільне для сцени й HUD (індекс 254 — білий); `color` дає його індекс для кольору RGB565.
+
+## Записи
+
+<Api names="r3d.aliases ArcPoint3 ArcPose3 ArcVertex3 ArcLight3" />
+
+Розмір сцени `ARC_R3D_WIDTH` × `ARC_R3D_HEIGHT` (160 × 120). +X праворуч, +Y угору, +Z уперед, у цілих одиницях зі знаком, фокусна відстань 96 пікселів. Пози — у градусах зі знаком. Текстурні координати 0…1024 покривають один повтор від лівого верхнього кута; нульова нормаль означає нормаль грані. Напрям світла вказує на джерело.
+
+## Ресурси
+
+<Api names="r3d_texture r3d_mesh r3d_touch r3d_release r3d.texture r3d.mesh r3d.touch r3d.release" />
+
+<Api names="ArcTexture3 ArcMaterial3 ArcFace3 ArcMesh3" />
+
+Текстури й сітки реєструються один раз і малюються за номером; водночас до `ARC_R3D_HANDLES` (128). Номер додатний, помилка — `ARC_GFX_E*`. Драйвер читає масиви, поки номер живий: не переміщуй їх і виклич `touch`, коли змінив (вершини після скінінгу чи морфінгу). Пікселі текстури — RGB565, рядок за рядком; прапорці `ARC_TEX3_BILINEAR`, `ARC_TEX3_CLAMP` і `ARC_TEX3_COLOR_KEY` (лише з найближчим пікселем). Колір матеріалу множиться на текстуру. Затінення — `ARC_SHADE_UNLIT`, `FLAT`, `GOURAUD` або `PHONG` (зі `specular` і `gloss`); змішування — `ARC_BLEND_ALPHA` з `alpha` або `ARC_BLEND_ADD`; відсікання — `ARC_CULL_NONE`, `BACK` чи `FRONT`. `affine` вимикає корекцію перспективи; від'ємний `depth_bias` наближає.
+
+## Кадр
+
+<Api names="r3d_begin r3d_draw r3d_face r3d_end r3d.begin r3d.draw r3d.face r3d.triangle r3d.end" />
+
+<Api names="ArcView3 ArcDraw3" />
+
+`begin` починає сцену з камерою, світлом, кольором тла, рядком горизонту й прапорцями `ARC_VIEW3_*`: `WIREFRAME` або `SEE_THROUGH`, щоб там, де нічого не намальовано, лишилось полотно (2D-небо залишається позаду). `draw` ставить сітку в позу, за бажанням з одним матеріалом для всіх граней, ціллю морфінгу з вагою, `ARC_DRAW3_NO_SHADOW` і тегом; до `ARC_R3D_DRAWS` (128) за кадр. `face` і `triangle` малюють один трикутник у просторі камери поза сіткою. `end(x, y)` переносить сцену на полотно; після нього малюй HUD і показуй кадр через `arc::endFrame()`.
+
+## Тіні, ефекти, pick
+
+<Api names="r3d_shadow r3d.shadow ArcShadow3 r3d_effect r3d.effect r3d_pick r3d.pick" />
+
+`shadow` кидає тіні від сіток кадру: `ARC_SHADOW3_MAP` — карта тіней над обмеженим об'ємом (16…128 клітинок на бік, `pcf` для м'якших країв) або `ARC_SHADOW3_PLANE` — проєкція фігур на підлогу. `effect` просить `ARC_FX3_CEL`, `CHROMATIC`, `ANTIALIAS`, `BLOOM` чи `MOTION` із силою; їх застосовує `end` у порядку запиту (до 8). Які ефекти є в драйвера, кажуть `caps()->effects3d` і `hasEffect`. `pick(x, y)` після `end` повертає тег найближчої позначеної сітки в точці сцени або 0.
+
+Приклад: [сітка, поза й прохід](../3d-scene/) · [Анімація](../sdk-ref-3d-animation/)

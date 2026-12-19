@@ -1,0 +1,23 @@
+---
+title: "3D · Animation"
+description: "Keyframes and skinning, computed in the game"
+---
+
+import Api from '../../components/Api.astro';
+import { sdk } from '../../data/sdk.json';
+
+[API index](../sdk-reference/) · [Guide](../3d-scene/) · SDK **{sdk}** · `<arclet/r3d.h>`
+
+[3D · Rendering](../sdk-ref-3d/) · `arc::r3d`. These helpers run in the game and need no driver.
+
+## Keyframes
+
+<Api names="r3d.Keyframe r3d.Playback r3d.samplePose" />
+
+Keys start at tick 0 and increase strictly. `Playback::Once` holds the last pose, `Playback::Loop` repeats. Read the output pose only after success.
+
+## Skinning
+
+<Api names="r3d.Bone r3d.BoneWeights r3d.Skeleton r3d.SkinTransform r3d.SkinWorkspace r3d.skin" />
+
+Up to 64 bones; a parent comes before its children, −1 is a root. Each vertex needs one weight record summing to 255. Pass one local pose per bone, or null for the bind pose, and caller-owned scratch: one transform per bone, one output vertex per mesh vertex. Register a mesh over the output vertices and `r3d::touch` it after each call.

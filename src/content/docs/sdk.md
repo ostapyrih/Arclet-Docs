@@ -60,10 +60,9 @@ The first build creates a developer key in `$ARCLET_HOME/keys` (default `~/.arcl
 |---|---|
 | `id`, `version`, `name` | Keep the ID unchanged across releases; increment version when uploading a new build. Give the name in English and optionally Ukrainian. |
 | `type`, `sdk`, `display` | Use `native` for this tutorial, pin SDK `%SDK%` explicitly and declare only the displays you test. |
-| `requires`, `uses` | Both take `buttons`, `features`, and a count of analog `axes`. Put necessities in `requires` and offer fallbacks for `uses`. |
+| `requires`, `uses` | Both take `buttons`, `features`, and a count of analog `axes`. Put necessities in `requires` and offer fallbacks for `uses`. The `3d` feature asks for the [3D driver](../3d/). |
 | `ram`, `ram_wanted` | Minimum and preferred game heap in bytes. Preferred must not be smaller. Task stack, code/data and system overhead are separate. |
-| `min_system` | Optional higher OS requirement. The builder derives a conservative floor of 0.1.36 for the current SDK. This field cannot lower it or change the ABI. |
-| `jet` | Set to `true` to link the [3D renderer](../3d/) into a native game, not into the OS. |
+| `min_system` | Optional higher OS requirement. The builder derives the floor from what the package uses ([versions](../versions/)). This field cannot lower it or change the ABI. |
 
 For a game that needs D-pad/A/B but can run silently, add these fields to the starter manifest:
 

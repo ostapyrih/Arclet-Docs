@@ -9,7 +9,7 @@ import { sdk } from '../../data/sdk.json';
 
 **Reference snapshot: game SDK {sdk} · ABI 0.1.** Browse all 85 function pointers in `SystemApi`, the C++ wrappers from `arclet.h` and selected public game libraries. Signatures come from the verified {sdk} archive. For new builds, use [game SDK %SDK%](../cli-install/).
 
-For `uint32_t (*millis)(void)` call `sys->millis()`. C++ declarations appear inside their named namespace or class: `arc::nextFrame()` for a wrapper, `view.begin()` on an `arc::jet::View` instance.
+For `uint32_t (*millis)(void)` call `sys->millis()`. C++ declarations appear inside their named namespace or class: `arc::nextFrame()` for a wrapper, `arc::r3d::begin(view)` in the `arc::r3d` namespace.
 
 ## System calls & wrappers
 
@@ -27,7 +27,7 @@ For `uint32_t (*millis)(void)` call `sys->millis()`. C++ declarations appear ins
 - [Cloud Database & Files](../sdk-ref-cloud/) · Per-player documents and files with revision checks
 - [2D motion & collisions](../sdk-ref-2d/) · Animation, collision sweeps, camera and draw order
 - [Game UI](../sdk-ref-ui/) · Painter, images, input gating, lists and controls
-- [3D · Rendering](../sdk-ref-jet/) · View, scene geometry, materials and rendering passes
-- [3D · Animation & effects](../sdk-ref-jet-effects/) · Keyframes, skinning, shadows and scratch buffers
+- [3D · Rendering](../sdk-ref-3d/) · Textures, meshes, a frame of draws, shadows, effects and pick
+- [3D · Animation](../sdk-ref-3d-animation/) · Keyframes and skinning, computed in the game
 
 [SDK declaration license](/Arclet-Docs/SDK-LICENSE.txt)
