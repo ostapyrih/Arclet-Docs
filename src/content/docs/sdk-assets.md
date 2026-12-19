@@ -17,7 +17,7 @@ Store media and game data are different: `assets.json` is a list of files relati
 ]
 ```
 
-`arc::sprite(hero, 0, x, y)` draws frame 0, `arc::tr(text, TEXT_TITLE)` reads a localized string, and `arc::music(jingle)` plays the song. Try replacing the English text in `strings.json` and [simulating the starter](../start/) again to check that the new text fits Mono.
+`arc::draw(arc::image(hero), 0, x, y)` registers the sprite and draws frame 0, `arc::tr(text, TEXT_TITLE)` reads a localized string, and `arc::music(jingle)` plays the song. Try replacing the English text in `strings.json` and [simulating the starter](../start/) again to check that the new text fits Mono.
 
 | Type | Input and use |
 |---|---|

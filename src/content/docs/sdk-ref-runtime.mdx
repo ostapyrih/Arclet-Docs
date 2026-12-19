@@ -36,4 +36,4 @@ The target defaults to 30 FPS. `next_frame` waits, updates input once and return
 
 <Api names="ArcCaps" />
 
-Treat the returned structure as read-only. Display class is `ARC_DISPLAY_MONO` or `ARC_DISPLAY_COLOR`. `battery_percent` returns −1 when unknown. `ram_free` is the largest free internal block, not total RAM. Check `flags` with bitwise AND and refresh controls when a gamepad changes. A capability bit is not player consent.
+Treat the returned structure as read-only. Display class is `ARC_DISPLAY_MONO` or `ARC_DISPLAY_COLOR`. `battery_percent` returns −1 when unknown. `ram_free` is the largest free internal block, not total RAM. `render` is `ARC_RENDER_SOFTWARE` (1) or `ARC_RENDER_GPU` (2); `images` is how many images can be registered at once; `effects` has bit `1 << ARC_FX_*` for each [effect](../sdk-ref-graphics/#effects) the board shows. Check `flags` with bitwise AND and refresh controls when a gamepad changes. A capability bit is not player consent.
