@@ -19,9 +19,9 @@ Each map byte selects a frame in the tileset. Here tile 0 is solid and `ARC_NO_C
 
 using namespace arc::d2;
 
-extern "C" int game_main(const SystemApi *sys) {
-  const bool mono = sys->display_class() == ARC_DISPLAY_MONO;
-  if (sys->gfx_begin(mono ? ARC_GFX_MONO : ARC_GFX_COLOR16)) return 1;
+extern "C" int game_main(const ArcSys *sys) {
+  const bool mono = arc::monoPanel();
+  if (arc::openCanvas()) return 1;
   static constexpr uint8_t pixels[32] = {0x77, 0x77, 0x77, 0x77, 0x70, 0, 0, 7};
   const ArcSprite tiles{8, 8, 4, ARC_NO_COLOR, 1, pixels};
   uint8_t cells[32 * 8];

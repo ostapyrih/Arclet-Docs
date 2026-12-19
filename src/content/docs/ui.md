@@ -55,9 +55,9 @@ Replace `dock/main.cpp`:
 
 using namespace arc::game_ui;
 
-extern "C" int game_main(const SystemApi *sys) {
-  const bool mono = sys->display_class() == ARC_DISPLAY_MONO;
-  if (sys->gfx_begin(mono ? ARC_GFX_MONO : ARC_GFX_COLOR16)) return 1;
+extern "C" int game_main(const ArcSys *sys) {
+  const bool mono = arc::monoPanel();
+  if (arc::openCanvas()) return 1;
   sys->gfx_palette(0, courier_palette_count, courier_palette);
   static constexpr uint8_t levels[256] = {0, 0, 0, 4, 7, 8, 9, 16, 9, 10, 16, 13, 13, 8, 11, 0};
   if (mono) sys->gfx_mono_map(levels);

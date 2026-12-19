@@ -36,7 +36,7 @@ python3 "$SDK/tools/obj3d.py" "$ART/crystal.obj" gem/crystal.h \
 
 using namespace arc;
 
-extern "C" int game_main(const SystemApi *) {
+extern "C" int game_main(const ArcSys *) {
   if (!r3d::available() || !r3d::canvas()) return 2;
   const int32_t crystal = gem::load();
   if (crystal < 0) return 3;

@@ -7,7 +7,7 @@ description: "Точка входу, можливості пристрою, ке
 
 ## Що запускає ОС
 
-Нативна гра C++ експортує одну функцію: `extern "C" int game_main(const SystemApi *sys)`. Окремих точок входу для налаштування, оновлення чи малювання немає. `<arclet/arclet.h>` дає C++-обгортки над системною таблицею з `<arclet/system_api.h>`. SDK встановлює `arc_sys` до входу в гру. Не викликай платформу з глобальних конструкторів.
+Нативна гра C++ експортує одну функцію: `extern "C" int game_main(const ArcSys *sys)`. Окремих точок входу для налаштування, оновлення чи малювання немає. `<arclet/arclet.h>` дає C++-обгортки над системною таблицею з `<arclet/system_api.h>`. SDK встановлює `arc_sys` до входу в гру. Не викликай платформу з глобальних конструкторів.
 
 Ініціалізуй ресурси один раз у `game_main`, а потім оновлюй керування й малюй один раз за кадр. `arc::nextFrame()` чекає на кадр, зчитує стан керування й повертає час у мілісекундах. Не викликай `input_update()` повторно в тому самому кадрі. `poll_event()` дає події паузи, відновлення й виходу. Після HOME або `exit_to_launcher()` швидко заверши роботу й повернись із функції. Пауза гри не повинна блокувати керування чи HOME.
 
@@ -18,11 +18,10 @@ description: "Точка входу, можливості пристрою, ке
 ```cpp
 #include <arclet/arclet.h>
 
-extern "C" int game_main(const SystemApi *sys) {
-  const ArcCaps *caps = sys->caps();
-  const bool mono = caps->display_class == ARC_DISPLAY_MONO;
-  const bool save = (caps->flags & ARC_CAP_NAMED_SAVES) != 0;
-  if (sys->gfx_begin(mono ? ARC_GFX_MONO : ARC_GFX_COLOR16) < 0) return 1;
+extern "C" int game_main(const ArcSys *sys) {
+  const bool mono = arc::monoPanel();
+  const bool save = sys->saves != nullptr;
+  if (arc::openCanvas() < 0) return 1;
   uint32_t count = 0;
   if (save && !arc::saveRead("bounces", count)) count = 0;
   arc::frameRate(30);
@@ -54,7 +53,7 @@ arclet sim counter --display mono --buttons core --frames 60
 |---|---|
 | Час | `arc::frameRate(fps)` задає цільову частоту, а не виміряний FPS. `millis()` і `micros()` вимірюють минулий час. |
 | Керування | `held` означає утримання, `pressed` і `released` — зміну стану. Для повтору в меню налаштуй `set_repeat` і читай `arc::repeat`. Перевір `caps()->buttons` і `caps()->axes` перед використанням додаткових органів керування. `stick` дає значення осі зі знаком. |
-| Малювання | Перевір результат `gfx_begin`. Бери розмір із `arc::width()` і `arc::height()`, а не з фізичного екрана. Викликай `arc::endFrame()` один раз. Дивись [2D](../2d/) або [3D](../3d/). |
+| Малювання | Перевір результат `arc::openCanvas()`. Бери розмір із `arc::width()` і `arc::height()`, а не з фізичного екрана. Викликай `arc::endFrame()` один раз. Дивись [2D](../2d/) або [3D](../3d/). |
 | Текст | `arc::font(ARC_FONT_MAIN)` обирає вбудований шрифт. `arc::text` малює UTF-8, `text_width` вимірює його, `text_box` переносить рядки. `arc::tr` підставляє англійську за відсутності перекладу. |
 | Звук | `arc::note(channel, wave, hz, volume, ms)` приймає гучність 0–15. Для одноголосої п’єзопищалки використовуй канал 0. Перевір можливості мікшера перед накладанням голосів. |
 | Збереження | Перевір `ARC_CAP_NAMED_SAVES`. Малі записи: `saveRead`/`saveWrite`. Для великих оголоси розмір через `named_save_begin`, додай частини й заверши з 1 для підтвердження або 0 для скасування. Версіонуй формат, зберігай дані фіксованої ширини, не вказівники. |

@@ -7,7 +7,7 @@ description: "Handle input and persist a counter in a native game."
 
 ## What the OS calls
 
-A native C++ game exports a single `extern "C" int game_main(const SystemApi *sys)`. There are no separate setup, update or draw exports. `<arclet/arclet.h>` gives C++ wrappers for the system table in `<arclet/system_api.h>`. The SDK initializes `arc_sys` before the entry point; do not make platform calls in global constructors.
+A native C++ game exports a single `extern "C" int game_main(const ArcSys *sys)`. There are no separate setup, update or draw exports. `<arclet/arclet.h>` gives C++ wrappers for the system table in `<arclet/system_api.h>`. The SDK initializes `arc_sys` before the entry point; do not make platform calls in global constructors.
 
 Initialize resources once in `game_main`, then update input and draw once per frame. `arc::nextFrame()` waits for the scheduled frame, refreshes the input snapshot and returns elapsed milliseconds. Do not call `input_update()` a second time in the same frame. Use `poll_event()` for Pause, Resume and Exit events if your game needs them. On HOME or after `exit_to_launcher()`, finish promptly and return. A game-managed pause screen still needs to poll input and handle HOME.
 
@@ -18,11 +18,10 @@ Replace `main.cpp` in a copy of the [starter](../start/). Press A to extend the 
 ```cpp
 #include <arclet/arclet.h>
 
-extern "C" int game_main(const SystemApi *sys) {
-  const ArcCaps *caps = sys->caps();
-  const bool mono = caps->display_class == ARC_DISPLAY_MONO;
-  const bool save = (caps->flags & ARC_CAP_NAMED_SAVES) != 0;
-  if (sys->gfx_begin(mono ? ARC_GFX_MONO : ARC_GFX_COLOR16) < 0) return 1;
+extern "C" int game_main(const ArcSys *sys) {
+  const bool mono = arc::monoPanel();
+  const bool save = sys->saves != nullptr;
+  if (arc::openCanvas() < 0) return 1;
   uint32_t count = 0;
   if (save && !arc::saveRead("bounces", count)) count = 0;
   arc::frameRate(30);
@@ -54,7 +53,7 @@ arclet sim counter --display mono --buttons core --frames 60
 |---|---|
 | Time | `arc::frameRate(fps)` sets the target, not a measured FPS. `millis()` and `micros()` measure elapsed time. |
 | Input | `held` is continuous; `pressed` and `released` are edges. For menu repeat configure `set_repeat`, then use `arc::repeat`. Use `caps()->buttons` and `caps()->axes` before relying on optional controls. `stick` returns signed axis values. |
-| Drawing | Check `gfx_begin` for failure. Use `arc::width()` and `arc::height()` instead of panel resolution; call `arc::endFrame()` once. See [2D](../2d/) or [3D](../3d/). |
+| Drawing | Check `arc::openCanvas()` for failure. Use `arc::width()` and `arc::height()` instead of panel resolution; call `arc::endFrame()` once. See [2D](../2d/) or [3D](../3d/). |
 | Text | `arc::font(ARC_FONT_MAIN)` sets a built-in font. `arc::text` draws UTF-8; `text_width` measures it; `text_box` wraps to a width. `arc::tr` reads a generated string with English fallback. |
 | Sound | `arc::note(channel, wave, hz, volume, ms)` uses volume 0–15. Channel 0 works on a one-voice piezo; test the actual mixer capability before layering voices. |
 | Saves | Check `ARC_CAP_NAMED_SAVES`. Small records use `saveRead`/`saveWrite`. For larger saves, declare total bytes with `named_save_begin`, append chunks, and finish with 1 to commit or 0 to abort. Keep a versioned save layout of fixed-width data, not raw pointers. |
