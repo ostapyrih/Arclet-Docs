@@ -36,7 +36,7 @@ Replace `gem/main.cpp`:
 
 using namespace arc;
 
-extern "C" int game_main(const SystemApi *) {
+extern "C" int game_main(const ArcSys *) {
   if (!r3d::available() || !r3d::canvas()) return 2;
   const int32_t crystal = gem::load();
   if (crystal < 0) return 3;

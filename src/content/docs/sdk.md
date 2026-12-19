@@ -26,9 +26,9 @@ To isolate a rendering issue, replace `main.cpp` in a **copy** of the starter wi
 
 ```cpp
 #include <arclet/arclet.h>
-extern "C" int game_main(const SystemApi *sys) {
-  bool mono = sys->display_class() == ARC_DISPLAY_MONO;
-  if (sys->gfx_begin(mono ? ARC_GFX_MONO : ARC_GFX_COLOR16)) return -1;
+extern "C" int game_main(const ArcSys *sys) {
+  const bool mono = arc::monoPanel();
+  if (arc::openCanvas()) return -1;
   arc::frameRate(30);
   int x = 0;
   while (arc::running()) {
