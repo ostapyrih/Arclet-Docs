@@ -43,3 +43,10 @@ import { sdk } from '../../../data/sdk.json';
 Для гри поруч викликай `arc::local::host/scan/join/ready/start/poll/send/leave` через `sys->local`. У призначеному мережевому матчі використовуй `arc::match::poll` та `arc::match::send` через `sys->online`. Без відповідного інтерфейсу ці обгортки повертають −1. `ArcLocal` містить стан кімнати й до `ARC_LOCAL_MAX` байтів даних. Асинхронне керування кімнатами описане в [сесіях](../sdk-ref-sessions/).
 
 [Cloud Database: налаштування, середовища й тест запису на консолі](../cloud-database/).
+
+
+## Обгортки C++ для локальної гри й онлайн-матчів
+
+<Api names="arc.local.host arc.local.scan arc.local.join arc.local.ready arc.local.start arc.local.poll arc.local.send arc.local.leave" />
+
+<Api names="arc.match.poll arc.match.send" />

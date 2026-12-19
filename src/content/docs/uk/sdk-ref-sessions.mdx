@@ -58,10 +58,3 @@ Matchmaking, Runtime-інстанси, Sessions і Services мають один 
 <Api names="NetTransform.lerp NetVar.set NetObject.spawn NetObject.despawn NetObject.owns NetObject.snapshot NetObject.encode NetObject.apply" />
 
 `<arclet/netcode.h>`. `lerp` використовує 0–256. `NetVar<T>::set` повідомляє про зміну. Для `NetObject<State>` потрібен тривіально копійований стан до 160 байтів. Використовуй однакову структуру фіксованої ширини без проміжків. Зберігай підтверджену базу для кожного спостерігача. `encode` повертає кількість байтів, `apply` відхиляє застарілі, некоректні кадри й невідповідні бази.
-
-
-## Інші оголошення теми
-
-<Api names="arc.host arc.join arc.leave arc.poll arc.ready arc.scan arc.send" />
-
-<Api names="arc.start" />

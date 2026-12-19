@@ -88,7 +88,12 @@ def extract(archive):
             functions(content, name + ".", 2)
 
     functions(api.split("} ArcSys;")[1])
-    functions(header("arclet"), "arc.")
+    wrappers = header("arclet")
+    def nested_namespace(match):
+        functions(match[2], "arc." + match[1] + ".")
+        return ""
+    wrappers = re.sub(r"^namespace (local|match) \{\n(.*?)^\}", nested_namespace, wrappers, flags=re.M | re.S)
+    functions(wrappers, "arc.")
     methods(header("arclet"), ["Achievement"])
     d2 = header("arclet_2d")
     functions(d2, "d2.")

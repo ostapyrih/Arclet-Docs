@@ -43,3 +43,10 @@ Game-owned files, deleted with the game. Use names of 1–24 characters from `[a
 Nearby play uses `arc::local::host/scan/join/ready/start/poll/send/leave` over `sys->local`. An assigned network match uses `arc::match::poll` and `arc::match::send` over `sys->online`. These wrappers return −1 without the corresponding interface. `ArcLocal` carries a room snapshot and up to `ARC_LOCAL_MAX` bytes of payload. For asynchronous room control see [Sessions](../sdk-ref-sessions/).
 
 [Cloud Database: setup, environments and a console write/read test](../cloud-database/).
+
+
+## C++ wrappers for nearby play and online matches
+
+<Api names="arc.local.host arc.local.scan arc.local.join arc.local.ready arc.local.start arc.local.poll arc.local.send arc.local.leave" />
+
+<Api names="arc.match.poll arc.match.send" />
