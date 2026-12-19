@@ -10,30 +10,35 @@ import { sdk } from '../../../data/sdk.json';
 
 ## Точка входу
 
-`extern "C" int game_main(const SystemApi *sys)` отримує вказівник на системну таблицю. Її перші поля — `uint16_t abi_major` та `uint16_t abi_minor`. Результат функції — код виходу гри. SDK задає `arc_sys` до входу. У C++ пиши `arc::sys().millis()` або `sys->millis()`. Не викликай таблицю з глобальних конструкторів.
+Завантажувач передає керування стартовому коду SDK через `__arc_entry(const ArcHost *host)`. SDK запитує версійовані інтерфейси й викликає функцію гри `extern "C" int game_main(const ArcSys *sys)`. Гра повертає код виходу. `ArcSys` групує вказівники для зручності; це не таблиця ABI. Наприклад, час читається через `sys->core->millis()`. Не викликай платформу з глобальних конструкторів.
 
-<Api names="arc.sys system_version log random32 system_app" />
+<Api names="ArcHost ArcInterface ArcSys arc.sys" />
 
-`system_version` повертає версію прошивки, не SDK. `log` пише повідомлення в послідовний порт. `random32` повертає випадкове 32-бітове число. `system_app` зарезервовано, у звичайній грі результат нульовий вказівник.
+На початку кожної таблиці є ID, версія та розмір у байтах. Без обов’язкового інтерфейсу гра не запуститься; вказівник на необов’язковий може бути нульовим. Новіша мінорна версія тієї самої мажорної версії зберігає наявні поля. Перед використанням пізніше доданого поля перевір його через `ARC_HAS_SLOT`. Сама версія SDK не гарантує новішого інтерфейсу.
+
+<Api names="core.system_version core.log core.random32" />
+
+Версія прошивки, виведення в послідовний порт і випадкове 32-бітне число належать до інтерфейсу core. Привілейований інтерфейс системних програм не входить до `ArcSys` гри.
 
 ## Час кадру
 
-<Api names="set_frame_rate next_frame frame_count millis micros delay_ms" />
+<Api names="core.set_frame_rate core.next_frame core.frame_count core.millis core.micros core.delay_ms arc.frameRate arc.nextFrame" />
 
-<Api names="arc.frameRate arc.nextFrame" />
-
-Типова ціль — 30 FPS. `next_frame` чекає, раз оновлює керування й повертає проміжок у мілісекундах (на першому кадрі — номінальний період). `frame_count` лічить кадри, не час. Для тривалості віднімай беззнакові покази в тих самих одиницях: мілісекундах або мікросекундах. `delay_ms` робить паузу, а не планує кадр.
+Типова цільова частота: 30 FPS. `next_frame` чекає, один раз оновлює стан вводу й повертає минулий час у мілісекундах (для першого кадру це один номінальний період). `frame_count` рахує кадри, а не час.
 
 ## Вихід і події
 
-<Api names="should_exit exit_to_launcher poll_event arc.running" />
+<Api names="core.should_exit core.exit_to_launcher core.poll_event arc.running" />
 
-`arc::running()` заперечує `should_exit()`. HOME і `exit_to_launcher()` дають запит на вихід. Заверши збереження й повернись із функції. `poll_event` повертає `ARC_EVENT_NONE` (0), `PAUSE` (1), `RESUME` (2) або `EXIT` (3), усі з префіксом `ARC_EVENT_`.
+Після HOME або запиту виходу заверши запис збережень і повернись із функції гри. `poll_event` повертає `ARC_EVENT_NONE`, `ARC_EVENT_PAUSE`, `ARC_EVENT_RESUME` або `ARC_EVENT_EXIT`.
 
 ## ArcCaps
 
-<Api names="caps display_class battery_percent" />
+<Api names="core.caps core.battery_percent ArcCaps" />
 
-<Api names="ArcCaps" />
+`sys->core->caps()` повертає вказівник на дані системи: біти hardware описують наявне обладнання, services показують доступність сервісів, а `audio` задає кількість голосів. `ram_free` означає найбільший вільний блок внутрішньої RAM; заряд −1 означає, що значення невідоме. Біт не замінює згоду гравця. Параметри панелі, полотна й рендерера читай через [дисплей і графіку](../sdk-ref-graphics/); після зміни контролера онови [опис вводу](../sdk-ref-input/).
 
-Структура доступна лише для читання. Клас дисплея — `ARC_DISPLAY_MONO` або `ARC_DISPLAY_COLOR`. `battery_percent` повертає −1, якщо рівень невідомий. `ram_free` — найбільший вільний блок внутрішньої пам’яті, не вся RAM. `render` — `ARC_RENDER_SOFTWARE` (1) або `ARC_RENDER_GPU` (2); `images` — скільки зображень можна зареєструвати водночас; `effects` має біт `1 << ARC_FX_*` для кожного [ефекту](../sdk-ref-graphics/#ефекти), який показує плата. Перевіряй `flags` побітовим І. Після зміни геймпада перечитай доступні кнопки. Прапорець можливості не означає згоду гравця.
+
+## Інші оголошення теми
+
+<Api names="ARC_HAS_SLOT ARC_IF_* arc.caps arc.monoPanel arc.openCanvas arc_query arc_sys_bind" />

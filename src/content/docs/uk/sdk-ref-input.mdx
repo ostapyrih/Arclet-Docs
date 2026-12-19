@@ -8,24 +8,25 @@ import { sdk } from '../../../data/sdk.json';
 
 [Покажчик API](../sdk-reference/) · [Інструкція](../sdk-api/) · SDK **{sdk}** · `<arclet/arclet.h>`
 
-## Стан кнопок
+## Стан вводу
 
-<Api names="input_update buttons_held buttons_pressed buttons_released" />
+<Api names="input.info ArcInputInfo input.update input.held input.pressed input.released arc.held arc.pressed arc.released" />
 
-<Api names="arc.held arc.pressed arc.released" />
-
-`next_frame()` вже оновлює стан. Викликай `input_update()` лише за власного керування кадрами. Маски означають відповідно затиснуті, щойно натиснуті й щойно відпущені кнопки. Обгортки C++ повертають true для **будь-якого** збігу. Для комбінації порівняй `(sys->buttons_held() & mask) == mask`.
-
-`ARC_BTN_CORE` = `ARC_BTN_DPAD` (вгору, вниз, вліво, вправо) та A і B. Додаткові суфікси `ARC_BTN_`: X, Y, L1, R1, L2, R2, START, SELECT, L3, R3. Перевіряй `caps()->buttons`.
+`sys->input->info(&info)` описує доступні зараз кнопки, кількість осей і наявність вказівника. Онови ці дані, коли зміниться геймпад. Гра може запитувати дії confirm, back і move незалежно від розкладки плати. `sys->core->next_frame()` оновлює ввід один раз; самостійно викликай `sys->input->update()` лише за власного відліку кадрів. Маски показують утримані, щойно натиснуті та щойно відпущені кнопки. Для комбінації перевіряй `(sys->input->held() & mask) == mask`.
 
 ## Повтор
 
-<Api names="button_frames set_repeat buttons_repeat arc.repeat" />
+<Api names="input.frames input.set_repeat input.repeat arc.repeat" />
 
-Передавай один біт до `button_frames`; нуль кадрів означає, що кнопку відпустили. Повтор включає перше натискання, далі діють затримка й інтервал у мілісекундах. `set_repeat(0, 0)` вимикає автоповтор.
+Передавай у `frames` один біт кнопки; нуль означає, що вона відпущена. Повтор включає перше натискання й подальші спрацьовування після заданої затримки з указаним інтервалом у мілісекундах. `sys->input->set_repeat(0, 0)` вимикає повтор.
 
-## Геймпад
+## Стіки, вказівник і вібрація
 
-<Api names="input_sources stick rumble arc.rumble" />
+<Api names="input.stick input.pointer ArcPointer input.rumble arc.rumble" />
 
-`input_sources` повертає біти `ARC_INPUT_BUTTONS` та/або `ARC_INPUT_GAMEPAD`. Перевір `caps()->axes` (0, 2, 4) перед читанням осей 0–3: ліві X/Y, праві X/Y. Діапазон −32767…32767, від’ємний Y — вгору. Без стіка результат 0, як у нейтральній позиції. `rumble` запитує вібрацію в мілісекундах на пристрої з `ARC_CAP_RUMBLE`; `arc::rumble` — обгортка C++.
+`ArcInputInfo.axes` дорівнює 0, 2 або 4. Осі 0/1 відповідають лівим X/Y, 2/3 правим X/Y. Діапазон від −32767 до 32767; від’ємний Y спрямований угору. Відсутній стік дає нуль. Вказівник повертає координати **полотна**, стан утримання, натискання й відпускання; без вказівника всі поля нульові. Тривалість вібрації задавай у мілісекундах; ефект буде лише на обладнанні з вібрацією.
+
+
+## Інші оголошення теми
+
+<Api names="arc.pointer" />

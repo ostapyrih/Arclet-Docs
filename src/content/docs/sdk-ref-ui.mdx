@@ -20,7 +20,7 @@ Namespace `arc::game_ui`. Draw calls are immediate. Keep state objects between f
 
 Construct `Painter` after world drawing. It sets camera zero, full clip and small font. Destruction applies `Restore`; default is camera zero, full clip and main font. No previous state is inferred. Theme colors index the active palette. The theme reference lives only as long as its painter.
 
-`Rect` stores a pixel size, not the right and bottom coordinates. Zero clip width in `Restore` means full canvas. Create `Painter` only after `gfx_begin` succeeds.
+`Rect` stores a pixel size, not the right and bottom coordinates. Zero clip width in `Restore` means full canvas. Create `Painter` only after `arc::openCanvas()` succeeds.
 
 ## Panels, text & images
 

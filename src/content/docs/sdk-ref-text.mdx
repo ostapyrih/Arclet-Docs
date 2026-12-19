@@ -10,18 +10,18 @@ import { sdk } from '../../data/sdk.json';
 
 ## Fonts
 
-<Api names="gfx_font font_data text_font arc.addFont arc.fontData arc.font ArcFont" />
+<Api names="text.font text.font_data text.use arc.addFont arc.fontData arc.font ArcFont" />
 
-Fonts are selected by handle. `ARC_FONT_SMALL`, `ARC_FONT_MAIN` and `ARC_FONT_LARGE` (1–3) are the built-in 4×6, 5×7 and 8×16 fonts. Register a custom font once with `gfx_font`: it returns a handle above zero, or an error when `ARC_GFX_FONTS` (8, the built-in ones included) are in use. `font_data` returns a font's metrics and glyphs, or null for an unknown handle. A custom 1-bit font needs sorted codepoints. Bitmap rows use `(w+7)/8` bytes, most significant bit leftmost. Null `advance` means fixed cell width. Keep a registered font's data alive until the game exits.
+Fonts are selected by handle. `ARC_FONT_SMALL`, `ARC_FONT_MAIN` and `ARC_FONT_LARGE` (1–3) are the built-in 4×6, 5×7 and 8×16 fonts. Register a custom font once with `sys->text->font`: it returns a handle above zero, or an error when `ARC_GFX_FONTS` (8, the built-in ones included) are in use. `sys->text->font_data` returns a font's metrics and glyphs, or null for an unknown handle. A custom 1-bit font needs sorted codepoints. Bitmap rows use `(w+7)/8` bytes, most significant bit leftmost. Null `advance` means fixed cell width. Keep a registered font's data alive until the game exits.
 
 ## Measure & draw
 
-<Api names="text_draw text_width text_box arc.text" />
+<Api names="text.draw text.width text.box arc.text" />
 
-`text_width` measures UTF-8 without drawing. `text_draw` returns width and anchors at `x` according to `ARC_ALIGN_LEFT`, `ARC_ALIGN_CENTER` or `ARC_ALIGN_RIGHT`. `text_box` wraps at width `w` and returns **height**. All dimensions are pixels.
+`sys->text->width` measures UTF-8 without drawing. `sys->text->draw` returns width and anchors at `x` according to `ARC_ALIGN_LEFT`, `ARC_ALIGN_CENTER` or `ARC_ALIGN_RIGHT`. `sys->text->box` wraps at width `w` and returns **height**. All dimensions are pixels.
 
 ## Strings
 
-<Api names="language tr arc.tr ArcStrings" />
+<Api names="core.language text.tr arc.tr ArcStrings" />
 
-`language()` gives `ARC_LANG_EN` or `ARC_LANG_UK`. Use an ID below `count`. The table index is `language * count + id`. A null translation falls back to English. Treat the returned string as borrowed.
+`sys->core->language()` gives `ARC_LANG_EN` or `ARC_LANG_UK`. Use an ID below `count`. The table index is `language * count + id`. A null translation falls back to English. Treat the returned string as borrowed.

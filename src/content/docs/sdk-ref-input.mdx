@@ -10,22 +10,23 @@ import { sdk } from '../../data/sdk.json';
 
 ## Snapshot
 
-<Api names="input_update buttons_held buttons_pressed buttons_released" />
+<Api names="input.info ArcInputInfo input.update input.held input.pressed input.released arc.held arc.pressed arc.released" />
 
-<Api names="arc.held arc.pressed arc.released" />
-
-`next_frame()` already updates input. Use `input_update()` only when pacing frames yourself. The three masks represent down now, newly down and newly up respectively. C++ helpers return true for **any** matching bit. To require a chord, compare `(sys->buttons_held() & mask) == mask`.
-
-`ARC_BTN_CORE` = `ARC_BTN_DPAD` (Up, Down, Left, Right) + A and B. Optional `ARC_BTN_` suffixes: X, Y, L1, R1, L2, R2, START, SELECT, L3, R3. Check `caps()->buttons`.
+`sys->input->info(&info)` reports the buttons available now, axis count and pointer presence. Refresh it when a gamepad changes. A game can request actions such as confirm, back and move without assuming a fixed board layout. `sys->core->next_frame()` refreshes input once; call `sys->input->update()` yourself only if you own the frame clock. The three masks mean down, newly pressed and newly released. To require a chord, test `(sys->input->held() & mask) == mask`.
 
 ## Repeat
 
-<Api names="button_frames set_repeat buttons_repeat arc.repeat" />
+<Api names="input.frames input.set_repeat input.repeat arc.repeat" />
 
-Pass one button bit to `button_frames`; zero frames means up. Repeat includes the first press, then repeats after the delay at the given interval, both in milliseconds. Use `set_repeat(0, 0)` to disable auto-repeat.
+Pass a single button bit to `frames`; zero means up. Repeat includes the first press and then repeats after the configured delay and interval in milliseconds. Use `sys->input->set_repeat(0, 0)` to disable repeat.
 
-## Gamepad
+## Sticks, pointer & rumble
 
-<Api names="input_sources stick rumble arc.rumble" />
+<Api names="input.stick input.pointer ArcPointer input.rumble arc.rumble" />
 
-`input_sources` returns `ARC_INPUT_BUTTONS` and/or `ARC_INPUT_GAMEPAD` bits. Check `caps()->axes` (0, 2, 4) before querying axes 0–3: left X/Y, right X/Y. Range −32767…32767, negative Y is up. Missing sticks read 0, indistinguishable from neutral. `rumble` requests vibration in milliseconds on hardware with `ARC_CAP_RUMBLE`; `arc::rumble` is the C++ wrapper.
+`ArcInputInfo.axes` is 0, 2 or 4. Axis IDs 0/1 are left X/Y; 2/3 are right X/Y. Values range from −32767 to 32767; negative Y is up. Missing sticks read zero. A pointer reports position in **canvas** coordinates and down/pressed/released state; the record is zero without a pointer. Rumble takes milliseconds and has an effect only on supporting hardware.
+
+
+## Other declarations in this domain
+
+<Api names="arc.pointer" />

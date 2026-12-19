@@ -12,13 +12,15 @@ import { sdk } from '../../../data/sdk.json';
 
 ## arc::Database
 
+<Api names="database.begin database.write database.poll database.read database.cancel" />
+
 <Api names="Database.available Database.busy Database.get Database.put Database.erase Database.poll Database.read Database.cancel" />
 
-Оголоси можливість `cloud-database`; Arclet OS 0.1.43 або новіша. `available()` перевіряє `ARC_CAP_CLOUD_DATABASE`; якщо false, запит не надсилається. `get`, `put` і `erase` повертають **0, коли запит запущено**, або локальну помилку: `ARC_DATABASE_UNAVAILABLE` (−100), `ARC_DATABASE_BUSY` (−99), `ARC_DATABASE_INVALID` (−98), `ARC_DATABASE_NO_MEMORY` (−97), `ARC_DATABASE_OFFLINE` (−96), `ARC_DATABASE_CANCELLED` (−95), `ARC_DATABASE_PROTOCOL` (−94).
+Оголоси можливість `cloud-database`. `available()` перевіряє `sys->database != nullptr`; якщо false, запит не надсилається. `get`, `put` і `erase` повертають **0, коли запит запущено**, або локальну помилку: `ARC_DATABASE_UNAVAILABLE` (−100), `ARC_DATABASE_BUSY` (−99), `ARC_DATABASE_INVALID` (−98), `ARC_DATABASE_NO_MEMORY` (−97), `ARC_DATABASE_OFFLINE` (−96), `ARC_DATABASE_CANCELLED` (−95), `ARC_DATABASE_PROTOCOL` (−94).
 
 `put` приймає JSON-**об’єкт** на 2–4096 байтів (`ARC_DATABASE_MAX_JSON`) і ненульову `schema`. Щоб створити документ, передай ревізію 0, інакше — точну ревізію з останнього читання чи запису. `erase` потребує і схеми, і ревізії. Назви колекцій і ключі — 1–48 латинських літер, цифр, дефісів або підкреслень.
 
-Викликай `poll` раз на кадр (`ARC_DATABASE_INVALID`, якщо запиту нема): 0 — очікування, 200 — читання, 204 — завершений запис чи видалення, інше додатне значення — HTTP-код (404 — нема, 409 — ревізія змінилась, 403 — заборонено, 413 — завеликий, 429 — квота). Після 200 викликай `read(buffer, capacity)`, доки `busy()` не стане false; кожен виклик повертає кількість скопійованих байтів, до `ARC_LOCAL_MAX` (230). `cancel` скасовує очікування локально; запис, який сервер уже зберіг, лишається.
+Викликай `poll` раз на кадр (`ARC_DATABASE_INVALID`, якщо запиту нема): 0 — очікування, 200 — читання, 204 — завершений запис чи видалення, інше додатне значення — HTTP-код (404 — нема, 409 — ревізія змінилась, 403 — заборонено, 413 — завеликий, 429 — квота). Після 200 викликай `read(buffer, capacity)`, доки `busy()` не стане false; кожен виклик повертає кількість скопійованих байтів. `cancel` скасовує очікування локально; запис, який сервер уже зберіг, лишається.
 
 <Api names="ArcDatabaseResult" />
 
@@ -26,6 +28,8 @@ import { sdk } from '../../../data/sdk.json';
 
 ## arc::Files
 
+<Api names="files.begin files.write files.poll files.read files.cancel" />
+
 <Api names="Files.available Files.busy Files.get Files.put Files.erase Files.poll Files.read Files.cancel" />
 
-Оголоси можливість `cloud-files`; ігровий SDK 0.1.7 і Arclet OS 0.1.48 або новіші. Виклики, значення й правила ревізій такі самі, як в `arc::Database`, з трьома відмінностями: `available()` перевіряє `ARC_CAP_CLOUD_FILES`, `put` приймає будь-які 1–4096 байтів (`ARC_FILES_MAX_BYTES`), а тип результату `ArcFilesResult` — та сама структура, що й `ArcDatabaseResult`. Колекції Files і Database — окремі.
+Оголоси можливість `cloud-files`. Виклики, значення й правила ревізій такі самі, як в `arc::Database`, з трьома відмінностями: `available()` перевіряє `sys->files != nullptr`, `put` приймає будь-які 1–4096 байтів (`ARC_FILES_MAX_BYTES`), а тип результату `ArcFilesResult` — та сама структура, що й `ArcDatabaseResult`. Колекції Files і Database — окремі.

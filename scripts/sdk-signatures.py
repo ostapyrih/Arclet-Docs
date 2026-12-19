@@ -10,8 +10,8 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-VERSION = "0.1.12"
-DIGEST = "81e700b01e7bef1c57dcac41eaa26b370d8e76421f7befc1bf5afc81b463cc54"
+VERSION = "0.2.0"
+DIGEST = "572dc3c0101c1ced6ee52df75a0520e67b7d3bbc663757d4c338cec882689cae"
 OUTPUT = Path(__file__).resolve().parents[1] / "src/data/sdk.json"
 
 
@@ -25,24 +25,39 @@ def extract(archive):
         return re.sub(r"/\*[\s\S]*?\*/|//.*", "", source)
 
     api = header("system_api", "engine")
-    table = api.split("typedef struct SystemApi {")[1].split("} SystemApi;")[0]
-    # Preserve the C function-pointer syntax; don't invent C++ overloads.
+    abi = header("abi", "engine")
+    if not re.search(r"#define ARC_ABI_MAJOR 1\b", abi) or not re.search(r"#define ARC_ABI_MINOR 0\b", abi):
+        raise ValueError("Expected ABI 1.0")
     entries = {}
-    for member in table.split(";"):
-        slot = re.search(r"\(\*(\w+)\)", member)
-        if slot:
-            entries[slot[1]] = " ".join(member.split()) + ";"
-        elif member.strip() not in ("", "uint16_t abi_major", "uint16_t abi_minor"):
-            raise ValueError(f"Unrecognized API member: {member}")
-    if len(entries) != 103:
-        raise ValueError(f"Unexpected SystemApi count: {len(entries)}")
+    structs = {m[2]: m[0] for m in re.finditer(
+        r"typedef struct\s+(\w+)\s*\{[^{}]*\}\s+(\w+);", api, re.S)}
+    aliases = dict((alias, source) for source, alias in re.findall(
+        r"typedef (Arc\w+Api) (Arc\w+Api);", api))
+    fields = re.findall(r"const (Arc\w+Api) \*(\w+);", structs["ArcSys"])
+    if len(fields) != 16:
+        raise ValueError(f"Unexpected ArcSys interface count: {len(fields)}")
+    for type_name, interface in fields:
+        table = structs[aliases.get(type_name, type_name)]
+        for member in table.split("{", 1)[1].split("}", 1)[0].split(";"):
+            slot = re.search(r"\(\*(\w+)\)", member)
+            if slot:
+                label = ("sys.r3d" if interface == "r3d" else interface) + "." + slot[1]
+                entries[label] = f"// sys->{interface}->{slot[1]}(...)\n" + " ".join(member.split()) + ";"
+            elif member.strip() not in ("", "ArcInterface hdr"):
+                raise ValueError(f"Unrecognized API member ({interface}): {member}")
+    online = re.search(r"enum\s*\{[^{}]*\bARC_IF_CORE\b[^{}]*\};", abi, re.S)
+    if not online:
+        raise ValueError("Missing interface identifiers")
+    entries["ARC_IF_*"] = online[0]
+    entries["ARC_HAS_SLOT"] = "\n".join(
+        re.search(r"^#define ARC_HAS_SLOT[^\n]*\n[^\n]*", abi, re.M)[0].splitlines())
     # render3d.h gives C++ its field defaults through a macro: show them as written in C++.
     r3d = re.sub(r" ARC_R3D_DEFAULT\(((?:[^()]|\([^()]*\))*)\)", r" = \1", header("render3d", "engine"))
-    for source in [api, header("memory", "engine"), header("local", "engine"), r3d]:
+    for source in [abi, api, header("memory", "engine"), header("local", "engine"), r3d]:
         pattern = r"typedef struct (\w+) \{.*?\} \1;" if source is r3d else r"typedef struct[^{}]*\{[^{}]*\}\s+(\w+);"
         for struct in re.finditer(pattern, source, re.S):
             # Table members have their own entries; the driver side of render3d is not for games.
-            if struct[1] in ("SystemApi", "ArcDriverHost", "ArcRender3d"):
+            if struct[1].endswith("Api") or struct[1] in ("ArcDriverHost", "ArcRender3d"):
                 continue
             entries[struct[1]] = "\n".join(line.rstrip() for line in struct[0].splitlines())
     # Results of the Cloud Data, matchmaking and Runtime instance clients.
@@ -62,6 +77,8 @@ def extract(archive):
             signature, name = matched.groups()
             decl = " ".join(signature.split()) + ";"
             key = scope + name
+            if key in entries and entries[key].startswith("// sys->"):
+                raise ValueError(f"Function key collides with ABI interface member: {key}")
             entries[key] = (entries[key] + "\n" if key in entries else "") + decl
 
     def methods(source, names):
@@ -70,7 +87,7 @@ def extract(archive):
             content = content.split("\n};", 1)[0].split("public:")[-1].split("private:")[0]
             functions(content, name + ".", 2)
 
-    functions(api.split("} SystemApi;")[1])
+    functions(api.split("} ArcSys;")[1])
     functions(header("arclet"), "arc.")
     methods(header("arclet"), ["Achievement"])
     d2 = header("arclet_2d")
@@ -86,6 +103,12 @@ def extract(archive):
         ("matchmaking", ["Matchmaking"]), ("runtime_instances", ["RuntimeInstances"]),
     ]:
         methods(header(filename), names)
+    # Database and Files share these public C++ methods through their base.
+    cloud = header("cloud_client").split(" public:", 1)[1].split(" protected:", 1)[0]
+    for scope in ("Database.", "Files."):
+        functions(cloud, scope, 2)
+        entries.pop(scope + "mark", None)
+    entries.pop("arc.arc_canvas_open", None)
     for filename, prefix, names in [
         ("arclet_2d", "d2", "Rect ActorSprite"),
         ("game_ui", "game_ui", "Rect Theme Image Restore Entry Event"),

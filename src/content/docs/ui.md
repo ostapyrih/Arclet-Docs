@@ -58,9 +58,9 @@ using namespace arc::game_ui;
 extern "C" int game_main(const ArcSys *sys) {
   const bool mono = arc::monoPanel();
   if (arc::openCanvas()) return 1;
-  sys->gfx_palette(0, courier_palette_count, courier_palette);
+  sys->gfx->palette(0, courier_palette_count, courier_palette);
   static constexpr uint8_t levels[256] = {0, 0, 0, 4, 7, 8, 9, 16, 9, 10, 16, 13, 13, 8, 11, 0};
-  if (mono) sys->gfx_mono_map(levels);
+  if (mono) sys->gfx->mono_map(levels);
   const Theme theme = mono ? Theme{} : Theme{1, 4, 7, 6, 10, 10, 0, 2};
   const int w = arc::width(), h = arc::height();
   InputGate gate;

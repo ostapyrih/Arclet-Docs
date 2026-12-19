@@ -5,7 +5,11 @@ const prefix = Astro.currentLocale === 'uk' ? 'uk/' : '';
 const pages = await getCollection('docs', page => page.id.startsWith(prefix + 'sdk-ref-'));
 function displayName(key: string, slug: string) {
   if (!key.includes('.')) return key;
-  const [scope, member] = key.split('.');
+  const [scope, member, slot] = key.split('.');
+  const interfaces = new Set(['core','display','gfx','text','input','audio','saves','memory',
+    'resources','net','local','online','database','files','achievements']);
+  if (scope === 'sys' && member === 'r3d') return 'sys->r3d->' + slot;
+  if (interfaces.has(scope)) return 'sys->' + scope + '->' + member;
   const library = slug === 'sdk-ref-2d' ? 'd2' : slug === 'sdk-ref-ui' ? 'game_ui'
     : slug.startsWith('sdk-ref-3d') ? 'r3d' : '';
   const ns = library ? 'arc::' + library : 'arc';

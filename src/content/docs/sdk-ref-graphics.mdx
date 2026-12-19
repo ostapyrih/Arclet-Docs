@@ -10,64 +10,60 @@ import { sdk } from '../../data/sdk.json';
 
 ## Canvas
 
-<Api names="gfx_begin gfx_width gfx_height gfx_end_frame" />
+<Api names="display.info ArcDisplayInfo display.choose ArcCanvasRequest display.open display.mode ArcCanvasMode" />
+
+<Api names="gfx.info ArcGfxInfo gfx.width gfx.height gfx.end_frame" />
 
 <Api names="arc.width arc.height arc.endFrame" />
 
-`gfx_begin` returns 0 on success, negative on unsupported mode or insufficient memory. `ARC_GFX_MONO` uses 128×64 and 16 dithered levels. `ARC_GFX_COLOR16` and `ARC_GFX_COLOR256` use 160×120 at 4 and 8 bits per pixel respectively. Query logical dimensions **after** success. Present once; the call may wait for a busy display.
+Use `sys->display->info(&panel)` for the physical panel, safe margins and supported formats. Choose a canvas with `sys->display->choose(&request, &mode)`, then open the returned mode with `sys->display->open(&mode)`. Request dimensions in canvas pixels and formats as bits (`1u << ARC_CANVAS_INDEX4`, for example). FIT uses a centered integer scale; NATIVE uses scale 1. Handle a negative result before drawing. Read `gfx->width()` and `gfx->height()` after success. `arc::openCanvas()` is a convenience request, not the size of every display.
 
 ## Palette & clipping
 
-<Api names="gfx_palette gfx_mono_map gfx_remap gfx_clip gfx_camera arc.camera" />
+<Api names="gfx.palette gfx.mono_map gfx.remap gfx.clip gfx.camera arc.camera" />
 
 Drawing takes palette indices, not RGB565 literals. Upload `count` RGB565 entries starting at `first`. Mono levels are 0–16 per color; null restores luminance mapping. Remap affects later draws; setting `from == to` resets that index. A clip width ≤ 0 restores the full canvas. Camera offsets apply to images and maps, not ordinary primitives.
 
 ## Primitives
 
-<Api names="gfx_clear gfx_pixel gfx_line gfx_rect gfx_fill_rect gfx_circle gfx_fill_circle" />
+<Api names="gfx.clear gfx.pixel gfx.line gfx.rect gfx.fill_rect gfx.circle gfx.fill_circle" />
 
 <Api names="arc.clear arc.pixel arc.line arc.rect arc.fillRect arc.circle arc.fillCircle" />
 
-Coordinates are pixels. Lines take two endpoints; rectangles take an origin and dimensions, circles a center and radius. `fill` variants draw the interior. The finished frame cannot be read back: keep pixels you need to read in a [surface](#surfaces), and ask [what is under a point](#what-is-under-a-point) with `gfx_pick`.
+Coordinates are pixels. Lines take two endpoints; rectangles take an origin and dimensions, circles a center and radius. `fill` variants draw the interior. The finished frame cannot be read back: keep pixels you need to read in a [surface](#surfaces), and ask [what is under a point](#what-is-under-a-point) with `sys->gfx->pick`.
 
 ## Images
 
-<Api names="gfx_image gfx_draw gfx_release arc.image arc.draw" />
+<Api names="gfx.image gfx.draw gfx.release arc.image arc.draw" />
 
 <Api names="ArcSprite" />
 
-Register image data once with `gfx_image` and draw it by handle. Handles are greater than zero; the same data returns the same handle, so registering again is cheap but not free. Errors are `ARC_GFX_EINVAL` (−1), `ARC_GFX_EFULL` (−2, more than `ARC_GFX_IMAGES` = 64 images and surfaces), `ARC_GFX_ENOMEM` (−3) and `ARC_GFX_EUNSUPPORTED` (−4). Keep the data unchanged until the game exits; the backend may copy it. `gfx_release` forgets a handle.
+Register image data once with `sys->gfx->image` and draw it by handle. Handles are greater than zero; the same data returns the same handle, so registering again is cheap but not free. Errors are `ARC_GFX_EINVAL` (−1), `ARC_GFX_EFULL` (−2, the `ArcGfxInfo.images` handle limit is full), `ARC_GFX_ENOMEM` (−3) and `ARC_GFX_EUNSUPPORTED` (−4). Keep the data unchanged until the game exits; the backend may copy it. `sys->gfx->release` forgets a handle.
 
 Use zero-based frame indices and world coordinates (the camera applies). Combine `ARC_FLIP_X` and `ARC_FLIP_Y` in `flags`. A sprite row occupies `w` bytes at 8 bpp or `(w+1)/2` at 4 bpp, high nibble first; `transparent` is the see-through index or `ARC_NO_COLOR`. The `arc::draw(const ArcSprite&, …)` overload registers on each call; prefer a handle in loops.
 
 ## Tilemaps
 
-<Api names="gfx_tilemap arc.tilemap ArcTilemap" />
+<Api names="gfx.tilemap arc.tilemap ArcTilemap" />
 
 The tiles are the frames of the image passed as `tiles`. `tile_w` and `tile_h` must equal that image's frame size, and the image cannot be an RGB565 surface; otherwise nothing is drawn. Each row-major map byte selects a tile frame; `ARC_NO_COLOR` is an empty tile. The origin is in world coordinates. Keep the map array valid while drawing.
 
 ## Surfaces
 
-<Api names="gfx_surface gfx_touch" />
+<Api names="gfx.surface gfx.touch" />
 
-A surface is `w × h` pixels the game computes or reads, allocated from the game's memory budget. `format` is `ARC_PIXELS_INDEX4` (two indices per byte, high nibble first), `ARC_PIXELS_INDEX8` or `ARC_PIXELS_RGB565`. `*pixels` receives the memory: rows of `(w × bits + 7) / 8` bytes. After changing pixels call `gfx_touch`; draws use the contents as they were at the last touch. Draw a surface with `gfx_draw` (frame 0) like any image and free it with `gfx_release`.
+A surface is `w × h` pixels the game computes or reads, allocated from the game's memory budget. `format` is `ARC_PIXELS_INDEX4` (two indices per byte, high nibble first), `ARC_PIXELS_INDEX8` or `ARC_PIXELS_RGB565`. `*pixels` receives the memory: rows of `(w × bits + 7) / 8` bytes. After changing pixels call `sys->gfx->touch`; draws use the contents as they were at the last touch. Draw a surface with `sys->gfx->draw` (frame 0) like any image and free it with `sys->gfx->release`.
 
-RGB565 surfaces have no transparency and ignore remap; each colour is mapped to the nearest colour the canvas can show (16 on a 4 bpp canvas). The `arc::Surface` helper wraps this: `create(w, h, format)`, `pixels`, `stride()`, `rgb565()`, `touch()`, `draw(x, y)` and `release()`.
+An RGB565 surface maps colours to the canvas palette. Pass `ARC_NO_COLOR` for an opaque surface; when a transparent key is requested, `ARC_RGB565_KEY` is skipped. Use `arc::Surface::stride()` for row size, and `touch()` after writing the pixels.
 
 ## Effects
 
-<Api names="gfx_effect arc.effect" />
+<Api names="gfx.effect arc.effect" />
 
-Effects apply to the whole frame from now on. `ARC_FX_SCANLINES` darkens every other panel line (strength 1–255); `ARC_FX_PIXELATE` shows the frame in blocks (strength 2–16). Strength 0 turns an effect off. The call returns 0, or `ARC_GFX_EUNSUPPORTED` when the board cannot show the effect: check bit `1 << ARC_FX_*` in [`caps()->effects`](../sdk-ref-runtime/#arccaps). The software backend shows scanlines on colour displays only.
+Effects apply to the whole frame from now on. `ARC_FX_SCANLINES` darkens every other panel line (strength 1–255); `ARC_FX_PIXELATE` shows the frame in blocks (strength 2–16). Strength 0 turns an effect off. The call returns 0, or `ARC_GFX_EUNSUPPORTED` when the board cannot show the effect: check bit `1 << ARC_FX_*` in `ArcGfxInfo.effects`. The software backend shows scanlines on colour displays only.
 
 ## What is under a point
 
-<Api names="gfx_tag gfx_pick arc.tag arc.pick" />
+<Api names="gfx.tag gfx.pick arc.tag arc.pick" />
 
-Images, filled rectangles and filled circles drawn after `gfx_tag(t)` carry `t` until the next `gfx_tag`; 0 means no tag. `gfx_pick(x, y)` returns the tag of the topmost tagged shape covering canvas point `x, y` in the **last shown** frame, or 0. A transparent image pixel does not cover. The answer comes from the drawn shapes, not from frame pixels.
-
-## Raw Mono
-
-<Api names="present_mono" />
-
-Alternative to the indexed canvas. Pass a 1024-byte Arduboy frame (128×64, eight vertical pixels per byte). The call waits only for pickup of the previous frame.
+Images, filled rectangles and filled circles drawn after `sys->gfx->tag(t)` carry `t` until the next `sys->gfx->tag`; 0 means no tag. `sys->gfx->pick(x, y)` returns the tag of the topmost tagged shape covering canvas point `x, y` in the **last shown** frame, or 0. A transparent image pixel does not cover. The answer comes from the drawn shapes, not from frame pixels.

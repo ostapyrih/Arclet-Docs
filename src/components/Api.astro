@@ -6,11 +6,7 @@ interface Props { names: string }
 const names = Astro.props.names.split(/\s+/);
 const code = names.map(name => {
   if (!Object.hasOwn(declarations, name)) throw new Error('Unknown SDK declaration: ' + name);
-  const declaration = declarations[name as keyof typeof declarations];
-  // The released snapshot can still contain the retired fields. The wire
-  // bytes survive, but the live API no longer exposes checkpoint controls.
-  if (name === 'ArcSessionRequest') return declaration.replace(/, save\[25\]/, ', reserved[25]');
-  return declaration;
+  return declarations[name as keyof typeof declarations];
 }).join('\n');
 ---
 <div class="sdk-declarations">

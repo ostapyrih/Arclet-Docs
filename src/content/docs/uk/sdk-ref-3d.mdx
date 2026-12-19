@@ -8,23 +8,23 @@ import { sdk } from '../../../data/sdk.json';
 
 [Покажчик API](../sdk-reference/) · [Інструкція](../3d/) · SDK **{sdk}** · `<arclet/r3d.h>`, `<arclet/render3d.h>`
 
-Простір імен `arc::r3d` над викликами `r3d_*` у `SystemApi`. Додай функцію `3d` у `game.json` (`requires` або `uses`) і кольоровий дисплей. Сцену малює 3D-драйвер консолі: `soft3d` на ESP32 і ESP32-S3, а на платі з прискорювачем — драйвер для нього. Гра ніколи не читає готовий 3D-кадр і його глибину.
+Обгортки C++ з `arc::r3d` викликають функції таблиці ABI `sys->r3d`. Оголоси можливість 3D і перевір наявність таблиці перед малюванням. Готовим кадром і буфером глибини керує драйвер.
 
 ## Драйвер
 
-<Api names="r3d.available r3d.hasEffect r3d.canvas r3d.color" />
+<Api names="sys.r3d.info ArcR3dInfo r3d.available r3d.hasEffect r3d.canvas r3d.color" />
 
-`available()` істинне, поки для гри завантажено драйвер (`caps()->render3d` — його `ARC_R3D_VERSION`). Без драйвера, на моно консолі чи коли його не встановлено, кожен виклик повертає `ARC_GFX_EUNSUPPORTED`. `canvas()` один раз просить кольорове полотно з палітрою RGB332, спільне для сцени й HUD (індекс 254 — білий); `color` дає його індекс для кольору RGB565.
+Перевір `arc::r3d::available()`: якщо інтерфейсу 3D немає, перейди до запасного режиму, не викликаючи функцій рендерингу. `sys->r3d->info(&info)` повертає версію драйвера, розміри області виводу та доступні ефекти. `canvas()` запитує кольорове полотно з палітрою RGB332 для сцени й HUD; перевір результат перед малюванням.
 
 ## Записи
 
 <Api names="r3d.aliases ArcPoint3 ArcPose3 ArcVertex3 ArcLight3" />
 
-Розмір сцени `ARC_R3D_WIDTH` × `ARC_R3D_HEIGHT` (160 × 120). +X праворуч, +Y угору, +Z уперед, у цілих одиницях зі знаком, фокусна відстань 96 пікселів. Пози — у градусах зі знаком. Текстурні координати 0…1024 покривають один повтор від лівого верхнього кута; нульова нормаль означає нормаль грані. Напрям світла вказує на джерело.
+Дізнайся розмір області драйвера через `ArcR3dInfo.view_w` та `view_h`; SDK визначає `ARC_R3D_WIDTH` і `ARC_R3D_HEIGHT` для цього API. +X праворуч, +Y угору, +Z уперед, у цілих одиницях зі знаком, фокусна відстань 96 пікселів. Пози — у градусах зі знаком. Текстурні координати 0…1024 покривають один повтор від лівого верхнього кута; нульова нормаль означає нормаль грані. Напрям світла вказує на джерело.
 
 ## Ресурси
 
-<Api names="r3d_texture r3d_mesh r3d_touch r3d_release r3d.texture r3d.mesh r3d.touch r3d.release" />
+<Api names="sys.r3d.texture sys.r3d.mesh sys.r3d.touch sys.r3d.release r3d.texture r3d.mesh r3d.touch r3d.release" />
 
 <Api names="ArcTexture3 ArcMaterial3 ArcFace3 ArcMesh3" />
 
@@ -32,7 +32,7 @@ import { sdk } from '../../../data/sdk.json';
 
 ## Кадр
 
-<Api names="r3d_begin r3d_draw r3d_face r3d_end r3d.begin r3d.draw r3d.face r3d.triangle r3d.end" />
+<Api names="sys.r3d.begin sys.r3d.draw sys.r3d.face sys.r3d.end r3d.begin r3d.draw r3d.face r3d.triangle r3d.end" />
 
 <Api names="ArcView3 ArcDraw3" />
 
@@ -40,8 +40,13 @@ import { sdk } from '../../../data/sdk.json';
 
 ## Тіні, ефекти, pick
 
-<Api names="r3d_shadow r3d.shadow ArcShadow3 r3d_effect r3d.effect r3d_pick r3d.pick" />
+<Api names="sys.r3d.shadow r3d.shadow ArcShadow3 sys.r3d.effect r3d.effect sys.r3d.pick r3d.pick" />
 
-`shadow` кидає тіні від сіток кадру: `ARC_SHADOW3_MAP` — карта тіней над обмеженим об'ємом (16…128 клітинок на бік, `pcf` для м'якших країв) або `ARC_SHADOW3_PLANE` — проєкція фігур на підлогу. `effect` просить `ARC_FX3_CEL`, `CHROMATIC`, `ANTIALIAS`, `BLOOM` чи `MOTION` із силою; їх застосовує `end` у порядку запиту (до 8). Які ефекти є в драйвера, кажуть `caps()->effects3d` і `hasEffect`. `pick(x, y)` після `end` повертає тег найближчої позначеної сітки в точці сцени або 0.
+`shadow` кидає тіні від сіток кадру: `ARC_SHADOW3_MAP` — карта тіней над обмеженим об'ємом (16…128 клітинок на бік, `pcf` для м'якших країв) або `ARC_SHADOW3_PLANE` — проєкція фігур на підлогу. `effect` просить `ARC_FX3_CEL`, `CHROMATIC`, `ANTIALIAS`, `BLOOM` чи `MOTION` із силою; їх застосовує `end` у порядку запиту (до 8). Які ефекти є в драйвера, кажуть `ArcR3dInfo.effects` і `hasEffect`. `pick(x, y)` після `end` повертає тег найближчої позначеної сітки в точці сцени або 0.
 
 Приклад: [сітка, поза й прохід](../3d-scene/) · [Анімація](../sdk-ref-3d-animation/)
+
+
+## Інші оголошення теми
+
+<Api names="r3d.info" />

@@ -10,18 +10,18 @@ import { sdk } from '../../data/sdk.json';
 
 ## Tone sequences
 
-<Api names="tone tone_sequence tone_stop tone_playing" />
+<Api names="audio.tone audio.tone_sequence audio.tone_stop audio.tone_playing" />
 
-`caps()->audio` is 0 for silence, 1 for a square-wave piezo on channel 0, 4 for the mixer. `tone` uses Hz and milliseconds: 0 Hz is silent, 0 ms holds the tone. Sequence arrays alternate frequency and duration, ending with `ARC_TONES_END` or `ARC_TONES_REPEAT`. Keep the array alive until playback stops. `tone_playing` reports whether it is active.
+Check `sys->audio` before calling this optional interface. `sys->core->caps()->audio` is 0 for silence, 1 for a square-wave piezo on channel 0, 4 for the mixer. `sys->audio->tone` uses Hz and milliseconds: 0 Hz is silent, 0 ms holds the tone. Sequence arrays alternate frequency and duration, ending with `ARC_TONES_END` or `ARC_TONES_REPEAT`. Keep the array alive until playback stops. `sys->audio->tone_playing` reports whether it is active.
 
 ## Notes & samples
 
-<Api names="snd_note snd_sample snd_stop arc.note ArcSample" />
+<Api names="audio.note audio.sample audio.stop arc.note ArcSample" />
 
-Channels 0–3, volume 0–15. `snd_note` holds when `ms` is 0. Wave IDs: `ARC_WAVE_SQUARE`, `ARC_WAVE_TRIANGLE`, `ARC_WAVE_NOISE`, `ARC_WAVE_SAMPLE`. Use `snd_sample` with signed 8-bit PCM, length in samples and rate in Hz. `snd_stop` targets one channel.
+Channels 0–3, volume 0–15. `sys->audio->note` holds when `ms` is 0. Wave IDs: `ARC_WAVE_SQUARE`, `ARC_WAVE_TRIANGLE`, `ARC_WAVE_NOISE`, `ARC_WAVE_SAMPLE`. Use `sys->audio->sample` with signed 8-bit PCM, length in samples and rate in Hz. `sys->audio->stop` targets one channel.
 
 ## Tracker
 
-<Api names="music_play music_stop music_playing arc.music ArcSong" />
+<Api names="audio.music_play audio.music_stop audio.music_playing arc.music ArcSong" />
 
-Keep the song, samples and their arrays alive during playback. Each of `rows × channels` cells is two bytes: note (0 keep, 1 stop, 12–127 MIDI) and volume/wave (high/low nibble). `row_ms` sets duration; `loop` repeats from `loop_row`. `music_playing` tests song playback.
+Keep the song, samples and their arrays alive during playback. Each of `rows × channels` cells is two bytes: note (0 keep, 1 stop, 12–127 MIDI) and volume/wave (high/low nibble). `row_ms` sets duration; `loop` repeats from `loop_row`. `sys->audio->music_playing` tests song playback.

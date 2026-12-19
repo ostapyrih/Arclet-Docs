@@ -7,9 +7,9 @@ import { sdk } from '../../data/sdk.json';
 
 [A–Z symbol index](../sdk-symbols/) · [Manifest guide](../sdk/) · [Build and inspect](../cli-ref-project/)
 
-**Reference snapshot: game SDK {sdk} · ABI 0.1.** Browse all 85 function pointers in `SystemApi`, the C++ wrappers from `arclet.h` and selected public game libraries. Signatures come from the verified {sdk} archive. For new builds, use [game SDK %SDK%](../cli-install/).
+**Reference snapshot: game SDK {sdk} · ABI 1.0.** Browse the 16 versioned game interfaces in `ArcSys`, the C++ wrappers from `arclet.h`, and the game libraries. The declarations come from the verified {sdk} release archive. For new builds, use [game SDK %SDK%](../cli-install/).
 
-For `uint32_t (*millis)(void)` call `sys->millis()`. C++ declarations appear inside their named namespace or class: `arc::nextFrame()` for a wrapper, `arc::r3d::begin(view)` in the `arc::r3d` namespace.
+For `core.millis`, call `sys->core->millis()`. Optional interfaces may be null; the OS checks package requirements before launch. C++ declarations appear inside their named namespace or class: `arc::nextFrame()` for a wrapper, `arc::r3d::begin(view)` in the `arc::r3d` namespace.
 
 ## System calls & wrappers
 

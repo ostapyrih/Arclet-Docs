@@ -10,18 +10,18 @@ import { sdk } from '../../../data/sdk.json';
 
 ## Послідовності тонів
 
-<Api names="tone tone_sequence tone_stop tone_playing" />
+<Api names="audio.tone audio.tone_sequence audio.tone_stop audio.tone_playing" />
 
-`caps()->audio`: 0 — звуку немає, 1 — прямокутна хвиля на каналі 0 п’єзоелемента, 4 — повний мікшер. `tone` приймає герци й мілісекунди: 0 Гц — тиша, 0 мс — звучання до зупинки. У масиві чергуй частоту та тривалість, наприкінці — `ARC_TONES_END` або `ARC_TONES_REPEAT`. Зберігай масив до зупинки. `tone_playing` показує стан відтворення.
+Перед викликами перевір `sys->audio`: це необов’язковий інтерфейс. `sys->core->caps()->audio`: 0 — звуку немає, 1 — прямокутна хвиля на каналі 0 п’єзоелемента, 4 — повний мікшер. `sys->audio->tone` приймає герци й мілісекунди: 0 Гц — тиша, 0 мс — звучання до зупинки. У масиві чергуй частоту та тривалість, наприкінці — `ARC_TONES_END` або `ARC_TONES_REPEAT`. Зберігай масив до зупинки. `sys->audio->tone_playing` показує стан відтворення.
 
 ## Ноти та семпли
 
-<Api names="snd_note snd_sample snd_stop arc.note ArcSample" />
+<Api names="audio.note audio.sample audio.stop arc.note ArcSample" />
 
-Канали 0–3, гучність 0–15. За `ms` = 0 нота триває до зупинки. Форми хвилі: `ARC_WAVE_SQUARE`, `ARC_WAVE_TRIANGLE`, `ARC_WAVE_NOISE`, `ARC_WAVE_SAMPLE`. Для `snd_sample` потрібен знаковий 8-бітовий PCM, довжина у семплах, частота в Гц. `snd_stop` зупиняє один канал.
+Канали 0–3, гучність 0–15. За `ms` = 0 нота триває до зупинки. Форми хвилі: `ARC_WAVE_SQUARE`, `ARC_WAVE_TRIANGLE`, `ARC_WAVE_NOISE`, `ARC_WAVE_SAMPLE`. Для `sys->audio->sample` потрібен знаковий 8-бітовий PCM, довжина у семплах, частота в Гц. `sys->audio->stop` зупиняє один канал.
 
 ## Трекер
 
-<Api names="music_play music_stop music_playing arc.music ArcSong" />
+<Api names="audio.music_play audio.music_stop audio.music_playing arc.music ArcSong" />
 
-Під час відтворення не звільняй пісню, семпли та масиви. Кожна з `rows × channels` комірок має два байти: нота (0 продовжити, 1 зупинити, 12–127 MIDI) та гучність/хвиля (старша/молодша тетрада). `row_ms` задає тривалість. `loop` повторює від `loop_row`. `music_playing` перевіряє відтворення пісні.
+Під час відтворення не звільняй пісню, семпли та масиви. Кожна з `rows × channels` комірок має два байти: нота (0 продовжити, 1 зупинити, 12–127 MIDI) та гучність/хвиля (старша/молодша тетрада). `row_ms` задає тривалість. `loop` повторює від `loop_row`. `sys->audio->music_playing` перевіряє відтворення пісні.

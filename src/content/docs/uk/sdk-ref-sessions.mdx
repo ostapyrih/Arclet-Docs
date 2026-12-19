@@ -12,7 +12,9 @@ import { sdk } from '../../../data/sdk.json';
 
 <Api names="arc.SessionOptions Sessions.busy Sessions.create Sessions.find Sessions.join Sessions.resume Sessions.start Sessions.invite Sessions.leave Sessions.poll" />
 
-Потрібно `ARC_CAP_SESSIONS`. Запускай по одному запиту. True означає **запуск**, а не успіх на сервері. Опитуй, доки busy: 0 — очікування, 200 — успіх, інший HTTP-код — помилка, −1 — немає мережі чи запиту. Читай `result` після успіху.
+Потрібен інтерфейс `online` (`sys->online`). Запускай по одному запиту. True означає **запуск**, а не успіх на сервері. Опитуй, доки busy: 0 — очікування, 200 — успіх, інший HTTP-код — помилка, −1 — немає мережі чи запиту. Читай `result` після успіху.
+
+<Api names="online.begin online.result" />
 
 <Api names="ArcSessionRequest ArcSessionResult ArcSessionEntry" />
 
@@ -34,13 +36,13 @@ import { sdk } from '../../../data/sdk.json';
 
 <Api names="Matchmaking.busy Matchmaking.join Matchmaking.refresh Matchmaking.cancel Matchmaking.poll ArcQueueResult" />
 
-`<arclet/matchmaking.h>`, Arclet OS 0.1.50 або новіша й політика Sessions у `game.json`. `join` починає пошук у черзі цієї збірки; `refresh` і `cancel` використовують квиток, збережений у `result`. Кожен повертає true, коли запит **запущено**. `poll` повертає 0 під час очікування, 200 — коли `result` оновлено, інший HTTP-код — при помилці й −1, якщо запиту нема. `result.state` — це `ARC_QUEUE_WAITING`, `ARC_QUEUE_ASSIGNED`, `ARC_QUEUE_CANCELLED`, `ARC_QUEUE_DISABLED`, `ARC_QUEUE_EXPIRED` або `ARC_QUEUE_ENDED`. Поки чекаєш, викликай `refresh` приблизно кожні дві секунди. Після призначення `result.code` — код сесії; щоб перепід’єднатися, використовуй `Sessions::resume`. [Інструкція](../matchmaking/).
+`<arclet/matchmaking.h>`, політика Sessions у `game.json`. `join` починає пошук у черзі цієї збірки; `refresh` і `cancel` використовують квиток, збережений у `result`. Кожен повертає true, коли запит **запущено**. `poll` повертає 0 під час очікування, 200 — коли `result` оновлено, інший HTTP-код — при помилці й −1, якщо запиту нема. `result.state` — це `ARC_QUEUE_WAITING`, `ARC_QUEUE_ASSIGNED`, `ARC_QUEUE_CANCELLED`, `ARC_QUEUE_DISABLED`, `ARC_QUEUE_EXPIRED` або `ARC_QUEUE_ENDED`. Поки чекаєш, викликай `refresh` приблизно кожні дві секунди. Після призначення `result.code` — код сесії; щоб перепід’єднатися, використовуй `Sessions::resume`. [Інструкція](../matchmaking/).
 
 ## arc::RuntimeInstances
 
 <Api names="RuntimeInstances.busy RuntimeInstances.prepare RuntimeInstances.join RuntimeInstances.transfer RuntimeInstances.poll RuntimeInstances.activeCode ArcInstanceResult" />
 
-`<arclet/runtime_instances.h>`. Кожен виклик бере зареєстрований шаблон і ключ на 1–64 байти UTF-8 та запускає один запит. `poll` повертає 0 під час очікування, 200 — коли готово, −1 — при збої транспорту, інакше HTTP-код: 403 — відмовлено, 409 — зупинено, заповнено чи несумісно, 429 — квота, 503 — спробуй пізніше. `prepare` перевіряє ціль без місця; `join` і `transfer` впускають гравця. `result.id` — сталий інстанс; `result.code` — кімната допуску. `activeCode()` змінюється лише після того, як новий інстанс прийме перехід. На приставках потрібна Arclet OS 0.1.51 або новіша.
+`<arclet/runtime_instances.h>`. Кожен виклик бере зареєстрований шаблон і ключ на 1–64 байти UTF-8 та запускає один запит. `poll` повертає 0 під час очікування, 200 — коли готово, −1 — при збої транспорту, інакше HTTP-код: 403 — відмовлено, 409 — зупинено, заповнено чи несумісно, 429 — квота, 503 — спробуй пізніше. `prepare` перевіряє ціль без місця; `join` і `transfer` впускають гравця. `result.id` — сталий інстанс; `result.code` — кімната допуску. `activeCode()` змінюється лише після того, як новий інстанс прийме перехід.
 
 На сервері WASM `<arclet/runtime_server.h>` визначає два необов’язкові обробники; `packet` містить рівно `length` байтів:
 
@@ -56,3 +58,10 @@ Matchmaking, Runtime-інстанси, Sessions і Services мають один 
 <Api names="NetTransform.lerp NetVar.set NetObject.spawn NetObject.despawn NetObject.owns NetObject.snapshot NetObject.encode NetObject.apply" />
 
 `<arclet/netcode.h>`. `lerp` використовує 0–256. `NetVar<T>::set` повідомляє про зміну. Для `NetObject<State>` потрібен тривіально копійований стан до 160 байтів. Використовуй однакову структуру фіксованої ширини без проміжків. Зберігай підтверджену базу для кожного спостерігача. `encode` повертає кількість байтів, `apply` відхиляє застарілі, некоректні кадри й невідповідні бази.
+
+
+## Інші оголошення теми
+
+<Api names="arc.host arc.join arc.leave arc.poll arc.ready arc.scan arc.send" />
+
+<Api names="arc.start" />
