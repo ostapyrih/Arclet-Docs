@@ -21,4 +21,4 @@ description: "Choose the 2D or 3D guides."
 
 <span id="a-minimal-jet-scene"></span>
 
-[Model import and passes](../3d-scene/) · [3D reference](../sdk-ref-jet/)
+[Model import and passes](../3d-scene/) · [3D reference](../sdk-ref-3d/)

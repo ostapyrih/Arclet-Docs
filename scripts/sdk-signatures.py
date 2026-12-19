@@ -10,8 +10,8 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-VERSION = "0.1.10"
-DIGEST = "24e4071653e581be72a5a283db542453680f10b52219e8dbe7eb9303d6f43c38"
+VERSION = "0.1.12"
+DIGEST = "81e700b01e7bef1c57dcac41eaa26b370d8e76421f7befc1bf5afc81b463cc54"
 OUTPUT = Path(__file__).resolve().parents[1] / "src/data/sdk.json"
 
 
@@ -34,12 +34,16 @@ def extract(archive):
             entries[slot[1]] = " ".join(member.split()) + ";"
         elif member.strip() not in ("", "uint16_t abi_major", "uint16_t abi_minor"):
             raise ValueError(f"Unrecognized API member: {member}")
-    if len(entries) != 92:
+    if len(entries) != 103:
         raise ValueError(f"Unexpected SystemApi count: {len(entries)}")
-    for source in [api, header("memory", "engine"), header("local", "engine")]:
-        for struct in re.finditer(r"typedef struct[^{}]*\{[^{}]*\}\s+(\w+);", source):
-            if struct[1] == "SystemApi":
-                continue  # Table members already have individual entries.
+    # render3d.h gives C++ its field defaults through a macro: show them as written in C++.
+    r3d = re.sub(r" ARC_R3D_DEFAULT\(((?:[^()]|\([^()]*\))*)\)", r" = \1", header("render3d", "engine"))
+    for source in [api, header("memory", "engine"), header("local", "engine"), r3d]:
+        pattern = r"typedef struct (\w+) \{.*?\} \1;" if source is r3d else r"typedef struct[^{}]*\{[^{}]*\}\s+(\w+);"
+        for struct in re.finditer(pattern, source, re.S):
+            # Table members have their own entries; the driver side of render3d is not for games.
+            if struct[1] in ("SystemApi", "ArcDriverHost", "ArcRender3d"):
+                continue
             entries[struct[1]] = "\n".join(line.rstrip() for line in struct[0].splitlines())
     # Results of the Cloud Data, matchmaking and Runtime instance clients.
     for filename, name in [("database_abi", "ArcDatabaseResult"), ("queue_wire", "ArcQueueResult"),
@@ -74,8 +78,7 @@ def extract(archive):
     methods(d2, ["Animation", "Camera", "MoveResult", "Motion"])
     functions(header("game_ui"), "game_ui.")
     methods(header("game_ui"), ["Painter", "Input", "InputGate", "ListState", "Toggle", "Steps", "Confirm"])
-    functions(header("jet"), "jet.")
-    methods(header("jet"), ["View"])
+    functions(header("r3d"), "r3d.")
     for filename, names in [
         ("sessions", ["Sessions"]), ("services", ["Services"]),
         ("netcode", ["NetTransform", "NetVar", "NetObject"]),
@@ -86,7 +89,7 @@ def extract(archive):
     for filename, prefix, names in [
         ("arclet_2d", "d2", "Rect ActorSprite"),
         ("game_ui", "game_ui", "Rect Theme Image Restore Entry Event"),
-        ("jet", "jet", "Point Pose Vertex Texture Material Light Face Mesh Instance Scene Keyframe Bone BoneWeights SkinTransform Skeleton SkinWorkspace TranslucentFace Translucency DirectionalShadow ShadowPlane EffectBuffer"),
+        ("r3d", "r3d", "Keyframe Bone BoneWeights SkinTransform Skeleton SkinWorkspace"),
         ("sessions", "arc", "SessionOptions"),
     ]:
         for name in names.split():
@@ -95,10 +98,14 @@ def extract(archive):
                 raise ValueError(f"Check record {name}")
             entries[prefix + "." + name] = "\n".join(line.rstrip() for line in record[0].splitlines())
     # Keep enum choices and aliases next to their consuming APIs in the index.
-    for source, prefix in [(d2, "d2"), (header("jet"), "jet"), (header("game_ui"), "game_ui")]:
+    for source, prefix in [(d2, "d2"), (header("r3d"), "r3d"), (header("game_ui"), "game_ui")]:
         for match in re.finditer(r"^enum (?:class )?(\w+)(?:\s*:[^{}]*)?\s*\{[^{}]*\};", source, re.M):
             entries[prefix + "." + match[1]] = match[0]
-    entries["jet.Camera"] = re.search(r"^using Camera = Pose;", header("jet"), re.M)[0]
+    # arc::r3d names the C records of render3d.h; one alias group links them to the index.
+    aliases = re.findall(r"^using \w+ = Arc\w+;", header("r3d"), re.M)
+    if len(aliases) != 12:
+        raise ValueError(f"Check the r3d aliases: {len(aliases)}")
+    entries["r3d.aliases"] = "\n".join(aliases)
     # The archive is immutable, but the live reference should not teach
     # removed network operations or expose them through the symbol index.
     for retired in ("read", "write", "erase", "list"):

@@ -7,10 +7,10 @@ description: "Know what to update and what to pin."
 |---|---|---|
 | CLI | %CLI% | `arclet --version` |
 | SDK Manager | %SDK_MANAGER% | `python -m pip list` |
-| Game SDK for new builds | %SDK% (uploads accept 0.1.6–0.1.10) | `game.json` → `sdk`; `arclet sdk list` |
+| Game SDK for new builds | %SDK% (uploads accept 0.1.6–0.1.12) | `game.json` → `sdk`; `arclet sdk list` |
 | Studio Core (optional) | %STUDIO% | `python -m pip list` |
 | First release of Game UI and the `image` converter | [SDK 0.1.2](../ui/) | 0.1.1 payload was not published |
-| Native ABI | 0.2 (SDK 0.1.10) | `SystemApi` contract |
+| Native ABI | 0.3 (SDK 0.1.11 and 0.1.12) | `SystemApi` contract |
 | Arclet OS | [%OS%](https://github.com/ostapyrih/Arclet/releases/tag/v%OS%) | Device firmware; `system_version()` |
 | Game release | Your choice | `game.json` → `version`; increase for each release |
 
@@ -18,12 +18,14 @@ description: "Know what to update and what to pin."
 
 The [SDK](https://github.com/ostapyrih/Arclet-SDK) supplies headers, build tools and game-side helpers. [Arclet OS](https://github.com/ostapyrih/Arclet/tree/v%OS%) implements system calls and loads the package. Updating the CLI does not upgrade the game SDK, console or an already built game. Rebuild to ship changes to game-side code.
 
-Target **ABI 0.2** (game SDK 0.1.10) for OS %OS%. Until 1.0 the [loader](https://github.com/ostapyrih/Arclet/blob/v%OS%/os/kernel/native_abi.h) runs only packages built for its exact ABI: Arclet OS 0.1.52 and newer run ABI 0.2, so games built with SDK 0.1.9 or older must be rebuilt on SDK 0.1.10; OS 0.1.36–0.1.51 runs ABI 0.1 (SDK 0.1.6–0.1.9). Check the target and display separately. The SDK calculates the OS floor from the package:
+Target **ABI 0.3** (game SDK %SDK%) for OS %OS%. Until 1.0 the [loader](https://github.com/ostapyrih/Arclet/blob/v%OS%/os/kernel/native_abi.h) runs only packages built for its exact ABI: Arclet OS 0.1.54 and newer run ABI 0.3 (SDK 0.1.11 and 0.1.12), so games built with an older SDK must be rebuilt; OS 0.1.52–0.1.53 runs ABI 0.2 (SDK 0.1.10) and OS 0.1.36–0.1.51 ABI 0.1 (SDK 0.1.6–0.1.9). Build 3D games with SDK 0.1.12: SDK 0.1.11 refuses to pack them. Check the target and display separately. The SDK calculates the OS floor from the package:
 
 | The game uses | Lowest Arclet OS | Lowest game SDK |
 |---|---|---|
 | Basic native starter | 0.1.36 | 0.1.6 |
 | [Frame API](../sdk-ref-graphics/#images) (every SDK 0.1.10 game) | 0.1.52 | 0.1.10 |
+| ABI 0.3 (every SDK 0.1.11 or newer game) | 0.1.54 | 0.1.11 |
+| [3D](../3d/), with a 3D driver installed | 0.1.54 | 0.1.12 |
 | [Cloud Database](../cloud-database/) | 0.1.43 | 0.1.6 |
 | [Cloud Files](../cloud-files/) | 0.1.48 | 0.1.7 |
 | [Matchmaking](../matchmaking/) | 0.1.50 | 0.1.8 |

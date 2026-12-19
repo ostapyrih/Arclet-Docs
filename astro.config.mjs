@@ -26,7 +26,7 @@ export default defineConfig({
       group('Game SDK', 'Ігровий SDK',
         group('Guides', 'Інструкції', 'sdk', 'sdk-api', 'sdk-assets', 'cloud-database', 'cloud-files', 'matchmaking'),
         group('2D', '2D', '2d', '2d-world', 'sdk-ref-graphics', 'sdk-ref-2d'),
-        group('3D', '3D', '3d', '3d-scene', 'sdk-ref-jet', 'sdk-ref-jet-effects'),
+        group('3D', '3D', '3d', '3d-scene', 'sdk-ref-3d', 'sdk-ref-3d-animation'),
         group('Game UI', 'Game UI', 'ui', 'ui-settings', 'sdk-ref-ui'),
         group('API reference', 'Довідник API', 'sdk-reference', 'sdk-symbols',
           'sdk-ref-runtime', 'sdk-ref-input', 'sdk-ref-text',

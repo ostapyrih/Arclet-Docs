@@ -1,0 +1,47 @@
+---
+title: "3D · Rendering"
+description: "Textures, meshes, a frame of draws, shadows, effects and pick"
+---
+
+import Api from '../../components/Api.astro';
+import { sdk } from '../../data/sdk.json';
+
+[API index](../sdk-reference/) · [Guide](../3d/) · SDK **{sdk}** · `<arclet/r3d.h>`, `<arclet/render3d.h>`
+
+Namespace `arc::r3d` over the `r3d_*` calls of `SystemApi`. List the `3d` feature in `game.json` (`requires` or `uses`) and a colour display. The console's 3D driver draws the scene: `soft3d` on ESP32 and ESP32-S3, a driver for an accelerator on a board that has one. The game never reads the finished 3D frame or its depth.
+
+## Driver
+
+<Api names="r3d.available r3d.hasEffect r3d.canvas r3d.color" />
+
+`available()` is true while a driver is loaded for the game (`caps()->render3d` is its `ARC_R3D_VERSION`). Without one, on a mono console or with no driver installed, every call returns `ARC_GFX_EUNSUPPORTED`. `canvas()` asks once for a colour canvas with an RGB332 palette that the view and a HUD share (index 254 is white); `color` picks its index for an RGB565 colour.
+
+## Records
+
+<Api names="r3d.aliases ArcPoint3 ArcPose3 ArcVertex3 ArcLight3" />
+
+The view is `ARC_R3D_WIDTH` × `ARC_R3D_HEIGHT` (160 × 120). +X is right, +Y up, +Z forward, in signed integer units with a 96-pixel focal length. Poses use signed degrees. Texture coordinates 0…1024 cover one repeat from the top left; a zero normal asks for the face normal. The light direction points towards the light.
+
+## Resources
+
+<Api names="r3d_texture r3d_mesh r3d_touch r3d_release r3d.texture r3d.mesh r3d.touch r3d.release" />
+
+<Api names="ArcTexture3 ArcMaterial3 ArcFace3 ArcMesh3" />
+
+Register textures and meshes once and draw them by handle; up to `ARC_R3D_HANDLES` (128) at a time. A handle is positive, an error is `ARC_GFX_E*`. The driver reads the arrays while the handle lives: keep them in place and call `touch` after changing them (skinned or morphed vertices). Texture pixels are RGB565, row by row; `ARC_TEX3_BILINEAR`, `ARC_TEX3_CLAMP` and `ARC_TEX3_COLOR_KEY` (nearest only). A material's colour multiplies its texture. Shading is `ARC_SHADE_UNLIT`, `FLAT`, `GOURAUD` or `PHONG` (with `specular` and `gloss`); blending `ARC_BLEND_ALPHA` with `alpha`, or `ARC_BLEND_ADD`; culling `ARC_CULL_NONE`, `BACK` or `FRONT`. `affine` skips perspective correction; a negative `depth_bias` pulls closer.
+
+## A frame
+
+<Api names="r3d_begin r3d_draw r3d_face r3d_end r3d.begin r3d.draw r3d.face r3d.triangle r3d.end" />
+
+<Api names="ArcView3 ArcDraw3" />
+
+`begin` starts a view with a camera, a light, a clear colour, a horizon row and `ARC_VIEW3_*` flags: `WIREFRAME`, or `SEE_THROUGH` to keep the canvas where nothing was drawn (a 2D sky stays behind). `draw` puts a mesh at a pose, with an optional material for every face, a morph target and weight, `ARC_DRAW3_NO_SHADOW` and a tag; up to `ARC_R3D_DRAWS` (128) a frame. `face` and `triangle` draw one camera-space triangle outside any mesh. `end(x, y)` draws the view onto the canvas; draw a HUD after it and present with `arc::endFrame()`.
+
+## Shadows, effects, pick
+
+<Api names="r3d_shadow r3d.shadow ArcShadow3 r3d_effect r3d.effect r3d_pick r3d.pick" />
+
+`shadow` casts the shadows of the frame's draws: `ARC_SHADOW3_MAP`, a shadow map over a bounded volume (16…128 cells a side, `pcf` for softer edges), or `ARC_SHADOW3_PLANE`, shapes projected onto a floor. `effect` asks for `ARC_FX3_CEL`, `CHROMATIC`, `ANTIALIAS`, `BLOOM` or `MOTION` with a strength, applied at `end` in the order asked (up to 8); `caps()->effects3d` and `hasEffect` say which ones this driver has. `pick(x, y)` after `end` returns the tag of the nearest tagged draw at a view point, 0 for none.
+
+Example: [a mesh, a pose and a pass](../3d-scene/) · [Animation](../sdk-ref-3d-animation/)

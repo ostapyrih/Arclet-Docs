@@ -7,7 +7,7 @@ function displayName(key: string, slug: string) {
   if (!key.includes('.')) return key;
   const [scope, member] = key.split('.');
   const library = slug === 'sdk-ref-2d' ? 'd2' : slug === 'sdk-ref-ui' ? 'game_ui'
-    : slug.startsWith('sdk-ref-jet') ? 'jet' : '';
+    : slug.startsWith('sdk-ref-3d') ? 'r3d' : '';
   const ns = library ? 'arc::' + library : 'arc';
   return [ns, ...(scope === library || scope === 'arc' ? [] : [scope]), member].join('::');
 }
