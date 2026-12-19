@@ -28,7 +28,8 @@ extern "C" int game_main(const SystemApi *sys) {
   for (auto &id : cells) id = ARC_NO_COLOR;
   for (int col = 0; col < 32; ++col) cells[7 * 32 + col] = 0;
   cells[6 * 32 + 22] = cells[5 * 32 + 22] = 0;
-  const ArcTilemap world{&tiles, 32, 8, cells};
+  const ArcTilemap world{32, 8, 8, 8, cells};  // 32 x 8 tiles of 8 x 8 pixels
+  const int32_t tile_image = arc::image(tiles), hero_image = arc::image(hero);
   auto solid = [](uint8_t id) { return id == 0; };
   Rect body{8, 56 - hero.h, hero.w, hero.h};
   Motion motion;
@@ -43,8 +44,8 @@ extern "C" int game_main(const SystemApi *sys) {
 
     arc::clear(mono ? 0 : 1);
     follow(world, body, arc::width(), arc::height()).apply();
-    arc::tilemap(world, 0, 0);
-    arc::sprite(hero, walk.frame, body.x, body.y);
+    arc::tilemap(tile_image, world, 0, 0);
+    arc::draw(hero_image, walk.frame, body.x, body.y);
     arc::camera(0, 0);
     arc::text(step.touching & ContactRight ? "WALL" : "GO RIGHT", 4, 4, 7);
     arc::endFrame();

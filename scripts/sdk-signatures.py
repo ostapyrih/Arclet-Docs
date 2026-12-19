@@ -10,8 +10,8 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-VERSION = "0.1.9"
-DIGEST = "ca57060ff951815cfaf12db4192442c34af966cd9395ad064833093cbd813ca4"
+VERSION = "0.1.10"
+DIGEST = "24e4071653e581be72a5a283db542453680f10b52219e8dbe7eb9303d6f43c38"
 OUTPUT = Path(__file__).resolve().parents[1] / "src/data/sdk.json"
 
 
@@ -34,7 +34,7 @@ def extract(archive):
             entries[slot[1]] = " ".join(member.split()) + ";"
         elif member.strip() not in ("", "uint16_t abi_major", "uint16_t abi_minor"):
             raise ValueError(f"Unrecognized API member: {member}")
-    if len(entries) != 85:
+    if len(entries) != 92:
         raise ValueError(f"Unexpected SystemApi count: {len(entries)}")
     for source in [api, header("memory", "engine"), header("local", "engine")]:
         for struct in re.finditer(r"typedef struct[^{}]*\{[^{}]*\}\s+(\w+);", source):

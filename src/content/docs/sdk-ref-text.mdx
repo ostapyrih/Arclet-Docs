@@ -10,9 +10,9 @@ import { sdk } from '../../data/sdk.json';
 
 ## Fonts
 
-<Api names="font_builtin text_font arc.font ArcFont" />
+<Api names="gfx_font font_data text_font arc.addFont arc.fontData arc.font ArcFont" />
 
-`ARC_FONT_SMALL`, `ARC_FONT_MAIN` and `ARC_FONT_LARGE` select 4×6, 5×7 and 8×16 cells. A custom 1-bit font needs sorted codepoints. Bitmap rows use `(w+7)/8` bytes, most significant bit leftmost. Null `advance` means fixed cell width. Keep the font and data alive while selected.
+Fonts are selected by handle. `ARC_FONT_SMALL`, `ARC_FONT_MAIN` and `ARC_FONT_LARGE` (1–3) are the built-in 4×6, 5×7 and 8×16 fonts. Register a custom font once with `gfx_font`: it returns a handle above zero, or an error when `ARC_GFX_FONTS` (8, the built-in ones included) are in use. `font_data` returns a font's metrics and glyphs, or null for an unknown handle. A custom 1-bit font needs sorted codepoints. Bitmap rows use `(w+7)/8` bytes, most significant bit leftmost. Null `advance` means fixed cell width. Keep a registered font's data alive until the game exits.
 
 ## Measure & draw
 
