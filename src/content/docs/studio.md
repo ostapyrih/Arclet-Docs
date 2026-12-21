@@ -20,11 +20,11 @@ Virtual time is not a hardware FPS measurement. For interactive controls and aud
 
 This walkthrough uses the **Core 0.2.3 release candidate**, CLI 0.2.2, SDK Manager 0.2.1 and game SDK 0.2.1. CLI 0.2.1 does not include `arclet serve`. The Local checks run without an Arclet ID or a connected console.
 
-In a fresh Python environment, place the verified candidate files in one directory and run the commands below there. You need a C++17 host compiler and zlib. For Runtime and profiling, also put Node.js, clang++ with wasm32 support and wasm-ld on PATH. The digest below belongs to the [SDK candidate](https://github.com/ostapyrih/Arclet-SDK/commit/80b1d231371db28794522c81f464c39d5a40f7cd).
+In a fresh Python environment, place the verified candidate files in one directory and run the commands below there. You need a C++17 host compiler and zlib. For Runtime and profiling, also put Node.js, clang++ with wasm32 support and wasm-ld on PATH. The digest below belongs to the [SDK candidate](https://github.com/ostapyrih/Arclet-SDK/commit/4fc994ec031ec78e330b4aff868f8e64cb149c1b).
 
 ```sh
 python -m pip install arclet_sdk_manager-0.2.1-py3-none-any.whl arclet_cli-0.2.2-py3-none-any.whl arclet_studio_core-0.2.3-py3-none-any.whl
-arclet sdk install 0.2.1 --archive arclet-sdk-0.2.1.zip --archive-sha256 0e5b30b1a7c55322be95c84aade1183a1de0d95b2edfd11202a25da26f9ce92a
+arclet sdk install 0.2.1 --archive arclet-sdk-0.2.1.zip --archive-sha256 533515f50c1915f1a6e11f0eb0561a0462cac2281fd034493f5917444b8a2671
 python -m zipfile -e studio-service-checks-0.2.3.zip checks
 python checks/services.py --via cli --service database
 ```
@@ -86,12 +86,12 @@ For Development Runtime profiling, the owner supplies the HTTPS origin in `netwo
 
 ## Scene projects and Orbit
 
-Scene methods require the [Core source build](https://github.com/ostapyrih/Arclet-Studio/tree/db30a37/examples/orbit) after the 0.2.3 candidate above. In a separate environment with the candidate dependencies, CLI and SDK already installed, run the following. The test checks the graph and runs the hand-written game for 120 frames on both simulated displays.
+Scene methods require the [Core source build](https://github.com/ostapyrih/Arclet-Studio/tree/db659db/examples/orbit) after the 0.2.3 candidate above. In a separate environment with the candidate dependencies, CLI and SDK already installed, run the following. The test checks the graph and runs the hand-written game for 120 frames on both simulated displays.
 
 ```sh
 git clone https://github.com/ostapyrih/Arclet-Studio.git
 cd Arclet-Studio
-git checkout db30a376f9b0cd4452b76f2d853752d818a45a0c
+git checkout db659dbdd61c5d3767b13aaec3b551794a8574e0
 python -m pip install --force-reinstall --no-deps .
 python tests/scene_smoke.py
 arclet serve --stdio
@@ -118,7 +118,7 @@ Expect `["menu","level","menu"]`. The reference list points to the Play transiti
 
 Each component has `id` and `type`. Use `Position2D` with integer `x` and `y`, `Sprite` with an `asset` ID, or `Transition` with a `button` and target scene ID in `target`. Keep IDs unique across the project and stable when renaming or moving files. Run `project.validate` to detect missing links, duplicate IDs and nesting cycles.
 
-To add a first scene to an existing SDK 0.2.1 game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/db30a37/PROTOCOL.md#scene-authoring-v1).
+To add a first scene to an existing SDK 0.2.1 game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/db659db/PROTOCOL.md#scene-authoring-v1).
 
 ## Edit a scene through Core
 
@@ -150,10 +150,37 @@ An empty comparison means the files on disk still match the original snapshot. I
 | Change properties | Pass `set` in `changes` with the item ID, field and value. For invalid links, inspect `diagnostic.file`, `scene`, `object`, `field` and `reason` when available. |
 | Duplicate an object | Use `duplicate` with the object ID in the same scene. Use `copy` with a destination scene for a detached copy. Both allocate new component and object IDs. |
 | Import artwork | Put the PNG under `assets/`. Use `{"op":"import","id":"star","asset":{"name":"star_icon","type":"sprite","file":"assets/star.png"}}`. Assign the ID to a Sprite. The SDK converts sprites and images. A palette change invalidates dependent previews. |
-| Attach code | Create `scripts/control.cpp`. Add `{"id":"control","type":"Script","source":"scripts/control.cpp"}` as a component using `add` with an object ID. Core validates the link. Script execution is planned for the SDK runtime. |
+| Attach code | Create `scripts/control.cpp`. Add `{"id":"control","type":"Script","source":"scripts/control.cpp"}` as a component using `add` with an object ID. Core validates the link. To execute scripts, use the runtime configuration below. |
 | Recover after a crash | Each successful group updates a journal under `ARCLET_HOME/studio/editor`. Reopen the project and call `editor.recover`. Check for conflicts before saving. Undo keeps up to 50 groups in the current process. |
 
-The temporary preview renders sprites, positions, prefab instances and button transitions with isolated saves. It leaves the original C++ entry point intact. See the [editor protocol](https://github.com/ostapyrih/Arclet-Studio/blob/db30a37/PROTOCOL.md#local-scene-editor) for the complete method list.
+The temporary preview renders sprites, positions, prefab instances and button transitions with isolated saves. It leaves the original C++ entry point intact. See the [editor protocol](https://github.com/ostapyrih/Arclet-Studio/blob/db659db/PROTOCOL.md#local-scene-editor) for the complete method list.
+
+## Run scenes in a game
+
+Use [Scene Run from SDK 4fc994e](https://github.com/ostapyrih/Arclet-SDK/commit/4fc994e) and Core db659db. Earlier candidate archives with the same version numbers lack the scene compiler. Use a fresh SDK directory and verify the ZIP digest above. The example is in `sdk/examples/scene-run` inside the SDK. Copy it to a writable folder.
+
+From the Studio checkout, use the first command for a native build and host simulation. The second also requires the H1 developer image and QEMU configured below. Both require the Xtensa toolchain.
+
+```sh
+python tests/scene_game_smoke.py
+python tests/scene_game_smoke.py --qemu h1
+```
+
+A enters the level. Press A again to collect the item, then B to return with score 1. Press A to reload the fresh level and B to return with score 0. The automated test compares captured frames and checks both scores. In QEMU it verifies that the internal game allocation counter returns to the same value after each level.
+
+**Opt in explicitly.** Start from the example. Adding `runtime` to `studio.json` tells the SDK to generate `game_main`. Move the old entry point out of the sources before enabling this mode. Projects like Orbit keep their own entry point without this option. Both builds use `prepare_project` to generate tables in the build directory. No JSON parsing runs per frame.
+
+Register each script under `runtime.scripts` using its path, C++ type and field declarations. Define its `game_scripts` behaviour in C++ and provide the matching `values` in the Script component. The Inspector supports signed 32-bit integers, booleans and references to objects in the same scene or prefab. Open the copy of Scene Run with `project.open` before sending these requests.
+
+```jsonl
+{"jsonrpc":"2.0","id":15,"method":"project.validate"}
+{"jsonrpc":"2.0","id":16,"method":"editor.apply","params":{"changes":[{"op":"field","id":"control","field":"speed","value":2}]}}
+{"jsonrpc":"2.0","id":17,"method":"editor.run","params":{"scene":"level","frames":90}}
+```
+
+The preview compiles the selected scene with the draft values. Save with `editor.save` after the session finishes to include the changes in the next package. Only run trusted C++.
+
+The runtime binds references before creation. Each frame samples input, activates queued actors, runs updates, checks overlapping rectangles, draws, then destroys removed actors. `world.spawn` uses slots reserved by `runtime.spare`. `world.go("menu", score)` transfers an integer to `world.carry`. Script-owned allocations belong in the destroy hook. Enable `runtime.metrics` for transition time and game memory counters. QEMU timing cannot predict board performance. [SDK lifecycle and examples](https://github.com/ostapyrih/Arclet-SDK/commit/4fc994e).
 
 ## QEMU: load the actual package
 

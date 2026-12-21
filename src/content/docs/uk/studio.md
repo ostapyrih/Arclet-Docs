@@ -20,11 +20,11 @@ arclet sim jumper --display color --frames 90 --input run.txt --snap 30,90 --out
 
 Для цієї інструкції потрібні **кандидат Core 0.2.3**, CLI 0.2.2, SDK Manager 0.2.1 та ігровий SDK 0.2.1. У CLI 0.2.1 ще немає команди `arclet serve`. Перевірки Local працюють без Arclet ID і підключеної консолі.
 
-Створи чисте середовище Python, поклади перевірені файли кандидата в одну папку та виконай у ній команди нижче. Для комп’ютера потрібні компілятор C++17 і zlib. Для Runtime і профайлера також додай у PATH Node.js, clang++ із підтримкою wasm32 та wasm-ld. Контрольна сума нижче відповідає [кандидату SDK](https://github.com/ostapyrih/Arclet-SDK/commit/80b1d231371db28794522c81f464c39d5a40f7cd).
+Створи чисте середовище Python, поклади перевірені файли кандидата в одну папку та виконай у ній команди нижче. Для комп’ютера потрібні компілятор C++17 і zlib. Для Runtime і профайлера також додай у PATH Node.js, clang++ із підтримкою wasm32 та wasm-ld. Контрольна сума нижче відповідає [кандидату SDK](https://github.com/ostapyrih/Arclet-SDK/commit/4fc994ec031ec78e330b4aff868f8e64cb149c1b).
 
 ```sh
 python -m pip install arclet_sdk_manager-0.2.1-py3-none-any.whl arclet_cli-0.2.2-py3-none-any.whl arclet_studio_core-0.2.3-py3-none-any.whl
-arclet sdk install 0.2.1 --archive arclet-sdk-0.2.1.zip --archive-sha256 0e5b30b1a7c55322be95c84aade1183a1de0d95b2edfd11202a25da26f9ce92a
+arclet sdk install 0.2.1 --archive arclet-sdk-0.2.1.zip --archive-sha256 533515f50c1915f1a6e11f0eb0561a0462cac2281fd034493f5917444b8a2671
 python -m zipfile -e studio-service-checks-0.2.3.zip checks
 python checks/services.py --via cli --service database
 ```
@@ -86,12 +86,12 @@ python checks/services.py --via cli --service database
 
 ## Проєкти зі сценами та Орбіта
 
-Для команд сцен потрібна [версія Core з репозиторію](https://github.com/ostapyrih/Arclet-Studio/tree/db30a37/examples/orbit), новіша за описаний вище кандидат 0.2.3. Виконай команди в окремому середовищі зі встановленими залежностями кандидата, CLI та SDK. Тест перевіряє граф сцен і запускає написану на C++ гру на 120 кадрів в обох режимах дисплея.
+Для команд сцен потрібна [версія Core з репозиторію](https://github.com/ostapyrih/Arclet-Studio/tree/db659db/examples/orbit), новіша за описаний вище кандидат 0.2.3. Виконай команди в окремому середовищі зі встановленими залежностями кандидата, CLI та SDK. Тест перевіряє граф сцен і запускає написану на C++ гру на 120 кадрів в обох режимах дисплея.
 
 ```sh
 git clone https://github.com/ostapyrih/Arclet-Studio.git
 cd Arclet-Studio
-git checkout db30a376f9b0cd4452b76f2d853752d818a45a0c
+git checkout db659dbdd61c5d3767b13aaec3b551794a8574e0
 python -m pip install --force-reinstall --no-deps .
 python tests/scene_smoke.py
 arclet serve --stdio
@@ -118,7 +118,7 @@ arclet serve --stdio
 
 Кожен компонент має `id` і `type`. Для `Position2D` задай цілі координати `x` та `y`, для `Sprite` вкажи ID ресурсу в `asset`, для `Transition` — кнопку в `button` і ID цільової сцени в `target`. ID мають бути унікальні в усьому проєкті. Зберігай їх після перейменування чи переміщення файлів. Запусти `project.validate`, щоб знайти відсутні посилання, повтори ID та цикли вкладення.
 
-Щоб додати першу сцену до наявної гри на SDK 0.2.1, відкрий її й виклич `scene.initialize` без параметрів. Переглянь `create` і `directories`. Для підтвердження передай отриманий хеш у `confirm` під час повторного виклику. Маніфест, ресурси й авторський `game_main` залишаться без змін. [Повні правила полів](https://github.com/ostapyrih/Arclet-Studio/blob/db30a37/PROTOCOL.md#scene-authoring-v1).
+Щоб додати першу сцену до наявної гри на SDK 0.2.1, відкрий її й виклич `scene.initialize` без параметрів. Переглянь `create` і `directories`. Для підтвердження передай отриманий хеш у `confirm` під час повторного виклику. Маніфест, ресурси й авторський `game_main` залишаться без змін. [Повні правила полів](https://github.com/ostapyrih/Arclet-Studio/blob/db659db/PROTOCOL.md#scene-authoring-v1).
 
 ## Редагування сцени через Core
 
@@ -150,10 +150,37 @@ arclet serve --stdio
 | Змінити властивості | Передай у `changes` операцію `set` з ID, полем і значенням. Якщо посилання хибне, переглянь наявні поля діагностики `diagnostic.file`, `scene`, `object`, `field` і `reason`. |
 | Дублювати об’єкт | Виклич `duplicate` з ID об’єкта в тій самій сцені. Для копії без батьківського об’єкта передай в `copy` цільову сцену. Обидві операції створюють нові ID об’єкта й компонентів. |
 | Імпортувати графіку | Поклади PNG в `assets/`. Використай `{"op":"import","id":"star","asset":{"name":"star_icon","type":"sprite","file":"assets/star.png"}}`. Вкажи цей ID у Sprite. Спрайти й зображення конвертує SDK. Зміна палітри оновлює залежні від неї прев’ю. |
-| Під’єднати код | Створи `scripts/control.cpp`. Додай компонент `{"id":"control","type":"Script","source":"scripts/control.cpp"}` через `add` з ID об’єкта. Core перевіряє посилання. Виконання скриптів заплановане в SDK. |
+| Під’єднати код | Створи `scripts/control.cpp`. Додай компонент `{"id":"control","type":"Script","source":"scripts/control.cpp"}` через `add` з ID об’єкта. Core перевіряє посилання. Для виконання скриптів увімкни режим, описаний нижче. |
 | Відновити роботу після збою | Після кожної успішної групи Core оновлює журнал у `ARCLET_HOME/studio/editor`. Знову відкрий проєкт і виклич `editor.recover`. Перед збереженням перевір конфлікти. Undo тримає до 50 груп протягом поточного процесу. |
 
-Тимчасовий перегляд показує спрайти, позиції, екземпляри шаблонів і переходи за кнопками. Він має окремі збереження й залишає авторський C++ без змін. Повний перелік методів є у [протоколі редактора](https://github.com/ostapyrih/Arclet-Studio/blob/db30a37/PROTOCOL.md#local-scene-editor).
+Тимчасовий перегляд показує спрайти, позиції, екземпляри шаблонів і переходи за кнопками. Він має окремі збереження й залишає авторський C++ без змін. Повний перелік методів є у [протоколі редактора](https://github.com/ostapyrih/Arclet-Studio/blob/db659db/PROTOCOL.md#local-scene-editor).
+
+## Виконання сцен у грі
+
+Використовуй [Scene Run із SDK 4fc994e](https://github.com/ostapyrih/Arclet-SDK/commit/4fc994e) та Core db659db. Ранні архіви кандидатів із такими самими номерами версій ще не мають компілятора сцен. Встанови SDK у чистий каталог і звір контрольну суму ZIP вище. Скопіюй приклад із `sdk/examples/scene-run` в установленому SDK до папки, доступної для запису.
+
+Виконай першу команду з репозиторію Studio для нативної збірки та симуляції. Для другої додатково потрібні образ розробника H1 і QEMU, налаштовані за інструкцією нижче. Для обох потрібен набір інструментів Xtensa.
+
+```sh
+python tests/scene_game_smoke.py
+python tests/scene_game_smoke.py --qemu h1
+```
+
+Натисни A для входу на рівень, ще раз A для збору предмета і B для повернення з рахунком 1. Натисни A для повторного входу на відновлений рівень і B для повернення з рахунком 0. Автотест порівнює знімки кадрів і перевіряє обидва рахунки. У QEMU він також перевіряє, чи лічильник внутрішньої пам’яті гри після кожного рівня повертається до того самого значення.
+
+**Увімкни генерацію явно.** Почни з прикладу. Коли в `studio.json` є `runtime`, SDK генерує `game_main`. Перед увімкненням винеси стару точку входу за межі джерел збірки. Без цього параметра проєкти на кшталт Орбіти зберігають власну точку входу. Для обох збірок `prepare_project` генерує таблиці в каталозі збірки. Під час кадру гра не розбирає JSON.
+
+Зареєструй кожен скрипт у `runtime.scripts`, задавши шлях, тип C++ та оголошення полів. Визнач поведінку в просторі імен `game_scripts` у C++ і заповни відповідні `values` компонента Script. Інспектор підтримує знакові 32-бітні цілі, логічні значення й посилання на об’єкти тієї ж сцени або шаблону. Перед надсиланням запитів відкрий копію Scene Run через `project.open`.
+
+```jsonl
+{"jsonrpc":"2.0","id":15,"method":"project.validate"}
+{"jsonrpc":"2.0","id":16,"method":"editor.apply","params":{"changes":[{"op":"field","id":"control","field":"speed","value":2}]}}
+{"jsonrpc":"2.0","id":17,"method":"editor.run","params":{"scene":"level","frames":90}}
+```
+
+Перегляд компілює вибрану сцену зі значеннями чернетки. Після завершення сесії виклич `editor.save`, щоб зміни потрапили в наступний пакет. Запускай лише довірений C++.
+
+Рушій прив’язує посилання до викликів створення. Кожен кадр зчитує ввід, активує нові об’єкти, викликає оновлення, перевіряє перетини прямокутників, малює й знищує видалені об’єкти. `world.spawn` використовує місця, зарезервовані в `runtime.spare`. Виклик `world.go("menu", score)` передає ціле в `world.carry`. У destroy звільняй ресурси, виділені скриптом. Увімкни `runtime.metrics`, щоб бачити час переходів і лічильники пам’яті гри. Час у QEMU не прогнозує швидкодію плати. [Життєвий цикл і приклади SDK](https://github.com/ostapyrih/Arclet-SDK/commit/4fc994e).
 
 ## QEMU: запуск готового пакета
 
