@@ -5,6 +5,14 @@ description: "Choose between simulation, QEMU and a USB session."
 
 Studio Core is the optional command-line runtime, not a released graphical IDE. Install it [alongside CLI](../start/). You can keep editing in VS Code.
 
+## Desktop updates
+
+The Windows and Linux x64 prototype includes an update manager. For the first installation, look for a signed **desktop-v** release on [GitHub](https://github.com/ostapyrih/Arclet-Studio/releases). If none is available, the CI preview requires manual replacement. Extract the whole archive and keep its folder in place. Start `ArcletStudio.exe` on Windows or `arclet_studio_ui` on Linux. No personal signing key is needed.
+
+Open **Software updates** to review stable versions, download sizes and changes. Update Studio or Core individually when compatible, or select both. Finish any running session to let the update proceed. Studio checks the signed manifest and archive, then activates the new versions after a successful Core connection. Reopen the original launcher to use the last working pair offline.
+
+Studio includes Core and SDK Manager. When you start a project, confirm the prompt to download its exact SDK if supported by the installed catalog. This keeps `game.json` unchanged. Host builds still require a C++ compiler and zlib. For a development build, pass `--local-core` to use the Core on PATH and disable managed updates.
+
 ## Host simulator: test gameplay
 
 The host compiler builds from source. Use deterministic inputs for regressions. This presses A and Right at frame 30, releases both at 45, then captures the result.
