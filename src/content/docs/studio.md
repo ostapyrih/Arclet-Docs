@@ -42,6 +42,84 @@ Look for `PASS database via cli`. Replace `database` with any selector below. Om
 
 For a custom game, start `arclet serve --stdio` and send one JSON object per line. Open the project with `project.open`, start a game with `session.start` and inspect `inspector.list`. See the [request examples](https://github.com/ostapyrih/Arclet-Studio/blob/bc5c678d8e5f6bbb1e3d00055c8e198504dd1148/PROTOCOL.md). Development profiling requires the project owner and the exact uploaded build. A probe runs in its own WASM instance with empty state.
 
+## Inspector and Runtime profiler
+
+Open one `arclet serve --stdio` process. Replace the path with your copy of the SDK example. Send one line at a time and wait for each response. Stay in Local for this exercise.
+
+```jsonl
+{"jsonrpc":"2.0","id":1,"method":"project.open","params":{"path":"/path/to/profile-demo"}}
+{"jsonrpc":"2.0","id":2,"method":"inspector.subscribe","params":{"enabled":true}}
+{"jsonrpc":"2.0","id":3,"method":"profile.start","params":{}}
+{"jsonrpc":"2.0","id":4,"method":"session.start","params":{"service":"runtime","players":[1,2]}}
+```
+
+Wait for the operation to finish. Match the inspector events by `requestId`. A request can finish before the game stops.
+
+```jsonl
+{"jsonrpc":"2.0","id":1,"method":"inspector.list","params":{"service":"runtime","player":"Player 1"}}
+{"jsonrpc":"2.0","id":2,"method":"profile.read","params":{"rpc":"step"}}
+{"jsonrpc":"2.0","id":3,"method":"profile.export","params":{}}
+```
+
+The inspector keeps 256 completed summaries plus pending requests. Use `durationUs`, `code`, `source` and `reason` to investigate failures. Exports omit credentials and document contents. Switching projects or environments clears the history. In Local, use `player.add`, `player.select` and `data.reset` for repeatable tests. Reset clears Local data and history.
+
+The demo sends 32 step calls. Only Player 1 changes instances. Compare the slow call’s `serverUs` (WASM execution), `queueUs` (dispatch wait) and `clientUs` (until the game polls the response). `profile.pause` and `profile.resume` control capture while the game runs. Start another capture and game, then pass the two run numbers as `before` and `after` to `profile.compare`. Check `lost` before interpreting percentiles.
+
+## Development over USB
+
+Use a linked Breadboard Mono running trusted developer firmware with Wi-Fi. Install pyserial, close serial monitors and sign in to the firmware’s Network origin. Copy `database-demo` to a project you own. Set its ID, enable Database in Development and allow owner read, create and update on a private `diagnostics` collection. Open the project with `project.open`, run `project.build` and wait for completion. In another terminal inside the project, run `arclet upload build/my-game.arc` with the correct ID. Keep that exact build.
+
+Replace the port below with the one from `devices.list`.
+
+```jsonl
+{"jsonrpc":"2.0","id":1,"method":"environment.set","params":{"name":"Development"}}
+{"jsonrpc":"2.0","id":2,"method":"inspector.subscribe","params":{"enabled":true}}
+{"jsonrpc":"2.0","id":3,"method":"devices.list","params":{}}
+{"jsonrpc":"2.0","id":4,"method":"session.start","params":{"target":"usb","port":"/dev/ttyUSB0","service":"database"}}
+```
+
+After `running`, press A to verify a write and readback. A first read can return 404. Check `inspector.list`, then press HOME. An unauthorized player or a different build should fail. Development stays selected on failure. Host and QEMU cannot launch this USB session. End-to-end acceptance on Mono is still pending.
+
+For Files, use `files-demo`, enable Files with its own private collection and select `storage` as the service. Database documents allow 4096 bytes. Files stream from 1 byte to 8 MiB, subject to project policy. Larger transfers on Mono require streaming firmware and free temporary storage. Only Network inspects content.
+
+For Development Runtime profiling, the owner supplies the HTTPS origin in `network` and the uploaded digest in `buildSHA512` to `profile.start`. Use `profile.read` and call `profile.stop` within five minutes. Keep tokens out of RPC.
+
+## Scene projects and Orbit
+
+Scene methods require the [Core source build](https://github.com/ostapyrih/Arclet-Studio/tree/12927ee/examples/orbit) after the 0.2.3 candidate above. In a separate environment with the candidate dependencies, CLI and SDK already installed, run the following. The test checks the graph and runs the hand-written game for 120 frames on both simulated displays.
+
+```sh
+git clone https://github.com/ostapyrih/Arclet-Studio.git
+cd Arclet-Studio
+git checkout 12927eeffb4b2f537e33c98c7eac34cdc8d85384
+python -m pip install --force-reinstall --no-deps .
+python tests/scene_smoke.py
+arclet serve --stdio
+```
+
+Check for `scene.initialize` in `core.info.methods`. Send these requests from the checkout.
+
+```jsonl
+{"jsonrpc":"2.0","id":1,"method":"core.info","params":{}}
+{"jsonrpc":"2.0","id":2,"method":"project.open","params":{"path":"examples/orbit"}}
+{"jsonrpc":"2.0","id":3,"method":"project.validate","params":{}}
+{"jsonrpc":"2.0","id":4,"method":"scene.references","params":{"id":"level"}}
+{"jsonrpc":"2.0","id":5,"method":"scene.trace","params":{"buttons":["a","b"]}}
+```
+
+Expect `["menu","level","menu"]`. The reference list points to the Play transition. Check it before removing a scene. It covers graph references only. The simulator still runs `main.cpp`. Editing the graph changes the trace, while gameplay remains in C++.
+
+| File | Editing rule |
+| --- | --- |
+| `game.json`, `assets.json` | Keep SDK 0.2.1 and game requirements in the first file. Update source paths in the second when moving artwork. |
+| `studio.json` | Set `schema` to 1, `start` to a scene ID and `assets` to a map from stable IDs to SDK sprite or image names. |
+| `scenes/*.scene.json`, `prefabs/*.prefab.json` | Supply `schema`, `id`, `name` and `objects`. Each object has an ID, name and components. Optional `parent` stays in the document. `prefab` references a prefab ID. |
+| `assets/`, `scripts/` | Store source art and reserve space for C++ scripts. Keep window state and caches outside the graph. |
+
+Each component has `id` and `type`. Use `Position2D` with integer `x` and `y`, `Sprite` with an `asset` ID, or `Transition` with a `button` and target scene ID in `target`. Keep IDs unique across the project and stable when renaming or moving files. Run `project.validate` to detect missing links, duplicate IDs and nesting cycles.
+
+To add a first scene to an existing SDK 0.2.1 game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/12927ee/PROTOCOL.md#scene-authoring-v1).
+
 ## QEMU: load the actual package
 
 Provide Espressif’s `qemu-system-xtensa` and a matching **developer emulator** factory image separately. The wheel contains neither. For H1, the selected directory must contain `studio-h1/firmware.factory.bin`. An OTA update is not a developer image. Replace both example paths.

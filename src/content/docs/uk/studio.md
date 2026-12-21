@@ -42,6 +42,84 @@ python checks/services.py --via cli --service database
 
 Для власної гри запусти `arclet serve --stdio` і надсилай по одному JSON-об’єкту в рядку. Відкрий проєкт через `project.open`, запусти гру через `session.start` і переглянь `inspector.list`. У [протоколі Studio](https://github.com/ostapyrih/Arclet-Studio/blob/bc5c678d8e5f6bbb1e3d00055c8e198504dd1148/PROTOCOL.md) є готові запити. Профілювання Development потребує прав власника проєкту й точної завантаженої збірки. Пробний RPC виконується в окремій WASM із порожнім станом.
 
+## Інспектор і профайлер Runtime
+
+Запусти один процес `arclet serve --stdio`. Заміни шлях на шлях до своєї копії прикладу з SDK. Надсилай по одному рядку й чекай відповіді на кожен. Для цього прикладу залиш середовище Local.
+
+```jsonl
+{"jsonrpc":"2.0","id":1,"method":"project.open","params":{"path":"/path/to/profile-demo"}}
+{"jsonrpc":"2.0","id":2,"method":"inspector.subscribe","params":{"enabled":true}}
+{"jsonrpc":"2.0","id":3,"method":"profile.start","params":{}}
+{"jsonrpc":"2.0","id":4,"method":"session.start","params":{"service":"runtime","players":[1,2]}}
+```
+
+Дочекайся завершення операції. Зіставляй події інспектора за `requestId`. Окремий запит може завершитися, поки гра ще працює.
+
+```jsonl
+{"jsonrpc":"2.0","id":1,"method":"inspector.list","params":{"service":"runtime","player":"Player 1"}}
+{"jsonrpc":"2.0","id":2,"method":"profile.read","params":{"rpc":"step"}}
+{"jsonrpc":"2.0","id":3,"method":"profile.export","params":{}}
+```
+
+Інспектор зберігає останні 256 завершених запитів і всі активні. Перевіряй тривалість `durationUs`, код `code`, джерело `source` і причину `reason`. В експорт не потрапляють дані входу й вміст документів. Зміна проєкту чи середовища очищає історію. У Local додавай гравців через `player.add` і вибирай через `player.select`. Команда `data.reset` стирає локальні тестові дані й історію.
+
+Демогра робить 32 виклики step. Лише перший гравець переходить на інший інстанс. Для повільного виклику порівняй `serverUs` (виконання WASM), `queueUs` (очікування в черзі) і `clientUs` (час до отримання відповіді грою). Керуй записом через `profile.pause` і `profile.resume` під час гри. Запусти запис і гру ще раз. Передай номери записів у `before` і `after` методу `profile.compare`. Перш ніж порівнювати перцентилі, перевір кількість пропущених подій у `lost`.
+
+## Development через USB
+
+Потрібна Breadboard Mono з довіреною прошивкою розробника, Wi-Fi і прив’язаним профілем. Встанови pyserial, закрий інші монітори порту й увійди на той самий сервер Network, що й консоль. Скопіюй `database-demo` у власний проєкт. Вкажи його ID, увімкни Database у Development і дозволь власнику читати, створювати й оновлювати документи у приватній колекції `diagnostics`. Відкрий проєкт через `project.open`, запусти `project.build` і дочекайся завершення. В іншому терміналі з папки проєкту виконай `arclet upload build/my-game.arc`, підставивши свій ID. Збережи саме цю збірку.
+
+Підстав порт із відповіді `devices.list`.
+
+```jsonl
+{"jsonrpc":"2.0","id":1,"method":"environment.set","params":{"name":"Development"}}
+{"jsonrpc":"2.0","id":2,"method":"inspector.subscribe","params":{"enabled":true}}
+{"jsonrpc":"2.0","id":3,"method":"devices.list","params":{}}
+{"jsonrpc":"2.0","id":4,"method":"session.start","params":{"target":"usb","port":"/dev/ttyUSB0","service":"database"}}
+```
+
+Після події `running` натисни A для запису й повторного читання. Перше читання може повернути 404. Перевір `inspector.list` і натисни HOME. Спроба з іншим пакетом або гравцем без доступу має завершитися відмовою. Після помилки залишається Development. Цей запуск через USB недоступний у симуляторі й QEMU. Наскрізна перевірка на Mono ще попереду.
+
+Для Files візьми `files-demo`, увімкни Files з окремою приватною колекцією і вибери сервіс `storage`. Ліміт документа Database становить 4096 байтів. Files передає потоком файли від 1 байта до 8 МіБ у межах правил проєкту. Для великих файлів на Mono потрібні прошивка з потоковою передачею і вільне тимчасове сховище. Вміст перевіряє лише Network.
+
+Для профілювання Runtime у Development власник передає HTTPS-адресу в `network` і хеш завантаженої збірки в `buildSHA512` методу `profile.start`. Читай дані через `profile.read` і виклич `profile.stop` протягом п’яти хвилин. Не надсилай токени через RPC.
+
+## Проєкти зі сценами та Орбіта
+
+Для команд сцен потрібна [версія Core з репозиторію](https://github.com/ostapyrih/Arclet-Studio/tree/12927ee/examples/orbit), новіша за описаний вище кандидат 0.2.3. Виконай команди в окремому середовищі зі встановленими залежностями кандидата, CLI та SDK. Тест перевіряє граф сцен і запускає написану на C++ гру на 120 кадрів в обох режимах дисплея.
+
+```sh
+git clone https://github.com/ostapyrih/Arclet-Studio.git
+cd Arclet-Studio
+git checkout 12927eeffb4b2f537e33c98c7eac34cdc8d85384
+python -m pip install --force-reinstall --no-deps .
+python tests/scene_smoke.py
+arclet serve --stdio
+```
+
+Перевір, чи в `core.info.methods` є `scene.initialize`. Надішли ці запити з кореня репозиторію.
+
+```jsonl
+{"jsonrpc":"2.0","id":1,"method":"core.info","params":{}}
+{"jsonrpc":"2.0","id":2,"method":"project.open","params":{"path":"examples/orbit"}}
+{"jsonrpc":"2.0","id":3,"method":"project.validate","params":{}}
+{"jsonrpc":"2.0","id":4,"method":"scene.references","params":{"id":"level"}}
+{"jsonrpc":"2.0","id":5,"method":"scene.trace","params":{"buttons":["a","b"]}}
+```
+
+Очікуваний маршрут — `["menu","level","menu"]`. У списку посилань побачиш перехід із кнопки запуску. Перевіряй цей список перед видаленням сцени. Він охоплює лише зв’язки в графі. Симулятор виконує `main.cpp`. Зміни у графі впливають на маршрут перевірки, а поведінку гри поки задає C++.
+
+| Файл | Як редагувати |
+| --- | --- |
+| `game.json`, `assets.json` | Залиш SDK 0.2.1 і вимоги гри в першому файлі. Після переміщення графіки онови шляхи в другому. |
+| `studio.json` | Вкажи `schema` зі значенням 1, ID початкової сцени в `start` і відповідність стабільних ID назвам спрайтів чи зображень SDK в `assets`. |
+| `scenes/*.scene.json`, `prefabs/*.prefab.json` | Задай `schema`, `id`, `name` і `objects`. Кожен об’єкт має ID, назву й компоненти. Необов’язковий `parent` вказує на об’єкт у цьому ж документі, а `prefab` містить ID шаблону. |
+| `assets/`, `scripts/` | Зберігай вихідні ресурси й залиш місце під C++ скрипти. Стан вікон і кеш тримай окремо від графа. |
+
+Кожен компонент має `id` і `type`. Для `Position2D` задай цілі координати `x` та `y`, для `Sprite` вкажи ID ресурсу в `asset`, для `Transition` — кнопку в `button` і ID цільової сцени в `target`. ID мають бути унікальні в усьому проєкті. Зберігай їх після перейменування чи переміщення файлів. Запусти `project.validate`, щоб знайти відсутні посилання, повтори ID та цикли вкладення.
+
+Щоб додати першу сцену до наявної гри на SDK 0.2.1, відкрий її й виклич `scene.initialize` без параметрів. Переглянь `create` і `directories`. Для підтвердження передай отриманий хеш у `confirm` під час повторного виклику. Маніфест, ресурси й авторський `game_main` залишаться без змін. [Повні правила полів](https://github.com/ostapyrih/Arclet-Studio/blob/12927ee/PROTOCOL.md#scene-authoring-v1).
+
 ## QEMU: запуск готового пакета
 
 Окремо підготуй `qemu-system-xtensa` від Espressif і сумісний **образ розробника для емулятора**. Python-пакет їх не містить. Для H1 у вказаній теці потрібен `studio-h1/firmware.factory.bin`. OTA-оновлення не підходить. Заміни обидва шляхи.
