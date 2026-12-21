@@ -75,7 +75,7 @@ The demo sends 32 step calls. Only Player 1 changes instances. Compare the slow 
 
 ## Development over USB
 
-Use a linked Breadboard Mono running trusted developer firmware with Wi-Fi. Install pyserial, close serial monitors and sign in to the firmware’s Network origin. Copy `database-demo` to a project you own. Set its ID, enable Database in Development and allow owner read, create and update on a private `diagnostics` collection. Open the project with `project.open`, run `project.build` and wait for completion. In another terminal inside the project, run `arclet upload build/my-game.arc` with the correct ID. Keep that exact build.
+Use a linked Breadboard Mono running trusted developer firmware with Wi-Fi. Install pyserial, close serial monitors and sign in to the firmware’s Network origin. Copy `database-demo` to a project you own. Set its ID, enable Database in Development and allow owner read, create and update on a private `diagnostics` collection. In a terminal inside the project run `arclet upload .` and wait for both targets. Download the ESP32 build from **Builds** and keep that exact file.
 
 Replace the port below with the one from `devices.list`.
 

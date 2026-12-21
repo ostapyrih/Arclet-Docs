@@ -3,22 +3,28 @@ title: "Publish to the Store"
 description: "Upload a private build, invite testers and submit a listing."
 ---
 
-## 1. Upload privately
+## 1. Upload the sources
 
-Create a project in [Developer Console](https://arclet.ostapyrih.com/developer/) with the exact `id` in `game.json`. If `jumper` is taken, choose a unique ID, update your local manifest and rebuild. Upload the resulting `.arc` under **Builds** or authorize the CLI in your browser and upload from source:
+Create a project in [Developer Console](https://arclet.ostapyrih.com/developer/) with the exact `id` in `game.json`. If `jumper` is taken, choose a unique ID and update your manifest. Then send the sources:
 
 ```sh
 arclet login
 arclet upload jumper
 ```
 
-A directory upload rebuilds. To send the exact reviewed artifact instead, use `arclet upload jumper/build/jumper.arc` for the unrenamed starter. Do not upload both. Confirm the private version under Builds. This has not published the game.
+Arclet builds the game for every console and the command prints the result of each target. You can also drop an `.arcb` from `arclet bundle` on the **Builds** page. A finished `.arc` is not accepted: it stays a local build for the simulator and USB.
+
+- The sources stay private. Players only ever get the packages built from them.
+- One version has one set of sources. Changed sources need a higher `version` in `game.json`.
+- If a target fails, **Builds** shows the compiler output. Fix the game and raise the version, or select **Build again** if the failure was not in your code.
+
+The upload has not published the game.
 
 ### Compatibility for new builds
 
-Build details show **System version**, **SDK version**, **Display**, **Required capabilities** and **Optional capabilities**. Use `requires` for hardware or features the game needs, and `uses` for enhancements it can run without. The native ABI is a separate firmware contract.
+Build details show **System version**, **SDK version**, **Display**, **Required capabilities** and **Optional capabilities**. Use `requires` for hardware or features the game needs, and `uses` for enhancements it can run without.
 
-The server checks compatibility metadata before saving a new upload. New uploads accept game SDK 0.2.0 (Arclet ABI 1.0); Arclet OS 0.2.0 refuses packages from SDK 0.1.x. For a new project use the current one: run `arclet sdk install %SDK%`, set `"sdk": "%SDK%"` in `game.json`, then build and upload the new package. The SDK computes the OS floor; [`min_system`](../versions/) can only raise it. This does not change existing signed builds or published listings.
+The game must be pinned to a published SDK (now %SDK%): run `arclet sdk install %SDK%` and set `"sdk": "%SDK%"` in `game.json`. The SDK computes the OS floor; [`min_system`](../versions/) can only raise it.
 
 ## 2. Test and prepare the listing
 
@@ -28,7 +34,7 @@ In **Store listing**, fill in the English title and description. Ukrainian is op
 
 ## 3. Submit the right change
 
-**First release or new code:** the owner submits a private build from **Builds** with its listing. Each replacement needs a higher game version. Wait for review, address any comments and verify the live Store version after publication. Approval and publication are separate states.
+**First release or new code:** the owner submits a built version from **Builds** with its listing. The review covers every target. Each replacement needs a higher game version. Wait for review, address any comments and verify the live Store version after publication. Approval and publication are separate states.
 
 **Published game, text or media only:** save actual differences under **Store listing** and select **Submit listing for review**. No new build is necessary. A reviewer publishes the approved listing separately. If no changes are saved or a review is open, do not upload another binary to force submission.
 

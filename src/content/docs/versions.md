@@ -7,7 +7,7 @@ description: "Know what to update and what to pin."
 |---|---|---|
 | CLI | %CLI% | `arclet --version` |
 | SDK Manager | %SDK_MANAGER% | `python -m pip list` |
-| Game SDK for new builds | %SDK% (uploads accept only 0.2.0) | `game.json` → `sdk`; `arclet sdk list` |
+| Game SDK for new builds | %SDK% | `game.json` → `sdk`; `arclet sdk list` |
 | Studio Core (optional) | %STUDIO% | `python -m pip list` |
 | First release of Game UI and the `image` converter | [SDK 0.1.2](../ui/) | 0.1.1 payload was not published |
 | Arclet ABI | 1.0 (SDK 0.2.0) | interface tables, package format 1 |

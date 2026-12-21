@@ -19,10 +19,14 @@ Create a Developer Console project with the **same game ID** as `game.json`. Sig
 ## arclet upload
 
 ```text
-arclet upload SOURCE [--nick NICK] [--network URL]
+arclet upload [SOURCE] [--no-wait] [--rebuild] [--nick NICK] [--network URL]
 ```
 
-- `arclet upload PROJECT` rebuilds from source; `arclet upload FILE.arc` sends those exact bytes. The build is **private**. Submission and publication are separate [steps in Developer Console](../publish/).
+- `SOURCE` is a project directory (default: the current one) or an `.arcb` from `arclet bundle`. A finished `.arc` is refused.
+- The command waits for every target and ends with an error if one was not built. `--no-wait` returns after sending.
+- Sending the same sources again shows the current state. Other sources under the same version are refused.
+- `--rebuild` builds failed targets of this version once more.
+- The builds are **private**. Submission and publication are separate [steps in Developer Console](../publish/).
 - `upload --nick NICK` prompts for the account password for a one-off upload instead of using the saved CLI session. It does not replace `login` for project sync.
 
 ## arclet services

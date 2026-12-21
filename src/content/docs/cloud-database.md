@@ -23,7 +23,7 @@ Use **game SDK 0.1.6** or newer (this walkthrough uses %SDK%), **CLI %CLI%** and
    arclet build ./database-demo
    ```
 
-4. Upload the resulting `.arc` to the project’s **Builds**, share that signed build in **Testers**, then send it to the linked console. Launch from the Testers invitation, not from an unsigned local copy.
+4. Send the sources with `arclet upload`, share the signed build from **Builds** in **Testers**, then send it to the linked console. Launch from the Testers invitation, not from an unsigned local copy.
 5. Press **A** in the game. It reads `diagnostics/device-demo`, creates it if missing or updates it at its current revision, then reads it back and compares the payload and revision. **Database OK** means the round trip passed. Run it again to exercise the update path. **B** cancels the caller’s request, not a write already committed.
 
 ## Which data will the game see?
@@ -38,7 +38,7 @@ The OS and Arclet Network resolve the environment from the launch. No game-side 
 
 ## Test a local build in Development
 
-Any project owner can use Development. Open **Services → Cloud Database → Development**, enable Database and create the `diagnostics` collection there. Link the console’s active Arclet ID profile to the project owner. Build the example above and upload the exact `.arc` to **Builds**. Run those same bytes on a physical console running standard Arclet OS 0.1.46 or later. The USB runner from the matching Arclet OS checkout resets the console and sends `--arclet-dev` automatically:
+Any project owner can use Development. Open **Services → Cloud Database → Development**, enable Database and create the `diagnostics` collection there. Link the console’s active Arclet ID profile to the project owner. Send the example above with `arclet upload .` and download the build for your board from **Builds**. Run those exact bytes on a physical console running standard Arclet OS 0.1.46 or later. The USB runner from the matching Arclet OS checkout resets the console and sends `--arclet-dev` automatically:
 
 ```sh
 ./arclet run /path/to/database-demo.arc --port /dev/cu.usbserial-0001

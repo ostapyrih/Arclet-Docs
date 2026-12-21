@@ -24,7 +24,7 @@ You need **game SDK 0.1.7** or newer (%SDK% is current), **CLI 0.1.8** or newer 
    ```
 
    The report shows **Arclet OS ≥0.1.48** and `cloud-files` as a required feature.
-4. Upload the `.arc` to the project’s **Builds**, then send it to the linked console with **Test build** or share it in **Testers**.
+4. Send the sources with `arclet upload`, then send the build from **Builds** to the linked console with **Test build** or share it in **Testers**.
 5. Press **A** in the game. It reads `diagnostics/device-demo`, creates the file if missing or replaces it at its current revision, then reads it back and compares it byte for byte. **Files OK** means the round trip passed. Run it again to exercise the update path. **B** cancels the game’s wait; a write the server already accepted stays written.
 
 The same flow works in **Development** for a build started over USB, and in **Store** for the published package. Enable each environment and create its collection separately.

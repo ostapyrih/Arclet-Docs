@@ -7,7 +7,7 @@ description: "Що оновлювати, а що фіксувати у проє�
 |---|---|---|
 | CLI | %CLI% | `arclet --version` |
 | Менеджер SDK | %SDK_MANAGER% | `python -m pip list` |
-| Ігровий SDK для нових збірок | %SDK% (завантаження приймають лише 0.2.0) | `game.json` → `sdk`; `arclet sdk list` |
+| Ігровий SDK для нових збірок | %SDK% | `game.json` → `sdk`; `arclet sdk list` |
 | Studio Core (необов’язково) | %STUDIO% | `python -m pip list` |
 | Перший реліз Game UI та конвертера `image` | [SDK 0.1.2](../ui/) | 0.1.1 не публікувалась |
 | Arclet ABI | 1.0 (SDK 0.2.0) | таблиці інтерфейсів, формат пакета 1 |

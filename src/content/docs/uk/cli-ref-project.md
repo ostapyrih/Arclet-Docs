@@ -19,6 +19,16 @@ arclet build [DIR] [--out DIR]
 
 Якщо теку не вказати, збирає поточну. Результат: `DIR/build/ID.arc`; з `--out DIR` можна змінити теку результатів. Компілює та підписує пакет для обох нативних цілей; не подає на рев’ю, не публікує й не прошиває пристрій.
 
+`arclet build FILE.arcb [--target esp32|esp32s3] [--out DIR]` збирає гру з пакета сорсів, так само як Arclet після завантаження.
+
+## arclet bundle
+
+```text
+arclet bundle [DIR] [--out DIR]
+```
+
+Пакує сорси в `DIR/build/ID-VERSION.arcb` і показує `source_digest`. Саме цей пакет надсилає [`arclet upload`](../cli-ref-console/).
+
 ## arclet inspect
 
 ```text

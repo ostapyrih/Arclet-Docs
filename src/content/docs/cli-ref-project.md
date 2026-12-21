@@ -19,6 +19,16 @@ arclet build [DIR] [--out DIR]
 
 Defaults to the current directory. Output is `DIR/build/ID.arc`; use `--out DIR` for another directory. Compiles and signs both native targets; it does not submit, publish or flash.
 
+`arclet build FILE.arcb [--target esp32|esp32s3] [--out DIR]` builds from a source package, as Arclet does after an upload.
+
+## arclet bundle
+
+```text
+arclet bundle [DIR] [--out DIR]
+```
+
+Packs the sources into `DIR/build/ID-VERSION.arcb` and prints its `source_digest`. This is the package that [`arclet upload`](../cli-ref-console/) sends.
+
 ## arclet inspect
 
 ```text
