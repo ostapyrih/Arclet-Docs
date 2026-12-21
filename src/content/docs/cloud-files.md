@@ -5,7 +5,7 @@ description: "Build the SDK files example and verify a per-player file on a cons
 
 Cloud Files stores binary files addressed by collection and key, with the same revision checks as [Cloud Database](../cloud-database/). Files and Database collections are separate namespaces: a Database collection cannot hold files and a Files collection cannot hold JSON documents. Neither is related to the OS **Save Backups**.
 
-You need **game SDK 0.1.7** or newer (%SDK% is current), **CLI 0.1.8** or newer and a console running **Arclet OS 0.1.48** or newer. A console sends files of up to **4 KiB**.
+You need **game SDK 0.1.7** or newer (%SDK% is current), **CLI 0.1.8** or newer and a console running **Arclet OS 0.1.48** or newer. SDK 0.2.0 and earlier limit uploads to **4 KiB**. Streaming in SDK 0.2.1 supports files up to **8 MiB** on compatible firmware.
 
 ## Run the SDK example in Testers
 
@@ -44,8 +44,18 @@ int32_t started = files.put("saves", "slot-1", 1, prior, data, size);
 - After 200, call `read(buffer, capacity)` until `busy()` is false. Keep `result.revision` for the next update. 404 means the file is missing; 409 means another write changed it first. Read again and decide, rather than overwriting.
 - The OS copies the data before `put` returns. One request runs at a time per game.
 
+### Streaming in SDK 0.2.1
+
+Check for `ARC_FILES_STREAMING` at compile time. The console also needs streaming firmware and enough temporary storage. Older firmware retains the 4 KiB limit.
+
+1. Call `files.beginPut(collection, key, schema, revision, length)` with the full file length. Zero means you can start writing.
+2. Supply chunks with `files.write(buffer, count)`. Reuse the buffer after each successful call. Use `cancel()` to abandon a partial upload.
+3. After supplying exactly `length` bytes, call `poll()` until completion. To download, call `get`, wait for 200 and consume chunks with `read`.
+
+Project owners can lower the limit with `validate.file.maxBytes`. The [Studio Local check](../studio/) exercises an 8 MiB transfer. Content inspection runs on the server.
+
 ## Rules and limits
 
-Each collection has [access rules](https://github.com/ostapyrih/Arclet-Network/blob/main/docs/cloud-data-rules.md) per environment: who may create, read, update and delete, the allowed content types and the maximum file size. Edit them under **Cloud Storage → Rules** or with [`arclet rules --kind files`](../cli-ref-services/). The server accepts files of up to 8 MiB, 64 files and 64 MiB per collection and 8 files per player; on a console the 4 KiB limit applies first.
+Each collection has [access rules](https://github.com/ostapyrih/Arclet-Network/blob/main/docs/cloud-data-rules.md) per environment: who may create, read, update and delete, the allowed content types and the maximum file size. Edit them under **Cloud Storage → Rules** or with [`arclet rules --kind files`](../cli-ref-services/). The server accepts files of up to 8 MiB, 64 files and 64 MiB per collection and 8 files per player.
 
 The project owner can view, upload and delete files under **Cloud Storage → Files**; another player’s private files are not shown to other players.

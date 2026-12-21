@@ -16,6 +16,7 @@ description: "Практичні інструкції за завданням і
 
 - <span id="встанови-конкретну-версію-sdk"></span>[`sdk install` · `sdk list`](../cli-ref-sdk/) · Джерела SDK та контрольні суми
 - [`new` · `build` · `inspect`](../cli-ref-project/) · Параметри проєкту й пакета
+- [`serve --stdio`](../studio/) · Інспектор, профайлер і сцени у Studio Core з CLI 0.2.2 або новішим
 - <span id="sim"></span><span id="симулятор-на-компютері-arclet-sim-project"></span>[`sim`](../cli-ref-sim/) · Параметри симулятора й формат повтору
 - <span id="нативна-прошивка-arclet-run-і-arclet-usb"></span>[`run` · `usb`](../cli-ref-run/) · Профілі плат і діагностика
 - <span id="developer-console"></span>[`login` · `logout` · `upload` · `services`](../cli-ref-console/) · Вхід, збірки та синхронізація

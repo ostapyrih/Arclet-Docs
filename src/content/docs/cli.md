@@ -16,6 +16,7 @@ These pages cover **Arclet CLI %CLI%** with **SDK Manager %SDK_MANAGER%**, **gam
 
 - <span id="install-a-specific-sdk"></span>[`sdk install` · `sdk list`](../cli-ref-sdk/) · SDK sources and checksums
 - [`new` · `build` · `inspect`](../cli-ref-project/) · Project and package options
+- [`serve --stdio`](../studio/) · Studio Core inspector, profiler and scene commands with CLI 0.2.2 or later
 - <span id="sim"></span><span id="host-simulator-arclet-sim-project"></span>[`sim`](../cli-ref-sim/) · Simulator flags and replay format
 - <span id="native-firmware-arclet-run-and-arclet-usb"></span>[`run` · `usb`](../cli-ref-run/) · Board profiles and diagnostics
 - <span id="developer-console"></span>[`login` · `logout` · `upload` · `services`](../cli-ref-console/) · Accounts, uploads and sync
