@@ -86,12 +86,12 @@ python checks/services.py --via cli --service database
 
 ## Проєкти зі сценами та Орбіта
 
-Для команд сцен потрібна [версія Core з репозиторію](https://github.com/ostapyrih/Arclet-Studio/tree/12927ee/examples/orbit), новіша за описаний вище кандидат 0.2.3. Виконай команди в окремому середовищі зі встановленими залежностями кандидата, CLI та SDK. Тест перевіряє граф сцен і запускає написану на C++ гру на 120 кадрів в обох режимах дисплея.
+Для команд сцен потрібна [версія Core з репозиторію](https://github.com/ostapyrih/Arclet-Studio/tree/db30a37/examples/orbit), новіша за описаний вище кандидат 0.2.3. Виконай команди в окремому середовищі зі встановленими залежностями кандидата, CLI та SDK. Тест перевіряє граф сцен і запускає написану на C++ гру на 120 кадрів в обох режимах дисплея.
 
 ```sh
 git clone https://github.com/ostapyrih/Arclet-Studio.git
 cd Arclet-Studio
-git checkout 12927eeffb4b2f537e33c98c7eac34cdc8d85384
+git checkout db30a376f9b0cd4452b76f2d853752d818a45a0c
 python -m pip install --force-reinstall --no-deps .
 python tests/scene_smoke.py
 arclet serve --stdio
@@ -118,7 +118,42 @@ arclet serve --stdio
 
 Кожен компонент має `id` і `type`. Для `Position2D` задай цілі координати `x` та `y`, для `Sprite` вкажи ID ресурсу в `asset`, для `Transition` — кнопку в `button` і ID цільової сцени в `target`. ID мають бути унікальні в усьому проєкті. Зберігай їх після перейменування чи переміщення файлів. Запусти `project.validate`, щоб знайти відсутні посилання, повтори ID та цикли вкладення.
 
-Щоб додати першу сцену до наявної гри на SDK 0.2.1, відкрий її й виклич `scene.initialize` без параметрів. Переглянь `create` і `directories`. Для підтвердження передай отриманий хеш у `confirm` під час повторного виклику. Маніфест, ресурси й авторський `game_main` залишаться без змін. [Повні правила полів](https://github.com/ostapyrih/Arclet-Studio/blob/12927ee/PROTOCOL.md#scene-authoring-v1).
+Щоб додати першу сцену до наявної гри на SDK 0.2.1, відкрий її й виклич `scene.initialize` без параметрів. Переглянь `create` і `directories`. Для підтвердження передай отриманий хеш у `confirm` під час повторного виклику. Маніфест, ресурси й авторський `game_main` залишаться без змін. [Повні правила полів](https://github.com/ostapyrih/Arclet-Studio/blob/db30a37/PROTOCOL.md#scene-authoring-v1).
+
+## Редагування сцени через Core
+
+Використовуй окрему копію Орбіти. Для автоматичного тесту без графічної оболонки запусти `python tests/editor_smoke.py` з кореня репозиторію Studio. Щоб пройти сценарій вручну, продовж сесію stdio з відкритою Орбітою. Перевір наявність `editor.apply` у `core.info.methods`. Якщо `editor.open` поверне `recovery: true`, спершу виклич `editor.recover`.
+
+Створи бонусну сцену, скопіюй у неї ціль, додай кнопку повернення і пересунь оригінал цілі. Надсилай по одному запиту й перевір значення `applied`, перш ніж продовжити.
+
+```jsonl
+{"jsonrpc":"2.0","id":6,"method":"editor.open","params":{}}
+{"jsonrpc":"2.0","id":7,"method":"editor.apply","params":{"changes":[{"op":"create","id":"bonus","name":"Bonus"},{"op":"copy","id":"goal","scene":"bonus"},{"op":"add","id":"bonus","value":{"id":"return_button","name":"Back","components":[{"id":"return_menu","type":"Transition","button":"b","target":"menu"}]}},{"op":"set","id":"spawn","field":"x","value":32}]}}
+{"jsonrpc":"2.0","id":8,"method":"editor.undo","params":{}}
+{"jsonrpc":"2.0","id":9,"method":"editor.redo","params":{}}
+{"jsonrpc":"2.0","id":10,"method":"editor.references","params":{"id":"menu"}}
+{"jsonrpc":"2.0","id":11,"method":"editor.preview","params":{"id":"prize"}}
+{"jsonrpc":"2.0","id":12,"method":"editor.run","params":{"scene":"bonus","display":"mono","frames":90}}
+```
+
+Один Undo скасовує всю групу змін. Redo відновлює ті самі ID. Останній запит одразу запускає Bonus. Подія `running` вказує шлях до спільного буфера кадрів. Графічний клієнт може показати кадри й передати натискання B через `session.input` з ID цієї операції та значенням 32 у `buttons`. У терміналі видно події. Перш ніж зберігати, дочекайся `finished`.
+
+```jsonl
+{"jsonrpc":"2.0","id":13,"method":"editor.compare","params":{}}
+{"jsonrpc":"2.0","id":14,"method":"editor.save","params":{}}
+```
+
+Порожнє порівняння означає, що файли на диску збігаються з початковою версією. Якщо `saved` має значення false, переглянь різницю між файлами на диску та чернеткою в `conflicts`. Скопіюй потрібні правки з відповіді `editor.open` перед викликом `editor.reload` із `discard: true`. Ця команда видаляє чернетку. Повтори свої зміни на новій версії.
+
+| Завдання | Як виконати |
+| --- | --- |
+| Змінити властивості | Передай у `changes` операцію `set` з ID, полем і значенням. Якщо посилання хибне, переглянь наявні поля діагностики `diagnostic.file`, `scene`, `object`, `field` і `reason`. |
+| Дублювати об’єкт | Виклич `duplicate` з ID об’єкта в тій самій сцені. Для копії без батьківського об’єкта передай в `copy` цільову сцену. Обидві операції створюють нові ID об’єкта й компонентів. |
+| Імпортувати графіку | Поклади PNG в `assets/`. Використай `{"op":"import","id":"star","asset":{"name":"star_icon","type":"sprite","file":"assets/star.png"}}`. Вкажи цей ID у Sprite. Спрайти й зображення конвертує SDK. Зміна палітри оновлює залежні від неї прев’ю. |
+| Під’єднати код | Створи `scripts/control.cpp`. Додай компонент `{"id":"control","type":"Script","source":"scripts/control.cpp"}` через `add` з ID об’єкта. Core перевіряє посилання. Виконання скриптів заплановане в SDK. |
+| Відновити роботу після збою | Після кожної успішної групи Core оновлює журнал у `ARCLET_HOME/studio/editor`. Знову відкрий проєкт і виклич `editor.recover`. Перед збереженням перевір конфлікти. Undo тримає до 50 груп протягом поточного процесу. |
+
+Тимчасовий перегляд показує спрайти, позиції, екземпляри шаблонів і переходи за кнопками. Він має окремі збереження й залишає авторський C++ без змін. Повний перелік методів є у [протоколі редактора](https://github.com/ostapyrih/Arclet-Studio/blob/db30a37/PROTOCOL.md#local-scene-editor).
 
 ## QEMU: запуск готового пакета
 

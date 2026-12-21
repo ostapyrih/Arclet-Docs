@@ -86,12 +86,12 @@ For Development Runtime profiling, the owner supplies the HTTPS origin in `netwo
 
 ## Scene projects and Orbit
 
-Scene methods require the [Core source build](https://github.com/ostapyrih/Arclet-Studio/tree/12927ee/examples/orbit) after the 0.2.3 candidate above. In a separate environment with the candidate dependencies, CLI and SDK already installed, run the following. The test checks the graph and runs the hand-written game for 120 frames on both simulated displays.
+Scene methods require the [Core source build](https://github.com/ostapyrih/Arclet-Studio/tree/db30a37/examples/orbit) after the 0.2.3 candidate above. In a separate environment with the candidate dependencies, CLI and SDK already installed, run the following. The test checks the graph and runs the hand-written game for 120 frames on both simulated displays.
 
 ```sh
 git clone https://github.com/ostapyrih/Arclet-Studio.git
 cd Arclet-Studio
-git checkout 12927eeffb4b2f537e33c98c7eac34cdc8d85384
+git checkout db30a376f9b0cd4452b76f2d853752d818a45a0c
 python -m pip install --force-reinstall --no-deps .
 python tests/scene_smoke.py
 arclet serve --stdio
@@ -118,7 +118,42 @@ Expect `["menu","level","menu"]`. The reference list points to the Play transiti
 
 Each component has `id` and `type`. Use `Position2D` with integer `x` and `y`, `Sprite` with an `asset` ID, or `Transition` with a `button` and target scene ID in `target`. Keep IDs unique across the project and stable when renaming or moving files. Run `project.validate` to detect missing links, duplicate IDs and nesting cycles.
 
-To add a first scene to an existing SDK 0.2.1 game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/12927ee/PROTOCOL.md#scene-authoring-v1).
+To add a first scene to an existing SDK 0.2.1 game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/db30a37/PROTOCOL.md#scene-authoring-v1).
+
+## Edit a scene through Core
+
+Use a disposable copy of Orbit. Run `python tests/editor_smoke.py` from the Studio checkout for a complete headless test. To step through the same workflow, continue the stdio session with Orbit open. Check that `core.info.methods` includes `editor.apply`. If `editor.open` reports `recovery: true`, call `editor.recover` before editing.
+
+Create a bonus scene, copy the goal into it, add a return button and move the original goal. Send one request per line and check `applied` before continuing.
+
+```jsonl
+{"jsonrpc":"2.0","id":6,"method":"editor.open","params":{}}
+{"jsonrpc":"2.0","id":7,"method":"editor.apply","params":{"changes":[{"op":"create","id":"bonus","name":"Bonus"},{"op":"copy","id":"goal","scene":"bonus"},{"op":"add","id":"bonus","value":{"id":"return_button","name":"Back","components":[{"id":"return_menu","type":"Transition","button":"b","target":"menu"}]}},{"op":"set","id":"spawn","field":"x","value":32}]}}
+{"jsonrpc":"2.0","id":8,"method":"editor.undo","params":{}}
+{"jsonrpc":"2.0","id":9,"method":"editor.redo","params":{}}
+{"jsonrpc":"2.0","id":10,"method":"editor.references","params":{"id":"menu"}}
+{"jsonrpc":"2.0","id":11,"method":"editor.preview","params":{"id":"prize"}}
+{"jsonrpc":"2.0","id":12,"method":"editor.run","params":{"scene":"bonus","display":"mono","frames":90}}
+```
+
+One Undo reverses the entire group. Redo restores the same IDs. The last request starts Bonus directly. Its operation returns a `running` event with the shared frame buffer. A graphical client can show the frames and send B through `session.input` with that operation ID and `buttons` set to 32. The terminal prints events. Wait for `finished` before saving.
+
+```jsonl
+{"jsonrpc":"2.0","id":13,"method":"editor.compare","params":{}}
+{"jsonrpc":"2.0","id":14,"method":"editor.save","params":{}}
+```
+
+An empty comparison means the files on disk still match the original snapshot. If `saved` is false, compare the disk and draft versions in `conflicts`. Keep a copy of the changes you need from `editor.open` before calling `editor.reload` with `discard: true`. That explicitly discards the draft. Reapply your edits to the new version.
+
+| Task | How to do it |
+| --- | --- |
+| Change properties | Pass `set` in `changes` with the item ID, field and value. For invalid links, inspect `diagnostic.file`, `scene`, `object`, `field` and `reason` when available. |
+| Duplicate an object | Use `duplicate` with the object ID in the same scene. Use `copy` with a destination scene for a detached copy. Both allocate new component and object IDs. |
+| Import artwork | Put the PNG under `assets/`. Use `{"op":"import","id":"star","asset":{"name":"star_icon","type":"sprite","file":"assets/star.png"}}`. Assign the ID to a Sprite. The SDK converts sprites and images. A palette change invalidates dependent previews. |
+| Attach code | Create `scripts/control.cpp`. Add `{"id":"control","type":"Script","source":"scripts/control.cpp"}` as a component using `add` with an object ID. Core validates the link. Script execution is planned for the SDK runtime. |
+| Recover after a crash | Each successful group updates a journal under `ARCLET_HOME/studio/editor`. Reopen the project and call `editor.recover`. Check for conflicts before saving. Undo keeps up to 50 groups in the current process. |
+
+The temporary preview renders sprites, positions, prefab instances and button transitions with isolated saves. It leaves the original C++ entry point intact. See the [editor protocol](https://github.com/ostapyrih/Arclet-Studio/blob/db30a37/PROTOCOL.md#local-scene-editor) for the complete method list.
 
 ## QEMU: load the actual package
 
