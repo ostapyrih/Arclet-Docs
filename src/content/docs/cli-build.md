@@ -20,7 +20,7 @@ arclet build jumper
 arclet inspect jumper/build/jumper.arc --require --json
 ```
 
-Look for `sdk: "%SDK%"`, `min_system: "0.1.36"`, `os_floor: "0.1.36"`, `abi: "0.1"` and both `esp32` and `esp32s3` in `arch`. If a board is missing, verify your toolchain. Check `requires` against the actual buttons and features your game needs. This report does not inspect your gameplay logic.
+Look for `sdk: "%SDK%"`, `min_system: "0.2.0"`, `os_floor: "0.2.0"`, `abi: "1.0"` and both `esp32` and `esp32s3` in `arch`. If a board is missing, verify your toolchain. Check `requires` against the actual buttons and features your game needs. This report does not inspect your gameplay logic.
 
 Rebuild after editing code, assets or [game.json](../sdk/). Keep signing keys private. You now have a local file, not a Store submission.
 

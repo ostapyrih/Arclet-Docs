@@ -48,7 +48,7 @@ arclet new jumper "Jumper" --sdk %SDK%
 arclet build jumper
 ```
 
-Результат: `jumper/build/jumper.arc`. У звіті збірки: **Arclet OS ≥ 0.1.36 · SDK %SDK% · ABI 0.1**. Відкрий `jumper/main.cpp` у редакторі. Команди далі запускай з батьківської теки.
+Результат: `jumper/build/jumper.arc`. У звіті збірки: **Arclet OS ≥ 0.2.0 · SDK %SDK% · ABI 1.0**. Відкрий `jumper/main.cpp` у редакторі. Команди далі запускай з батьківської теки.
 
 ## 4. Перевір обидва екрани
 

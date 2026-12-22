@@ -48,7 +48,7 @@ arclet new jumper "Jumper" --sdk %SDK%
 arclet build jumper
 ```
 
-Expect `jumper/build/jumper.arc`. The build report lists **Arclet OS ≥ 0.1.36 · SDK %SDK% · ABI 0.1**. Open `jumper/main.cpp` in your editor. Keep running commands from the parent folder.
+Expect `jumper/build/jumper.arc`. The build report lists **Arclet OS ≥ 0.2.0 · SDK %SDK% · ABI 1.0**. Open `jumper/main.cpp` in your editor. Keep running commands from the parent folder.
 
 ## 4. Check both screens
 
