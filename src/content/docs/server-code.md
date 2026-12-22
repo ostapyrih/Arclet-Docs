@@ -5,7 +5,7 @@ description: "Let the game's own server decide what is saved in Database and Fil
 
 Players can change their copy of a game, so a score or a purchase that matters is decided on the server. Server code is one C++ file of your project. Arclet Network runs it in a sandbox, and it has full access to the game's [Cloud Database](../cloud-database/) and [Cloud Files](../cloud-files/). Collection rules guard players only.
 
-You need **game SDK 0.2.5** or newer.
+You need **game SDK 0.2.6** or newer; the console needs **Arclet OS 0.2.22** or newer. The compiled server never goes to the consoles: only Arclet Network keeps it.
 
 ## A call from the game
 
@@ -95,7 +95,7 @@ Save a long-running world from time to time too. When an instance stops, the ser
 
 - A call may take 2 seconds and 50 ms of processor time. A player may make 300 calls a minute in one game.
 - A document is up to 4096 bytes, a file up to 8 MiB.
-- One module is up to 64 KiB of code and 256 KiB of memory. Global objects need constant initial values.
+- One module is up to 1 MiB of code and 1 MiB of memory. Global objects need constant initial values.
 - Define `ARC_CLOUD_MAILBOX` (8192) before the include for larger documents and `ARC_CLOUD_MEMORY` (32768) for more running tasks.
 
 ## Test it

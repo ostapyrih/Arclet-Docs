@@ -29,7 +29,7 @@ The game must be pinned to a published SDK (now %SDK%): run `arclet sdk install 
 
 ## 2. Test and prepare the listing
 
-Invite players under **Testers** for private builds. For a one-time offline **Test build** on your own console, use only trusted native code up to 2 MiB. Compare the first 12 SHA-512 characters and confirm within 30 minutes. Saves are temporary. For a live Cloud Database test, launch the signed build through Testers.
+Invite players under **Testers** for private builds. For a one-time offline **Test build** on your own console, use only trusted native code. It must fit in the console's free storage. Compare the first 12 SHA-512 characters and confirm within 30 minutes. Saves are temporary. For a live Cloud Database test, launch the signed build through Testers.
 
 In **Store listing**, fill in the English title and description. Ukrainian is optional. Choose a category, add 2–6 distinct gameplay screenshots, then save. Use PNG/JPEG up to 1 MiB per file. Check the square icon and wide cover separately. To keep all of this next to the sources, set `genre`, `icon`, `cover` and `screenshots` in `game.json` and run [`arclet services jumper`](../cli-ref-console/#arclet-services).
 
