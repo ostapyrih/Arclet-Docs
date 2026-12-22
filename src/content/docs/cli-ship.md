@@ -3,7 +3,7 @@ title: "Upload a game"
 description: "Send the sources and follow the build for every console."
 ---
 
-Create a Developer Console project with the **same game ID** as `game.json`. Sign in on macOS or Linux using the device code printed by the CLI. The session is stored per server in macOS Keychain or Linux Secret Service (needs `secret-tool` and a running keyring). Never share a sign-in code, password or signing key.
+Create a Developer Console project with the **same game ID** as `game.json`. Sign in using the device code printed by the CLI. The session is stored per server in Windows Credential Manager, macOS Keychain or Linux Secret Service (needs `secret-tool` and a running keyring). Never share a sign-in code, password or signing key.
 
 ## Send the sources
 

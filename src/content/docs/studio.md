@@ -1,17 +1,22 @@
 ---
-title: "Studio Core"
-description: "Choose between simulation, QEMU and a USB session."
+title: "Studio"
+description: "Projects, the simulator and server builds in one app; Core for the command line."
 ---
 
-Studio Core is the optional command-line runtime, not a released graphical IDE. Install it [alongside CLI](../start/). You can keep editing in VS Code.
+Arclet Studio runs your game in a window next to its console, services and telemetry. Studio Core is the same engine for the [command line](../start/). Write code in any editor, such as VS Code.
 
-## Desktop updates
+## Studio Desktop
 
-The Windows and Linux x64 prototype includes an update manager. For the first installation, look for a signed **desktop-v** release on [GitHub](https://github.com/ostapyrih/Arclet-Studio/releases). If none is available, the CI preview requires manual replacement. Extract the whole archive and keep its folder in place. Start `ArcletStudio.exe` on Windows or `arclet_studio_ui` on Linux. No personal signing key is needed.
+Download the newest **desktop-v** release from [GitHub](https://github.com/ostapyrih/Arclet-Studio/releases):
 
-Open **Software updates** to review stable versions, download sizes and changes. Update Studio or Core individually when compatible, or select both. Finish any running session to let the update proceed. Studio checks the signed manifest and archive, then activates the new versions after a successful Core connection. Reopen the original launcher to use the last working pair offline.
+- **Windows 10 and 11:** run `ArcletStudio-Setup-X.Y.Z.exe`. It needs no administrator rights and includes the C++ compiler. SmartScreen may ask first: More info → Run anyway.
+- **Ubuntu 22.04+ and Debian 12+:** `sudo apt install ./arclet-studio_X.Y.Z_amd64.deb`.
 
-Studio includes Core and SDK Manager. When you start a project, confirm the prompt to download its exact SDK if supported by the installed catalog. This keeps `game.json` unchanged. Host builds still require a C++ compiler and zlib. For a development build, pass `--local-core` to use the Core on PATH and disable managed updates.
+Studio opens with the **manager**: projects, SDK versions, build tools, updates and settings. Each project opens in an **editor** window of its own, so several games can run side by side. Opening a project again shows the window it already has.
+
+On the editor's **Project** page, sign in to Arclet ID with a code to see how the server builds the version in `game.json` for each console, with compiler errors. The sign-in is shared with `arclet login`. Upload the game with [`arclet upload`](../cli-ship/).
+
+Updates install from the manager's **Settings**. Close the open projects when Studio asks. It checks the signature before installing and returns to the previous versions if the new ones do not start. For a development build, `--local-core` uses the Core on PATH and turns managed updates off.
 
 ## Host simulator: test gameplay
 

@@ -10,7 +10,7 @@ arclet login [--network URL]
 arclet logout [--network URL]
 ```
 
-Create a Developer Console project with the **same game ID** as `game.json`. Sign in on macOS or Linux using the device code printed by the CLI. The session is stored per server in macOS Keychain or Linux Secret Service (needs `secret-tool` and a running keyring). Never share a sign-in code, password or signing key.
+Create a Developer Console project with the **same game ID** as `game.json`. Sign in using the device code printed by the CLI. The session is stored per server in Windows Credential Manager, macOS Keychain or Linux Secret Service (needs `secret-tool` and a running keyring). Never share a sign-in code, password or signing key.
 
 `login`, `logout`, `upload` and `services` accept `--network URL` for a different server. Use the same origin for sign-in and following commands: an HTTPS origin or HTTP on loopback, not a page path or URL with credentials.
 

@@ -10,7 +10,7 @@ arclet login [--network URL]
 arclet logout [--network URL]
 ```
 
-Створи в Developer Console проєкт із **тим самим ID**, що й у `game.json`. На macOS чи Linux увійди за кодом, який надрукує CLI. Окрема сесія для кожного сервера зберігається в macOS Keychain або Linux Secret Service (потрібні `secret-tool` і запущене сховище облікових даних). Не передавай код входу, пароль чи ключ підпису.
+Створи в Developer Console проєкт із **тим самим ID**, що й у `game.json`. Увійди за кодом, який надрукує CLI. Окрема сесія для кожного сервера зберігається в Windows Credential Manager, macOS Keychain або Linux Secret Service (потрібні `secret-tool` і запущене сховище облікових даних). Не передавай код входу, пароль чи ключ підпису.
 
 `login`, `logout`, `upload` і `services` приймають `--network URL` для іншого сервера. Для входу й наступних команд використовуй ту саму базову адресу: HTTPS або HTTP на loopback, без шляху до сторінки та облікових даних у URL.
 
