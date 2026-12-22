@@ -32,10 +32,13 @@ A project with both does not build. To keep the code, delete `studio.json` and t
 - **Animation and menus:** build clips from sprite frames, add text in two languages, buttons and counters.
 - **Sound:** play a sound or a song on an event, set its volume, left or right, repeat and stop. Music goes on when the next scene asks for the same song. Listen to any sound in the **Inspector**.
 - **Graphics:** a background color, layers that move slower than the camera, rectangles, circles and lines without a picture, particles, and a curtain or blinds between scenes. Mono has its own color for shapes and the background.
+- **Movement:** speed, gravity, bounce, turning at a wall or a ledge, floors one can jump up through, and moving platforms that carry whoever stands on them. Draw the way of a platform in the scene.
+- **Numbers of the game:** coins, lives or a record, shared by all scenes and, if you want, kept after the game ends. Objects can appear only while a number fits, such as a door after five coins.
+- **Appearing and disappearing:** make bullets, enemies and coins from prefabs, and take objects away after a time, outside the screen, at a wall or on a touch.
 - **Scripts:** edit them on the **Files** page with SDK hints. A build error in the Console opens its line.
 - **Files:** rename with F2, delete, move with the mouse and search in the text. Scenes and assets follow a new name; change `#include` lines yourself. A file the game uses is not deleted, and a deleted one can be restored.
 
-Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Studio needs game SDK 0.2.7 and offers to move an older game.
+Ctrl+Z undoes, Ctrl+S saves, and a run saves first. To edit several objects at once, choose them with Ctrl or Shift; Ctrl+C and Ctrl+V also work between scenes. Studio needs game SDK 0.2.8 and offers to move an older game.
 
 **Play Mode:** run the whole game or only the open scene, pause it, go one frame at a time and change values while it runs. After Stop the scene is as it was, except for the changes you chose to **Keep**.
 
@@ -45,8 +48,13 @@ The **Devices** page makes consoles that run the real Arclet OS with its own gam
 
 - **Two consoles:** with two or more, choose a second one next to the first. The game starts on both, side by side; click a screen to send it the buttons.
 - **ESP-NOW:** virtual consoles that run on this computer hear each other as if they were in one room.
-- **Online:** matches, Cloud Database, Files and server code work through Arclet Network. Turn on **Development** on the **Services** page, upload the version and sign in to Arclet ID on each console. A match needs two different accounts.
+- **Local services:** matches, Cloud Database, Files and server code work without the internet or an account. The console plays as **Player 1**, the second one as **Player 2**. Achievements work in the simulator only.
+- **Development:** the same through Arclet Network. Turn it on on the **Services** page and upload the version. Your own Arclet ID in Studio is enough: virtual consoles play as test players, who see only Development of your games. On the **Devices** page you can choose your own profile instead.
 - **Memory:** the virtual Mono gives a game about as much memory as a real one with Wi-Fi on. Its speed is not that of a real console.
+
+### Test on a real console
+
+Turn on [developer mode](../developer-mode/), connect the console by USB and choose it next to **Run**. Local services work there too, as Player 1; the second player can be a virtual console. This needs Arclet OS 0.2.26 or newer. The profile, account and saves of the console are not used in Local.
 
 ### Keep the history in git
 
@@ -54,7 +62,9 @@ The **Git** page works with the `git` program on your computer, so the same proj
 
 - **Changes:** code is compared by lines, scenes by objects and fields, pictures before and after. Choose files and commit, or discard them.
 - **History and branches:** see any commit or the history of one file, return a file to an older version, switch and join branches.
-- **Server:** clone from the manager, then Pull and Push. Git signs in itself, in the browser or with an SSH key; Studio does not see your password.
+- **GitHub:** **Put it on GitHub** makes a repository, private unless you change it, and sends the game there. You can also link the game to a repository you already have, and choose one from the list to download it in the manager. If the repository has other files, Studio asks before joining them.
+- **Other servers:** paste the address, then Pull and Push.
+- **Sign-in:** git signs in itself, in the browser or with an SSH key. To list and create repositories Studio borrows the GitHub token from git for the request and does not keep it. If git has no sign-in, install [GitHub CLI](https://cli.github.com) and run `gh auth login` once.
 - **Two people in one scene:** different objects and fields come together by themselves. You choose only where both changed the same field.
 
 ### Work with an AI agent (MCP)
