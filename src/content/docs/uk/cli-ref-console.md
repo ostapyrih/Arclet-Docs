@@ -21,10 +21,12 @@ arclet logout [--network URL]
 ```text
 arclet projects [list] [--network URL]
 arclet projects create|show [DIRECTORY] [--network URL]
+arclet projects link [DIRECTORY] --to GAME_ID [--network URL]
 ```
 
 - `list` (типово) показує проєкти твого Arclet ID і стан останнього ревʼю.
 - `create` створює проєкт гри з теки `DIRECTORY` (типово поточна) з ID, назвами й описами з її `game.json`. Повторний запуск нічого не змінює. ID, зайнятий іншим акаунтом, буде відхилено.
+- `link --to GAME_ID` привʼязує гру з `DIRECTORY` до твого наявного проєкту: `game.json` отримує його ID.
 - `show` друкує проєкт на сервері: завантажені версії та ревʼю з коментарями.
 
 ## arclet upload
@@ -44,9 +46,9 @@ arclet upload [SOURCE] [--no-wait] [--rebuild] [--submit] [--nick NICK] [--netwo
 ## arclet services
 
 ```text
-arclet services PROJECT [--network URL] [--watch] [--prefer local|remote]
+arclet services PROJECT [--network URL] [--compare | --watch] [--prefer local|remote]
 ```
 
-`arclet services PROJECT` працює **в обидва боки**: може змінити `game.json`, локальні медіафайли, чернетку магазину й налаштування сервісів на сервері. Не надсилає вихідний код і не публікує лістинг. Збережи незакомічені зміни перед синхронізацією. `--watch` повторює її; зупини через Ctrl+C. Якщо є конфлікт, спочатку перевір різницю, потім вибери `--prefer local` або `--prefer remote`. Вибір діє для першої синхронізації, не на наступні конфлікти в режимі спостереження.
+`arclet services PROJECT` працює **в обидва боки**: може змінити `game.json`, локальні медіафайли, чернетку магазину й налаштування сервісів на сервері. Не надсилає вихідний код і не публікує лістинг. Збережи незакомічені зміни перед синхронізацією. `--compare` лише показує, що синхронізація надішле, що забере і де конфлікт, і нічого не змінює. `--watch` повторює її; зупини через Ctrl+C. Якщо є конфлікт, спочатку перевір різницю, потім вибери `--prefer local` або `--prefer remote`. Вибір діє для першої синхронізації, не на наступні конфлікти в режимі спостереження.
 
 [Як завантажити приватну збірку](../cli-ship/)

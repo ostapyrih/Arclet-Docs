@@ -21,10 +21,12 @@ Sign in using the device code printed by the CLI. The session is stored per serv
 ```text
 arclet projects [list] [--network URL]
 arclet projects create|show [DIRECTORY] [--network URL]
+arclet projects link [DIRECTORY] --to GAME_ID [--network URL]
 ```
 
 - `list` (default) shows the projects of your Arclet ID, with the state of the last review.
 - `create` makes the project of the game in `DIRECTORY` (default: the current one) with the ID, names and descriptions from its `game.json`. Repeating it changes nothing. An ID taken by another account is refused.
+- `link --to GAME_ID` makes the game in `DIRECTORY` that of a project you already have: `game.json` takes its ID.
 - `show` prints the project on the server: uploaded versions and reviews with their comments.
 
 ## arclet upload
@@ -44,9 +46,9 @@ arclet upload [SOURCE] [--no-wait] [--rebuild] [--submit] [--nick NICK] [--netwo
 ## arclet services
 
 ```text
-arclet services PROJECT [--network URL] [--watch] [--prefer local|remote]
+arclet services PROJECT [--network URL] [--compare | --watch] [--prefer local|remote]
 ```
 
-`arclet services PROJECT` is **two-way**: it may update `game.json`, local Store media, the remote draft and remote service settings. It does not send source code or publish a listing. Preserve uncommitted edits before syncing. `--watch` repeats the sync; stop with Ctrl+C. Pick `--prefer local` or `--prefer remote` only after reviewing a conflict. The choice applies to the initial sync, not later conflicts in watch mode.
+`arclet services PROJECT` is **two-way**: it may update `game.json`, local Store media, the remote draft and remote service settings. It does not send source code or publish a listing. Preserve uncommitted edits before syncing. `--compare` only shows what a sync would send, take or has in conflict, and changes nothing. `--watch` repeats the sync; stop with Ctrl+C. Pick `--prefer local` or `--prefer remote` only after reviewing a conflict. The choice applies to the initial sync, not later conflicts in watch mode.
 
 [Private upload guide](../cli-ship/)
