@@ -27,7 +27,7 @@ A new **Empty 2D game** or **Platformer** opens in the scene editor. Run it at a
 - **Animation, sound and menus:** build clips from sprite frames, play sounds on events, add text in two languages, buttons and counters.
 - **Scripts:** edit them on the **Files** page with SDK hints. A build error in the Console opens its line.
 
-Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Scenes need game SDK 0.2.4; Studio offers to move an older game.
+Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Studio needs game SDK 0.2.6 and offers to move an older game.
 
 **Play Mode:** run the whole game or only the open scene, pause it, go one frame at a time and change values while it runs. After Stop the scene is as it was, except for the changes you chose to **Keep**.
 
