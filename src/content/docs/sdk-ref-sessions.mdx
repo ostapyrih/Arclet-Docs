@@ -28,7 +28,7 @@ For an ordinary room, set `SessionOptions.maxPlayers` to 1–32 on each `create`
 
 <Api names="Services.rpc Services.value" />
 
-`<arclet/services.h>`. RPC accepts up to 64 bytes and shares the pending request with Sessions. Nonempty data requires a valid pointer. `value()` aliases the current result. Copy needed bytes before the next result.
+`<arclet/services.h>`. RPC calls the game's [server code](../server-code/), accepts up to 64 bytes and shares the pending request with Sessions. Nonempty data requires a valid pointer. `value()` aliases the current result. Copy needed bytes before the next result.
 
 Run the live simulation on your game server or in a session. Use [Cloud Files](../cloud-files/) for files rather than structured game state.
 

@@ -36,11 +36,11 @@ A new queue uses `sessions.max_players` from the signed build. It uses WASM if t
 
 Call `refresh()` about every two seconds while waiting; a search expires after 45 seconds without a refresh and after ten minutes in total. `cancel()` stops a search that has not been assigned. After assignment, use the normal Sessions calls; for a lost connection, `Sessions::resume` with the session code. A roster that does not connect within 25 seconds ends. Matchmaking, Sessions, Services and Runtime instances share one request channel: start one request at a time.
 
-Do not trust a client to report results. Decide rewards and rankings in a WASM server module or with server RPC, keyed by match.
+Do not trust a client to report results. Decide rewards and rankings in the game's [server code](../server-code/), keyed by match.
 
 ## Runtime instances
 
-A Runtime instance is a long-running WASM server for a key you choose, such as `overworld` / `-128:-128`. It keeps running while players come and go, can sleep when empty and wakes on the next request. It does not store data by itself: keep durable state in [Cloud Database](../cloud-database/) or [Cloud Files](../cloud-files/).
+A Runtime instance is a long-running WASM server for a key you choose, such as `overworld` / `-128:-128`. It keeps running while players come and go, can sleep when empty and wakes on the next request. Its memory is lost when it stops: load and save the world in Database or Files from its [server code](../server-code/#matches-and-runtime).
 
 1. Register a template under **Services → Runtime → Templates** or with [`arclet runtime configure`](../cli-ref-services/): the build version, seats, active instance limit, who may join and whether missing keys start on request.
 2. In the game, use `arc::RuntimeInstances` from `<arclet/runtime_instances.h>`:
