@@ -23,7 +23,13 @@ A new **Empty 2D game** or **Platformer** opens in the scene editor. Run it at a
 - **Inspector:** set the position, picture, components and script values, such as the hero's speed.
 - **Assets:** drop PNG, CSV, BDF, WAV, song and text files into the window. On the **Files** page set frames, colors and transparency, and see the size in the game.
 
-Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Hiding an object needs game SDK 0.2.2. Scripts are edited in another program.
+- **Levels:** paint tile layers, mark solid tiles, add doors to other scenes, entry points and a camera. Make a prefab from an object and place copies of it.
+- **Animation, sound and menus:** build clips from sprite frames, play sounds on events, add text in two languages, buttons and counters.
+- **Scripts:** edit them on the **Files** page with SDK hints. A build error in the Console opens its line.
+
+Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Scenes need game SDK 0.2.4; Studio offers to move an older game.
+
+**Play Mode:** run the whole game or only the open scene, pause it, go one frame at a time and change values while it runs. After Stop the scene is as it was, except for the changes you chose to **Keep**.
 
 ### Work with an AI agent (MCP)
 
@@ -33,7 +39,7 @@ Claude Code, Codex and other [MCP](https://modelcontextprotocol.io) clients can 
 2. Run the shown command in a terminal, or copy the JSON for another client.
 3. Start the agent in the game folder and tell it what to make.
 
-While the game is open, the agent works in that window. You see each change, Ctrl+Z undoes scene edits, and the top bar shows who is connected. From there you can disconnect it. Deleting, importing files from outside the project and starting a real console wait for your answer. Without a window the agent still works, but these actions are refused. It never gets your Arclet ID sign-in.
+While the game is open, the agent works in that window. You see each change, Ctrl+Z undoes scene edits, and the top bar shows who is connected. From there you can disconnect it. Deleting, importing files from outside the project, every action on the server and starting a real console wait for your answer. Without a window the agent still works, but these actions are refused. It never gets your Arclet ID sign-in.
 
 Without Studio Desktop, the CLI starts the same server:
 
@@ -42,9 +48,18 @@ cd jumper
 claude mcp add arclet -- arclet mcp "$PWD"
 ```
 
-### Server builds
+### Take a game to the Store
 
-On the editor's **Project** page, sign in to Arclet ID with a code to see how the server builds the version in `game.json` for each console, with compiler errors. The sign-in is shared with `arclet login`. Upload the game with [`arclet upload`](../cli-ship/).
+Sign in to Arclet ID once with a code in the browser. The sign-in is shared with `arclet login`. Your nick is at the top of every window, and the manager's **Account** page lists your projects on the server.
+
+The editor's **Store** page takes the open game further:
+
+1. **Create the project.** It takes the game ID for your account.
+2. **Fill in the Store page:** names, descriptions, category, icon, cover and screenshots. **From the running game** adds what the game shows now. The page is kept in `game.json` with pictures in `store/`, and **Send the page** puts it on the server.
+3. **Upload the version.** You see its build for each console, with compiler errors. Changed sources need a higher version.
+4. **Send to review** and read the answer on the same page.
+
+A reviewer approves and publishes the game on the website. The same steps from a terminal are in [Upload a game](../cli-ship/).
 
 ### Updates
 
