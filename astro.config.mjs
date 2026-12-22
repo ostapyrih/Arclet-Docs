@@ -31,7 +31,7 @@ export default defineConfig({
         group('API reference', 'Довідник API', 'sdk-reference', 'sdk-symbols',
           'sdk-ref-runtime', 'sdk-ref-input', 'sdk-ref-text',
           'sdk-ref-audio', 'sdk-ref-storage', 'sdk-ref-network', 'sdk-ref-sessions', 'sdk-ref-cloud')),
-      group('Test & ship', 'Перевірка й реліз', 'studio', 'publish', 'help'),
+      group('Test & ship', 'Перевірка й реліз', 'studio', 'developer-mode', 'publish', 'help'),
     ],
   })],
 });

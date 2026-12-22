@@ -18,6 +18,7 @@ arclet run --devices
 - `--test-build` accepts a project or `.arc` in the emulator only. It uses fresh offline flash and does not change the original file. It cannot attach an SD image. Only run trusted games.
 - `--headless` disables the emulator's window. Kodeck-only options: `--sd-card IMAGE`, `--battery PERCENT` (0–100, default 80), `--mute`.
 - Install the Studio Core USB extra (or `pyserial`) for `arclet run --devices` and `arclet run jumper --port PORT`. Use either `--port` or `--profile`, not both.
+- With `--port`, `--install` keeps the game on a console in [developer mode](../developer-mode/), `--games` lists your games there and `--remove ID` erases one with its saves.
 
 ## arclet usb
 

@@ -18,6 +18,7 @@ arclet run --devices
 - `--test-build` приймає проєкт або `.arc` лише для емулятора. Використовує чисту офлайн-пам’ять і не змінює вихідний файл. Не можна під’єднати SD-образ. Запускай лише ігри, яким довіряєш.
 - `--headless` вимикає вікно емулятора. Тільки для Kodeck: `--sd-card IMAGE`, `--battery PERCENT` (0–100, типово 80), `--mute`.
 - Для `arclet run --devices` і `arclet run jumper --port PORT` встанови USB-доповнення Studio Core або `pyserial`. Обирай або `--port`, або `--profile`.
+- Разом із `--port`: `--install` лишає гру на консолі в [режимі розробника](../developer-mode/), `--games` показує твої ігри на ній, а `--remove ID` стирає одну з них зі збереженнями.
 
 ## arclet usb
 
