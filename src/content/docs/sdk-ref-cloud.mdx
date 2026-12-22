@@ -30,8 +30,8 @@ Call `poll` once per frame (`ARC_DATABASE_INVALID` when nothing is pending): 0 i
 
 <Api names="files.begin files.write files.poll files.read files.cancel" />
 
-<Api names="Files.available Files.busy Files.get Files.put Files.erase Files.poll Files.read Files.cancel" />
+<Api names="Files.available Files.busy Files.get Files.put Files.beginPut Files.write Files.erase Files.poll Files.read Files.cancel" />
 
-Declare the `cloud-files` feature. The calls, return values and revision rules are those of `arc::Database`, with three differences: `available()` checks `sys->files != nullptr`, in SDK 0.2.0 `put` takes any 1–4,096 bytes (`ARC_FILES_MAX_BYTES`), and the result type `ArcFilesResult` is the same structure as `ArcDatabaseResult`. Files and Database collections are separate.
+Declare the `cloud-files` feature. The calls, return values and revision rules are those of `arc::Database`, with three differences: `available()` checks `sys->files != nullptr`, `put` takes any 1–4,096 bytes (`ARC_FILES_MAX_BYTES`), and the result type `ArcFilesResult` is the same structure as `ArcDatabaseResult`. Files and Database collections are separate.
 
-SDK 0.2.1 supports [streaming](../cloud-files/) up to 8 MiB with `beginPut` and `write` on compatible firmware. Database documents remain limited to 4096 bytes.
+[Streaming](../cloud-files/) with `beginPut` and `write` takes up to 8 MiB. Database documents remain limited to 4096 bytes.

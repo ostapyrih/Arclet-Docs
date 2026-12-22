@@ -5,7 +5,7 @@ description: "Let the game's own server decide what is saved in Database and Fil
 
 Players can change their copy of a game, so a score or a purchase that matters is decided on the server. Server code is one C++ file of your project. Arclet Network runs it in a sandbox, and it has full access to the game's [Cloud Database](../cloud-database/) and [Cloud Files](../cloud-files/). Collection rules guard players only.
 
-You need **game SDK 0.2.6** or newer; the console needs **Arclet OS 0.2.22** or newer. The compiled server never goes to the consoles: only Arclet Network keeps it.
+You need **game SDK 0.2.7** or newer; the console needs **Arclet OS 0.2.25** or newer. The compiled server never goes to the consoles: only Arclet Network keeps it.
 
 ## A call from the game
 

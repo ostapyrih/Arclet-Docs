@@ -16,7 +16,12 @@ Studio opens with the **manager**: projects, SDK versions, build tools, updates 
 
 ### Edit a 2D game
 
-A new **Empty 2D game** or **Platformer** opens in the scene editor. Run it at any time to play what you see.
+A game is made of one of two things, and the label next to its name shows which:
+
+- **Scenes:** you put levels together with the mouse and write behaviour in scripts. Choose **Empty 2D game** or **Platformer**. The rest of this section is about them.
+- **Its own code:** your `game_main` in C++ does everything, and there is no **Scene** page.
+
+A project with both does not build. To keep the code, delete `studio.json` and the `scenes` folder.
 
 - **Scene:** drag a picture from **Assets** onto it. Select objects, move them with the mouse or arrow keys, turn on the grid and snapping. The frame shows the Color or Mono screen.
 - **Hierarchy:** drop an object on another to move them together. Objects lower in the list are drawn above the others.
@@ -24,10 +29,13 @@ A new **Empty 2D game** or **Platformer** opens in the scene editor. Run it at a
 - **Assets:** drop PNG, CSV, BDF, WAV, song and text files into the window. On the **Files** page set frames, colors and transparency, and see the size in the game.
 
 - **Levels:** paint tile layers, mark solid tiles, add doors to other scenes, entry points and a camera. Make a prefab from an object and place copies of it.
-- **Animation, sound and menus:** build clips from sprite frames, play sounds on events, add text in two languages, buttons and counters.
+- **Animation and menus:** build clips from sprite frames, add text in two languages, buttons and counters.
+- **Sound:** play a sound or a song on an event, set its volume, left or right, repeat and stop. Music goes on when the next scene asks for the same song. Listen to any sound in the **Inspector**.
+- **Graphics:** a background color, layers that move slower than the camera, rectangles, circles and lines without a picture, particles, and a curtain or blinds between scenes. Mono has its own color for shapes and the background.
 - **Scripts:** edit them on the **Files** page with SDK hints. A build error in the Console opens its line.
+- **Files:** rename with F2, delete, move with the mouse and search in the text. Scenes and assets follow a new name; change `#include` lines yourself. A file the game uses is not deleted, and a deleted one can be restored.
 
-Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Studio needs game SDK 0.2.6 and offers to move an older game.
+Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Studio needs game SDK 0.2.7 and offers to move an older game.
 
 **Play Mode:** run the whole game or only the open scene, pause it, go one frame at a time and change values while it runs. After Stop the scene is as it was, except for the changes you chose to **Keep**.
 

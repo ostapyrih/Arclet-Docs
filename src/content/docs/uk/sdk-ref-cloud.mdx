@@ -30,8 +30,8 @@ import { sdk } from '../../../data/sdk.json';
 
 <Api names="files.begin files.write files.poll files.read files.cancel" />
 
-<Api names="Files.available Files.busy Files.get Files.put Files.erase Files.poll Files.read Files.cancel" />
+<Api names="Files.available Files.busy Files.get Files.put Files.beginPut Files.write Files.erase Files.poll Files.read Files.cancel" />
 
-Оголоси можливість `cloud-files`. Виклики, значення й правила ревізій такі самі, як в `arc::Database`, з трьома відмінностями: `available()` перевіряє `sys->files != nullptr`, в SDK 0.2.0 `put` приймає будь-які 1–4096 байтів (`ARC_FILES_MAX_BYTES`), а тип результату `ArcFilesResult` — та сама структура, що й `ArcDatabaseResult`. Колекції Files і Database — окремі.
+Оголоси можливість `cloud-files`. Виклики, значення й правила ревізій такі самі, як в `arc::Database`, з трьома відмінностями: `available()` перевіряє `sys->files != nullptr`, `put` приймає будь-які 1–4096 байтів (`ARC_FILES_MAX_BYTES`), а тип результату `ArcFilesResult` — та сама структура, що й `ArcDatabaseResult`. Колекції Files і Database — окремі.
 
-У SDK 0.2.1 є [потокова передача](../cloud-files/) до 8 МіБ через `beginPut` і `write`. Потрібна сумісна прошивка. Межа документа Database залишається 4096 байтів.
+[Потокова передача](../cloud-files/) через `beginPut` і `write` приймає до 8 МіБ. Межа документа Database залишається 4096 байтів.

@@ -25,3 +25,15 @@ Channels 0–3, volume 0–15. `sys->audio->note` holds when `ms` is 0. Wave IDs
 <Api names="audio.music_play audio.music_stop audio.music_playing arc.music ArcSong" />
 
 Keep the song, samples and their arrays alive during playback. Each of `rows × channels` cells is two bytes: note (0 keep, 1 stop, 12–127 MIDI) and volume/wave (high/low nibble). `row_ms` sets duration; `loop` repeats from `loop_row`. `sys->audio->music_playing` tests song playback.
+
+## Stereo
+
+<Api names="audio.pan arc.pan audio.music_mix arc.musicMix" />
+
+`pan` runs from -100 (left) to 100 (right). `sys->core->caps()->hardware` has `ARC_HW_STEREO` when left and right are heard apart. One speaker plays both together, so a game needs no second version of its sound. A WAV with two channels becomes mono unless its entry in `assets.json` has `"stereo": true`, which doubles its size.
+
+## PCM stream
+
+<Api names="audio.stream_open audio.stream_open_stereo audio.stream_write audio.stream_space audio.stream_close arc.streamOpen arc.streamOpenStereo arc.streamWrite arc.streamSpace arc.streamClose" />
+
+For a game with its own mixer: signed 16-bit PCM at 4000–48000 Hz over the channels. `arc::streamOpen` returns false on a console without a PCM speaker. The buffer is the game's memory; 1024 frames at 22050 Hz are a 46 ms delay. Each frame write up to `streamSpace()`; writing never waits. A stereo buffer holds `frames * 2` values, left and right in turn.

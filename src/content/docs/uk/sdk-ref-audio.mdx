@@ -25,3 +25,15 @@ import { sdk } from '../../../data/sdk.json';
 <Api names="audio.music_play audio.music_stop audio.music_playing arc.music ArcSong" />
 
 Під час відтворення не звільняй пісню, семпли та масиви. Кожна з `rows × channels` комірок має два байти: нота (0 продовжити, 1 зупинити, 12–127 MIDI) та гучність/хвиля (старша/молодша тетрада). `row_ms` задає тривалість. `loop` повторює від `loop_row`. `sys->audio->music_playing` перевіряє відтворення пісні.
+
+## Стерео
+
+<Api names="audio.pan arc.pan audio.music_mix arc.musicMix" />
+
+`pan` приймає від -100 (ліворуч) до 100 (праворуч). `sys->core->caps()->hardware` має `ARC_HW_STEREO`, якщо ліво й право чути окремо. Один динамік грає обидва боки разом, тож окремий звук для нього не потрібен. WAV із двома каналами стає моно, якщо в `assets.json` немає `"stereo": true`; зі стерео він удвічі більший.
+
+## Потік PCM
+
+<Api names="audio.stream_open audio.stream_open_stereo audio.stream_write audio.stream_space audio.stream_close arc.streamOpen arc.streamOpenStereo arc.streamWrite arc.streamSpace arc.streamClose" />
+
+Для гри з власним мікшером: знаковий 16-бітовий PCM, 4000–48000 Гц, поверх каналів. `arc::streamOpen` повертає false на консолі без PCM-динаміка. Буфер — це пам’ять гри; 1024 кадри на 22050 Гц дають затримку 46 мс. Щокадру пиши не більше `streamSpace()`; запис ніколи не чекає. Стереобуфер має `frames * 2` значень: ліве й праве по черзі.
