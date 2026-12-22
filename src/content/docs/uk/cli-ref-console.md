@@ -1,5 +1,5 @@
 ---
-title: "login · upload · services · logout"
+title: "login · projects · upload · services · logout"
 description: "Автентифікація, приватні збірки та двостороння синхронізація."
 ---
 
@@ -10,11 +10,22 @@ arclet login [--network URL]
 arclet logout [--network URL]
 ```
 
-Створи в Developer Console проєкт із **тим самим ID**, що й у `game.json`. Увійди за кодом, який надрукує CLI. Окрема сесія для кожного сервера зберігається в Windows Credential Manager, macOS Keychain або Linux Secret Service (потрібні `secret-tool` і запущене сховище облікових даних). Не передавай код входу, пароль чи ключ підпису.
+Увійди за кодом, який надрукує CLI. Окрема сесія для кожного сервера зберігається в Windows Credential Manager, macOS Keychain або Linux Secret Service (потрібні `secret-tool` і запущене сховище облікових даних). Не передавай код входу, пароль чи ключ підпису.
 
-`login`, `logout`, `upload` і `services` приймають `--network URL` для іншого сервера. Для входу й наступних команд використовуй ту саму базову адресу: HTTPS або HTTP на loopback, без шляху до сторінки та облікових даних у URL.
+`login`, `logout`, `projects`, `upload` і `services` приймають `--network URL` для іншого сервера. Для входу й наступних команд використовуй ту саму базову адресу: HTTPS або HTTP на loopback, без шляху до сторінки та облікових даних у URL.
 
 `logout` відкликає токен для цього сервера й у разі успіху видаляє його зі сховища облікових даних.
+
+## arclet projects
+
+```text
+arclet projects [list] [--network URL]
+arclet projects create|show [DIRECTORY] [--network URL]
+```
+
+- `list` (типово) показує проєкти твого Arclet ID і стан останнього ревʼю.
+- `create` створює проєкт гри з теки `DIRECTORY` (типово поточна) з ID, назвами й описами з її `game.json`. Повторний запуск нічого не змінює. ID, зайнятий іншим акаунтом, буде відхилено.
+- `show` друкує проєкт на сервері: завантажені версії та ревʼю з коментарями.
 
 ## arclet upload
 

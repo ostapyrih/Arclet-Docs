@@ -5,10 +5,11 @@ description: "Приватна збірка, тестування та пере�
 
 ## 1. Надішли сорси
 
-Створи проєкт у [Developer Console](https://arclet.ostapyrih.com/developer/) з точним `id` із `game.json`. Якщо `jumper` зайнятий, вибери вільний ID і зміни маніфест. Потім надішли сорси:
+Увійди, створи проєкт на сервері й надішли сорси. Проєкт закріплює `id` із `game.json` за твоїм акаунтом. Якщо `jumper` зайнятий, вибери вільний ID і зміни маніфест.
 
 ```sh
 arclet login
+arclet projects create jumper
 arclet upload jumper
 ```
 

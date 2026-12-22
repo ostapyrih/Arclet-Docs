@@ -3,16 +3,17 @@ title: "Upload a game"
 description: "Send the sources and follow the build for every console."
 ---
 
-Create a Developer Console project with the **same game ID** as `game.json`. Sign in using the device code printed by the CLI. The session is stored per server in Windows Credential Manager, macOS Keychain or Linux Secret Service (needs `secret-tool` and a running keyring). Never share a sign-in code, password or signing key.
+Sign in using the device code printed by the CLI. The session is stored per server in Windows Credential Manager, macOS Keychain or Linux Secret Service (needs `secret-tool` and a running keyring). Never share a sign-in code, password or signing key.
 
 ## Send the sources
 
 ```sh
 arclet login
+arclet projects create jumper
 arclet upload jumper
 ```
 
-The command packs the project into one `.arcb`, sends it and waits while Arclet builds it for each console:
+[`projects create`](../cli-ref-console/#arclet-projects) is needed once: it takes the game ID in `game.json` for your account. `upload` packs the project into one `.arcb`, sends it and waits while Arclet builds it for each console:
 
 ```text
 Uploaded jumper 1.0.0, sources 3f9c1a7be204

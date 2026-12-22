@@ -3,16 +3,17 @@ title: "Надіслати гру"
 description: "Надішли сорси та стеж за збіркою для кожної консолі."
 ---
 
-Створи в Developer Console проєкт із **тим самим ID**, що й у `game.json`. Увійди за кодом, який надрукує CLI. Окрема сесія для кожного сервера зберігається в Windows Credential Manager, macOS Keychain або Linux Secret Service (потрібні `secret-tool` і запущене сховище облікових даних). Не передавай код входу, пароль чи ключ підпису.
+Увійди за кодом, який надрукує CLI. Окрема сесія для кожного сервера зберігається в Windows Credential Manager, macOS Keychain або Linux Secret Service (потрібні `secret-tool` і запущене сховище облікових даних). Не передавай код входу, пароль чи ключ підпису.
 
 ## Надішли сорси
 
 ```sh
 arclet login
+arclet projects create jumper
 arclet upload jumper
 ```
 
-Команда пакує проєкт в один `.arcb`, надсилає його й чекає, поки Arclet збере гру для кожної консолі:
+[`projects create`](../cli-ref-console/#arclet-projects) потрібна один раз: вона закріплює ID гри з `game.json` за твоїм акаунтом. `upload` пакує проєкт в один `.arcb`, надсилає його й чекає, поки Arclet збере гру для кожної консолі:
 
 ```text
 Uploaded jumper 1.0.0, sources 3f9c1a7be204

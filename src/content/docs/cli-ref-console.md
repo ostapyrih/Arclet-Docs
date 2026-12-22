@@ -1,5 +1,5 @@
 ---
-title: "login · upload · services · logout"
+title: "login · projects · upload · services · logout"
 description: "Authentication, private builds and two-way synchronization."
 ---
 
@@ -10,11 +10,22 @@ arclet login [--network URL]
 arclet logout [--network URL]
 ```
 
-Create a Developer Console project with the **same game ID** as `game.json`. Sign in using the device code printed by the CLI. The session is stored per server in Windows Credential Manager, macOS Keychain or Linux Secret Service (needs `secret-tool` and a running keyring). Never share a sign-in code, password or signing key.
+Sign in using the device code printed by the CLI. The session is stored per server in Windows Credential Manager, macOS Keychain or Linux Secret Service (needs `secret-tool` and a running keyring). Never share a sign-in code, password or signing key.
 
-`login`, `logout`, `upload` and `services` accept `--network URL` for a different server. Use the same origin for sign-in and following commands: an HTTPS origin or HTTP on loopback, not a page path or URL with credentials.
+`login`, `logout`, `projects`, `upload` and `services` accept `--network URL` for a different server. Use the same origin for sign-in and following commands: an HTTPS origin or HTTP on loopback, not a page path or URL with credentials.
 
 `logout` revokes the stored token for that origin and deletes it from the keyring on success.
+
+## arclet projects
+
+```text
+arclet projects [list] [--network URL]
+arclet projects create|show [DIRECTORY] [--network URL]
+```
+
+- `list` (default) shows the projects of your Arclet ID, with the state of the last review.
+- `create` makes the project of the game in `DIRECTORY` (default: the current one) with the ID, names and descriptions from its `game.json`. Repeating it changes nothing. An ID taken by another account is refused.
+- `show` prints the project on the server: uploaded versions and reviews with their comments.
 
 ## arclet upload
 

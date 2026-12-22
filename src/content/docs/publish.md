@@ -5,10 +5,11 @@ description: "Upload a private build, invite testers and submit a listing."
 
 ## 1. Upload the sources
 
-Create a project in [Developer Console](https://arclet.ostapyrih.com/developer/) with the exact `id` in `game.json`. If `jumper` is taken, choose a unique ID and update your manifest. Then send the sources:
+Sign in, create the project on the server and send the sources. The project takes the `id` in `game.json` for your account. If `jumper` is taken, choose a unique ID and update your manifest.
 
 ```sh
 arclet login
+arclet projects create jumper
 arclet upload jumper
 ```
 
@@ -18,7 +19,7 @@ Arclet builds the game for every console and the command prints the result of ea
 - One version has one set of sources. Changed sources need a higher `version` in `game.json`.
 - If a target fails, **Builds** shows the compiler output. Fix the game and raise the version, or select **Build again** if the failure was not in your code.
 
-The upload has not published the game.
+You can also create the project in [Developer Console](https://arclet.ostapyrih.com/developer/). The upload has not published the game.
 
 ### Compatibility for new builds
 
