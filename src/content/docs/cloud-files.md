@@ -56,6 +56,6 @@ Project owners can lower the limit with `validate.file.maxBytes`. The [Studio Lo
 
 ## Rules and limits
 
-Each collection has [access rules](https://github.com/ostapyrih/Arclet-Network/blob/main/docs/cloud-data-rules.md) per environment: who may create, read, update and delete, the allowed content types and the maximum file size. Edit them under **Cloud Storage → Rules** or with [`arclet rules --kind files`](../cli-ref-services/). The server accepts files of up to 8 MiB, 64 files and 64 MiB per collection and 8 files per player.
+Each collection has [access rules](https://github.com/ostapyrih/Arclet-Network/blob/main/docs/cloud-data-rules.md) per environment: who may create, read, update and delete, the allowed content types and the maximum file size. Edit them under **Cloud Storage → Rules** or with [`arclet rules --kind files`](../cli-ref-services/). The server accepts files of up to 8 MiB, up to 128 MiB for one player and 2 GiB for a game in each environment. The number of files is not limited.
 
 The project owner can view, upload and delete files under **Cloud Storage → Files**; another player’s private files are not shown to other players.
