@@ -12,7 +12,7 @@ Download the newest **desktop-v** release from [GitHub](https://github.com/ostap
 - **Windows 10 and 11:** run `ArcletStudio-Setup-X.Y.Z.exe`. It needs no administrator rights and includes the C++ compiler. SmartScreen may ask first: More info → Run anyway.
 - **Ubuntu 22.04+ and Debian 12+:** `sudo apt install ./arclet-studio_X.Y.Z_amd64.deb`.
 
-Studio opens with the **manager**: projects, SDK versions, build tools, updates and settings. Each project opens in an **editor** window of its own, so several games can run side by side. Opening a project again shows the window it already has.
+Studio opens with the **manager**: projects, SDK versions, build tools, updates and settings. Each project opens in an **editor** window of its own, so several games can run side by side. The manager closes once the project is open; the editor's **Manager** button brings it back. Opening a project again shows the window it already has.
 
 ### Edit a 2D game
 
@@ -30,6 +30,15 @@ A new **Empty 2D game** or **Platformer** opens in the scene editor. Run it at a
 Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Studio needs game SDK 0.2.6 and offers to move an older game.
 
 **Play Mode:** run the whole game or only the open scene, pause it, go one frame at a time and change values while it runs. After Stop the scene is as it was, except for the changes you chose to **Keep**.
+
+### Keep the history in git
+
+The **Git** page works with the `git` program on your computer, so the same project opens in a terminal or any other tool.
+
+- **Changes:** code is compared by lines, scenes by objects and fields, pictures before and after. Choose files and commit, or discard them.
+- **History and branches:** see any commit or the history of one file, return a file to an older version, switch and join branches.
+- **Server:** clone from the manager, then Pull and Push. Git signs in itself, in the browser or with an SSH key; Studio does not see your password.
+- **Two people in one scene:** different objects and fields come together by themselves. You choose only where both changed the same field.
 
 ### Work with an AI agent (MCP)
 
