@@ -31,6 +31,15 @@ Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Studio needs game SDK 0.2.6 
 
 **Play Mode:** run the whole game or only the open scene, pause it, go one frame at a time and change values while it runs. After Stop the scene is as it was, except for the changes you chose to **Keep**.
 
+### Test on virtual consoles
+
+The **Devices** page makes consoles that run the real Arclet OS with its own games and saves. Choose one next to **Run**.
+
+- **Two consoles:** with two or more, choose a second one next to the first. The game starts on both, side by side; click a screen to send it the buttons.
+- **ESP-NOW:** virtual consoles that run on this computer hear each other as if they were in one room.
+- **Online:** matches, Cloud Database, Files and server code work through Arclet Network. Turn on **Development** on the **Services** page, upload the version and sign in to Arclet ID on each console. A match needs two different accounts.
+- **Memory:** the virtual Mono gives a game about as much memory as a real one with Wi-Fi on. Its speed is not that of a real console.
+
 ### Keep the history in git
 
 The **Git** page works with the `git` program on your computer, so the same project opens in a terminal or any other tool.
@@ -147,7 +156,7 @@ Replace the port below with the one from `devices.list`.
 {"jsonrpc":"2.0","id":4,"method":"session.start","params":{"target":"usb","port":"/dev/ttyUSB0","service":"database"}}
 ```
 
-After `running`, press A to verify a write and readback. A first read can return 404. Check `inspector.list`, then press HOME. An unauthorized player or a different build should fail. Development stays selected on failure. Host and QEMU cannot launch this USB session. End-to-end acceptance on Mono is still pending.
+After `running`, press A to verify a write and readback. A first read can return 404. Check `inspector.list`, then press HOME. An unauthorized player or a different build should fail. Development stays selected on failure. For a virtual console pass `"target":"qemu"` with its `device` and take the `esp32s3` build with `release.fetch`. End-to-end acceptance on Mono is still pending.
 
 For Files, use `files-demo`, enable Files with its own private collection and select `storage` as the service. Database documents allow 4096 bytes. Files stream from 1 byte to 8 MiB, subject to project policy. Larger transfers on Mono require streaming firmware and free temporary storage. Only Network inspects content.
 
