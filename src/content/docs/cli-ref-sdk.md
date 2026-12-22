@@ -32,4 +32,12 @@ arclet sdk list
 
 Prints one version and installation path per SDK under `$ARCLET_HOME/sdks`. Empty output means no installed versions were found there. It does not list available downloads.
 
+## arclet sdk remove
+
+```text
+arclet sdk remove VERSION
+```
+
+Deletes one installed version. Games are not changed: one pinned to it needs `arclet sdk install` again. The same is on the manager's **SDK** page in Studio, which also names the recent games that use the version.
+
 [Installation guide](../cli-install/)

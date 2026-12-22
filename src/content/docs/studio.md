@@ -25,6 +25,23 @@ A new **Empty 2D game** or **Platformer** opens in the scene editor. Run it at a
 
 Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Hiding an object needs game SDK 0.2.2. Scripts are edited in another program.
 
+### Work with an AI agent (MCP)
+
+Claude Code, Codex and other [MCP](https://modelcontextprotocol.io) clients can build a game with you: scenes, assets, scripts, runs, button presses and screenshots.
+
+1. Open the game and press **Connect an agent** on the **Project** page.
+2. Run the shown command in a terminal, or copy the JSON for another client.
+3. Start the agent in the game folder and tell it what to make.
+
+While the game is open, the agent works in that window. You see each change, Ctrl+Z undoes scene edits, and the top bar shows who is connected. From there you can disconnect it. Deleting, importing files from outside the project and starting a real console wait for your answer. Without a window the agent still works, but these actions are refused. It never gets your Arclet ID sign-in.
+
+Without Studio Desktop, the CLI starts the same server:
+
+```sh
+cd jumper
+claude mcp add arclet -- arclet mcp "$PWD"
+```
+
 ### Server builds
 
 On the editor's **Project** page, sign in to Arclet ID with a code to see how the server builds the version in `game.json` for each console, with compiler errors. The sign-in is shared with `arclet login`. Upload the game with [`arclet upload`](../cli-ship/).
