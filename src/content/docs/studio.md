@@ -59,6 +59,8 @@ Claude Code, Codex and other [MCP](https://modelcontextprotocol.io) clients can 
 
 While the game is open, the agent works in that window. You see each change, Ctrl+Z undoes scene edits, and the top bar shows who is connected. From there you can disconnect it. Deleting, importing files from outside the project, every action on the server and starting a real console wait for your answer. Without a window the agent still works, but these actions are refused. It never gets your Arclet ID sign-in.
 
+New games include `AGENTS.md` and `CLAUDE.md` with short rules for agents. For an older game, press **Add AGENTS.md to the game** in the same dialog; your own files with these names stay as they are. Agents should change scenes, `studio.json` and `assets.json` through the MCP tools, not by writing the files.
+
 Without Studio Desktop, the CLI starts the same server:
 
 ```sh
