@@ -3,7 +3,7 @@ title: "Studio"
 description: "Projects, the simulator and server builds in one app; Core for the command line."
 ---
 
-Arclet Studio runs your game in a window next to its console, services and telemetry. Studio Core is the same engine for the [command line](../start/). Write code in any editor, such as VS Code.
+Arclet Studio runs your game in a window next to its console, services and telemetry. Studio Core is the same engine for the [command line](../start/). Put 2D scenes together with the mouse and write code in any editor, such as VS Code.
 
 ## Studio Desktop
 
@@ -14,7 +14,22 @@ Download the newest **desktop-v** release from [GitHub](https://github.com/ostap
 
 Studio opens with the **manager**: projects, SDK versions, build tools, updates and settings. Each project opens in an **editor** window of its own, so several games can run side by side. Opening a project again shows the window it already has.
 
+### Edit a 2D game
+
+A new **Empty 2D game** or **Platformer** opens in the scene editor. Run it at any time to play what you see.
+
+- **Scene:** drag a picture from **Assets** onto it. Select objects, move them with the mouse or arrow keys, turn on the grid and snapping. The frame shows the Color or Mono screen.
+- **Hierarchy:** drop an object on another to move them together. Objects lower in the list are drawn above the others.
+- **Inspector:** set the position, picture, components and script values, such as the hero's speed.
+- **Assets:** drop PNG, CSV, BDF, WAV, song and text files into the window. On the **Files** page set frames, colors and transparency, and see the size in the game.
+
+Ctrl+Z undoes, Ctrl+S saves, and a run saves first. Hiding an object needs game SDK 0.2.2. Scripts are edited in another program.
+
+### Server builds
+
 On the editor's **Project** page, sign in to Arclet ID with a code to see how the server builds the version in `game.json` for each console, with compiler errors. The sign-in is shared with `arclet login`. Upload the game with [`arclet upload`](../cli-ship/).
+
+### Updates
 
 Updates install from the manager's **Settings**. Close the open projects when Studio asks. It checks the signature before installing and returns to the previous versions if the new ones do not start. For a development build, `--local-core` uses the Core on PATH and turns managed updates off.
 
@@ -31,14 +46,14 @@ Virtual time is not a hardware FPS measurement. For interactive controls and aud
 
 ## Check game services in Local
 
-This walkthrough uses the **Core 0.2.3 release candidate**, CLI 0.2.2, SDK Manager 0.2.1 and game SDK 0.2.1. CLI 0.2.1 does not include `arclet serve`. The Local checks run without an Arclet ID or a connected console.
+This walkthrough uses the **Core %STUDIO%**, CLI %CLI%, SDK Manager %SDK_MANAGER% and game SDK %SDK%. The Local checks run without an Arclet ID or a connected console.
 
-In a fresh Python environment, place the verified candidate files in one directory and run the commands below there. You need a C++17 host compiler and zlib. For Runtime and profiling, also put Node.js, clang++ with wasm32 support and wasm-ld on PATH. The digest below belongs to the [SDK candidate](https://github.com/ostapyrih/Arclet-SDK/commit/4fc994ec031ec78e330b4aff868f8e64cb149c1b).
+In a fresh Python environment, place the release files of [SDK](https://github.com/ostapyrih/Arclet-SDK/releases), [CLI](https://github.com/ostapyrih/Arclet-CLI/releases) and [Core](https://github.com/ostapyrih/Arclet-Studio/releases) in one directory and run the commands below there. You need a C++17 host compiler and zlib. For Runtime and profiling, also put Node.js, clang++ with wasm32 support and wasm-ld on PATH.
 
 ```sh
-python -m pip install arclet_sdk_manager-0.2.1-py3-none-any.whl arclet_cli-0.2.2-py3-none-any.whl arclet_studio_core-0.2.3-py3-none-any.whl
-arclet sdk install 0.2.1 --archive arclet-sdk-0.2.1.zip --archive-sha256 533515f50c1915f1a6e11f0eb0561a0462cac2281fd034493f5917444b8a2671
-python -m zipfile -e studio-service-checks-0.2.3.zip checks
+python -m pip install arclet_sdk_manager-%SDK_MANAGER%-py3-none-any.whl arclet_cli-%CLI%-py3-none-any.whl arclet_studio_core-%STUDIO%-py3-none-any.whl
+arclet sdk install %SDK%
+python -m zipfile -e studio-service-checks-%STUDIO%.zip checks
 python checks/services.py --via cli --service database
 ```
 
@@ -124,14 +139,14 @@ Expect `["menu","level","menu"]`. The reference list points to the Play transiti
 
 | File | Editing rule |
 | --- | --- |
-| `game.json`, `assets.json` | Keep SDK 0.2.1 and game requirements in the first file. Update source paths in the second when moving artwork. |
+| `game.json`, `assets.json` | Keep the SDK version and game requirements in the first file. Update source paths in the second when moving artwork. |
 | `studio.json` | Set `schema` to 1, `start` to a scene ID and `assets` to a map from stable IDs to SDK sprite or image names. |
 | `scenes/*.scene.json`, `prefabs/*.prefab.json` | Supply `schema`, `id`, `name` and `objects`. Each object has an ID, name and components. Optional `parent` stays in the document. `prefab` references a prefab ID. |
 | `assets/`, `scripts/` | Store source art and reserve space for C++ scripts. Keep window state and caches outside the graph. |
 
 Each component has `id` and `type`. Use `Position2D` with integer `x` and `y`, `Sprite` with an `asset` ID, or `Transition` with a `button` and target scene ID in `target`. Keep IDs unique across the project and stable when renaming or moving files. Run `project.validate` to detect missing links, duplicate IDs and nesting cycles.
 
-To add a first scene to an existing SDK 0.2.1 game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/db659db/PROTOCOL.md#scene-authoring-v1).
+To add a first scene to an existing SDK %SDK% game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/db659db/PROTOCOL.md#scene-authoring-v1).
 
 ## Edit a scene through Core
 
