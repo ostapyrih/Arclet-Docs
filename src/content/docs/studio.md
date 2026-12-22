@@ -54,8 +54,8 @@ Sign in to Arclet ID once with a code in the browser. The sign-in is shared with
 
 The editor's **Store** page takes the open game further:
 
-1. **Create the project.** It takes the game ID for your account.
-2. **Fill in the Store page:** names, descriptions, category, icon, cover and screenshots. **From the running game** adds what the game shows now. The page is kept in `game.json` with pictures in `store/`, and **Send the page** puts it on the server.
+1. **Create the project** or link the game to one you already have. The project takes the game ID for your account.
+2. **Fill in the Store page:** names, descriptions, category, icon, cover and screenshots. **From the running game** adds what the game shows now. The page is kept in `game.json` with pictures in `store/`, and **Compare with the server** shows what a sync would send and what comes from the website. Where both sides changed, choose which value stays, then press **Send the page**.
 3. **Upload the version.** You see its build for each console, with compiler errors. Changed sources need a higher version.
 4. **Send to review** and read the answer on the same page.
 
