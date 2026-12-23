@@ -55,7 +55,7 @@ A project with both does not build. To keep the code, delete `studio.json` and t
 - **Numbers of the game:** coins, lives or a record, shared by all scenes and, if you want, kept after the game ends. Objects can appear only while a number fits, such as a door after five coins.
 - **Appearing and disappearing:** make bullets, enemies and coins from prefabs, and take objects away after a time, outside the screen, at a wall or on a touch.
 - **Scripts:** double-click one in **Project** to edit it with SDK hints. A build error in the Console opens its line.
-- **Files:** rename with F2, delete, move onto a folder with the mouse and search in the text. The right button shows all actions. Scenes and assets follow a new name; change `#include` lines yourself. A file the game uses is not deleted, and a deleted one can be restored.
+- **Files:** rename with F2, delete, move onto a folder with the mouse and search in the text. The right button shows all actions. Scenes and assets follow a new name; change `#include` lines yourself. An asset is deleted with its file, and objects made from a deleted prefab stay as ordinary ones. What objects still use is not deleted: the dialog names them. A deleted file can be restored.
 
 Ctrl+Z undoes, Ctrl+S saves, and a run saves first. To edit several objects at once, choose them with Ctrl or Shift; Ctrl+C and Ctrl+V also work between scenes. Studio needs game SDK 0.2.8 and offers to move an older game.
 
