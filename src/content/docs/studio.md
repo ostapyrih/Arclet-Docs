@@ -100,7 +100,7 @@ The **Git** panel on the left works with the `git` program on your computer, so 
 - **History and branches:** see any commit or the history of one file, return a file to an older version, switch and join branches.
 - **GitHub:** **Put it on GitHub** makes a repository, private unless you change it, and sends the game there. You can also link the game to a repository you already have, and choose one from the list to download it in the manager. If the repository has other files, Studio asks before joining them.
 - **Other servers:** paste the address, then Pull and Push.
-- **Sign-in:** git signs in itself, in the browser or with an SSH key. To list and create repositories Studio borrows the GitHub token from git for the request and does not keep it. If git has no sign-in, install [GitHub CLI](https://cli.github.com) and run `gh auth login` once.
+- **Sign-in:** git signs in itself, in the browser or with an SSH key. To list and create repositories Studio borrows the GitHub token from git for the request and does not keep it. If git has no sign-in, press **Sign in to GitHub**: git opens its own window and keeps the sign-in. If the browser does not open, choose the sign-in with a code there.
 - **Two people in one scene:** different objects and fields come together by themselves. You choose only where both changed the same field.
 
 ### Work with an AI agent (MCP)
@@ -225,7 +225,7 @@ Scene methods require the [Core source build](https://github.com/ostapyrih/Arcle
 ```sh
 git clone https://github.com/ostapyrih/Arclet-Studio.git
 cd Arclet-Studio
-git checkout v0.2.20
+git checkout v0.2.21
 python -m pip install --force-reinstall --no-deps .
 python tests/scene_smoke.py
 arclet serve --stdio
@@ -252,7 +252,7 @@ The reference list points to the Play button. Check it before removing a scene. 
 
 Each component has `id` and `type`. Use `Position2D` with integer `x` and `y`, `Sprite` with an `asset` ID, or `Button` with a target scene ID in `target`. Keep IDs unique across the project and stable when renaming or moving files. Run `project.validate` to detect missing links, duplicate IDs and nesting cycles.
 
-To add a first scene to an existing SDK %SDK% game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/v0.2.20/PROTOCOL.md#scene-authoring-v1).
+To add a first scene to an existing SDK %SDK% game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/v0.2.21/PROTOCOL.md#scene-authoring-v1).
 
 ## Edit a scene through Core
 
@@ -287,7 +287,7 @@ An empty comparison means the files on disk still match the original snapshot. I
 | Attach code | Create `scripts/control.cpp`. Add `{"id":"control","type":"Script","source":"scripts/control.cpp"}` as a component using `add` with an object ID. Core validates the link. To execute scripts, use the runtime configuration below. |
 | Recover after a crash | Each successful group updates a journal under `ARCLET_HOME/studio/editor`. Reopen the project and call `editor.recover`. Check for conflicts before saving. Undo keeps up to 50 groups in the current process. |
 
-The temporary preview renders sprites, positions, prefab instances and button transitions with isolated saves. It leaves the original C++ entry point intact. See the [editor protocol](https://github.com/ostapyrih/Arclet-Studio/blob/v0.2.20/PROTOCOL.md#local-scene-editor) for the complete method list.
+The temporary preview renders sprites, positions, prefab instances and button transitions with isolated saves. It leaves the original C++ entry point intact. See the [editor protocol](https://github.com/ostapyrih/Arclet-Studio/blob/v0.2.21/PROTOCOL.md#local-scene-editor) for the complete method list.
 
 ## Run scenes in a game
 
