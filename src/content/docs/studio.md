@@ -113,7 +113,7 @@ Claude Code, Codex and other [MCP](https://modelcontextprotocol.io) clients can 
 
 While the game is open, the agent works in that window. You see each change, Ctrl+Z undoes scene edits, and the top bar shows who is connected. From there you can disconnect it. Deleting, importing files from outside the project, every action on the server and starting a real console wait for your answer. Without a window the agent still works, but these actions are refused. It never gets your Arclet ID sign-in.
 
-New games include `AGENTS.md` and `CLAUDE.md` with short rules for agents. For an older game, press **Add AGENTS.md to the game** in the same place; your own files with these names stay as they are. Agents should change scenes, `studio.json` and `assets.json` through the MCP tools, not by writing the files.
+New games include `AGENTS.md` and `CLAUDE.md` with short rules for agents. For an older game, press **Add AGENTS.md to the game** in the same place; your own files with these names stay as they are. Agents change the game settings, scenes and assets with MCP tools. `game.json`, `studio.json`, `assets.json` and the scene files are Studio's own: the tools refuse to write them as text, and **Project** does not show the first three.
 
 Without Studio Desktop, the CLI starts the same server:
 
@@ -225,7 +225,7 @@ Scene methods require the [Core source build](https://github.com/ostapyrih/Arcle
 ```sh
 git clone https://github.com/ostapyrih/Arclet-Studio.git
 cd Arclet-Studio
-git checkout v0.2.19
+git checkout v0.2.20
 python -m pip install --force-reinstall --no-deps .
 python tests/scene_smoke.py
 arclet serve --stdio
@@ -244,14 +244,15 @@ The reference list points to the Play button. Check it before removing a scene. 
 
 | File | Editing rule |
 | --- | --- |
-| `game.json`, `assets.json` | Keep the SDK version and game requirements in the first file. Update source paths in the second when moving artwork. |
+| `game.json` | Change it in **Settings → Game** and **Store page**: SDK, screens, features, buttons, memory, online rooms, achievements. |
+| `assets.json` | Studio keeps it when you add, move or change assets. |
 | `studio.json` | Set `schema` to 1, `start` to a scene ID and `assets` to a map from stable IDs to SDK sprite or image names. |
 | `scenes/*.scene.json`, `prefabs/*.prefab.json` | Supply `schema`, `id`, `name` and `objects`. Each object has an ID, name and components. Optional `parent` stays in the document. `prefab` references a prefab ID. |
 | `assets/`, `scripts/` | Store source art and reserve space for C++ scripts. Keep window state and caches outside the graph. |
 
 Each component has `id` and `type`. Use `Position2D` with integer `x` and `y`, `Sprite` with an `asset` ID, or `Button` with a target scene ID in `target`. Keep IDs unique across the project and stable when renaming or moving files. Run `project.validate` to detect missing links, duplicate IDs and nesting cycles.
 
-To add a first scene to an existing SDK %SDK% game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/v0.2.19/PROTOCOL.md#scene-authoring-v1).
+To add a first scene to an existing SDK %SDK% game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/v0.2.20/PROTOCOL.md#scene-authoring-v1).
 
 ## Edit a scene through Core
 
@@ -286,7 +287,7 @@ An empty comparison means the files on disk still match the original snapshot. I
 | Attach code | Create `scripts/control.cpp`. Add `{"id":"control","type":"Script","source":"scripts/control.cpp"}` as a component using `add` with an object ID. Core validates the link. To execute scripts, use the runtime configuration below. |
 | Recover after a crash | Each successful group updates a journal under `ARCLET_HOME/studio/editor`. Reopen the project and call `editor.recover`. Check for conflicts before saving. Undo keeps up to 50 groups in the current process. |
 
-The temporary preview renders sprites, positions, prefab instances and button transitions with isolated saves. It leaves the original C++ entry point intact. See the [editor protocol](https://github.com/ostapyrih/Arclet-Studio/blob/v0.2.19/PROTOCOL.md#local-scene-editor) for the complete method list.
+The temporary preview renders sprites, positions, prefab instances and button transitions with isolated saves. It leaves the original C++ entry point intact. See the [editor protocol](https://github.com/ostapyrih/Arclet-Studio/blob/v0.2.20/PROTOCOL.md#local-scene-editor) for the complete method list.
 
 ## Run scenes in a game
 
