@@ -46,28 +46,32 @@ A project with both does not build. To keep the code, delete `studio.json` and t
 - **Scene:** drag a picture from **Project** onto it. Select objects, move them with the mouse or arrow keys, turn on the grid and snapping. The frame shows the Color or Mono screen.
 - **Hierarchy:** drop an object on another to move them together. Objects lower in the list are drawn above the others. Search by name; the right button shows all actions.
 - **Inspector:** set the position, picture, components and script values, such as the hero's speed. **Add component** says what each component is for; type to search, press Enter to add.
-- **Assets:** **Project** has folders on the left and the files of the open one on the right, as pictures or a list. Drop PNG, CSV, BDF, WAV, song and text files into the window. Press an asset to set frames, colors and transparency in the **Inspector** and see its size in the game.
-- **Levels:** paint tile layers, mark solid tiles, add doors to other scenes, entry points and a camera. Make a prefab from an object and place copies of it.
+- **Assets:** **Project** has folders on the left and the files of the open one on the right, as pictures or a list. Drop PNG, CSV, BDF, WAV, song and text files into the window. Press an asset to set frames, colors and transparency in the **Inspector** and see its size in the game. A picture for Mono is made without dots; you can set its brightness or give your own picture.
+- **Levels:** paint tile layers, mark solid tiles, add a camera. Make a prefab from an object and place copies of it.
 - **Animation and menus:** build clips from sprite frames, add text in two languages, buttons and counters.
 - **Sound:** play a sound or a song on an event, set its volume, left or right, repeat and stop. Music goes on when the next scene asks for the same song. Listen to any sound in the **Inspector**.
 - **Graphics:** a background color, layers that move slower than the camera, rectangles, circles and lines without a picture, particles, and a curtain or blinds between scenes. Mono has its own color for shapes and the background.
 - **Movement:** speed, gravity, bounce, turning at a wall or a ledge, floors one can jump up through, and moving platforms that carry whoever stands on them. Draw the way of a platform in the scene.
 - **Numbers of the game:** coins, lives or a record, shared by all scenes and, if you want, kept after the game ends. Objects can appear only while a number fits, such as a door after five coins.
-- **Appearing and disappearing:** make bullets, enemies and coins from prefabs, and take objects away after a time, outside the screen, at a wall or on a touch.
+- **Events:** choose when (start, a touch, a button, a time, a number, a wall) and what to do, one action after another: make an object from a prefab, remove, hide or switch something, change a number, play a sound, switch the camera, call a script.
+- **Several scripts** can be on one object, and any component can be switched off. A script changes components during the game.
+- **To another scene:** a script opens it and says at which object the hero appears; a menu button opens a scene by itself. The **Platformer** template shows it with doors.
+- **Problems:** a red number above the scene shows what would stop the build. Press it to go to the object.
 - **Scripts:** double-click one in **Project** to edit it with SDK hints. A build error in the Console opens its line.
 - **Files:** rename with F2, delete, duplicate with Ctrl+D, move onto a folder with the mouse and search in the text. Choose several with Ctrl or Shift. The right button shows all actions. Scenes and assets follow a new name; change `#include` lines yourself. An asset is deleted with its file, and objects made from a deleted prefab stay as ordinary ones. What objects still use is not deleted: the dialog names them. Ctrl+Z brings a deleted file back.
 
-Ctrl+Z undoes changes of scenes and files, Ctrl+S saves, and a run saves first. When an agent, Git or another editor changed or deleted a file you have unsaved text in, Studio keeps both and asks which one stays. To edit several objects at once, choose them with Ctrl or Shift; Ctrl+C and Ctrl+V also work between scenes. Studio needs game SDK 0.2.8 and offers to move an older game.
+Ctrl+Z undoes changes of scenes and files, Ctrl+S saves, and a run saves first. When an agent, Git or another editor changed or deleted a file you have unsaved text in, Studio keeps both and asks which one stays. To edit several objects at once, choose them with Ctrl or Shift; Ctrl+C and Ctrl+V also work between scenes. Studio needs game SDK 0.2.10 and offers to move an older game.
 
 **Play Mode:** run the whole game or only the open scene, pause it, go one frame at a time and change values while it runs. Click an object in the game to see its values. After Stop the scene is as it was, except for the changes you chose to **Keep**.
 
 ### Edit a 3D game
 
-Choose **3D** for a new game: an island with a robot, crates and gems to collect. In a scene game of your own press **3D** above the scene, and Studio offers to add 3D to it. Such a game is for Color consoles only and needs game SDK 0.2.9.
+Choose **3D** for a new game: an island with a robot, crates and gems to collect. In a scene game of your own press **3D** above the scene, and Studio offers to add 3D to it. Such a game is for Color consoles only and needs game SDK 0.2.10.
 
 - **Look around:** drag with the mouse to go around the world, with the middle button or Shift and the right button to move along it, and turn the wheel to come closer. **F** shows the chosen object. The small picture is what the player sees through the camera.
 - **Move, turn, size:** pull an arrow, a ring or the square of the chosen object. **W**, **E** and **R** switch between them. Arrow keys move along the floor. The grid and snapping work as in 2D.
 - **Models:** drop an OBJ file with its PNG textures into the window, then drag the model onto the floor. Its settings in the **Inspector** have the size, the turn, colors and textures of materials, and the number of triangles.
+- **2D and 3D together:** a scene may have several cameras. The active one decides what is seen: a 3D camera shows the models, a 2D camera the flat world, texts and buttons are always there. A script or an event switches them during the game; in the template, B opens a flat map.
 - **Camera and light:** the camera can follow an object and stay behind its back. The sun has a direction, brightness and a kind of shadow: none, flat on the floor or falling on everything.
 - **Boxes:** `Box3D` makes an object solid or tells the game about a touch. Scripts walk, turn, jump and fall with `<arclet/scene3d.h>`.
 - **2D over 3D:** texts, buttons and sprites of the same scene are drawn on top; press **2D** to place them.
@@ -221,7 +225,7 @@ Scene methods require the [Core source build](https://github.com/ostapyrih/Arcle
 ```sh
 git clone https://github.com/ostapyrih/Arclet-Studio.git
 cd Arclet-Studio
-git checkout db659dbdd61c5d3767b13aaec3b551794a8574e0
+git checkout v0.2.19
 python -m pip install --force-reinstall --no-deps .
 python tests/scene_smoke.py
 arclet serve --stdio
@@ -234,10 +238,9 @@ Check for `scene.initialize` in `core.info.methods`. Send these requests from th
 {"jsonrpc":"2.0","id":2,"method":"project.open","params":{"path":"examples/orbit"}}
 {"jsonrpc":"2.0","id":3,"method":"project.validate","params":{}}
 {"jsonrpc":"2.0","id":4,"method":"scene.references","params":{"id":"level"}}
-{"jsonrpc":"2.0","id":5,"method":"scene.trace","params":{"buttons":["a","b"]}}
 ```
 
-Expect `["menu","level","menu"]`. The reference list points to the Play transition. Check it before removing a scene. It covers graph references only. The simulator still runs `main.cpp`. Editing the graph changes the trace, while gameplay remains in C++.
+The reference list points to the Play button. Check it before removing a scene. It covers graph references only, not C++.
 
 | File | Editing rule |
 | --- | --- |
@@ -246,9 +249,9 @@ Expect `["menu","level","menu"]`. The reference list points to the Play transiti
 | `scenes/*.scene.json`, `prefabs/*.prefab.json` | Supply `schema`, `id`, `name` and `objects`. Each object has an ID, name and components. Optional `parent` stays in the document. `prefab` references a prefab ID. |
 | `assets/`, `scripts/` | Store source art and reserve space for C++ scripts. Keep window state and caches outside the graph. |
 
-Each component has `id` and `type`. Use `Position2D` with integer `x` and `y`, `Sprite` with an `asset` ID, or `Transition` with a `button` and target scene ID in `target`. Keep IDs unique across the project and stable when renaming or moving files. Run `project.validate` to detect missing links, duplicate IDs and nesting cycles.
+Each component has `id` and `type`. Use `Position2D` with integer `x` and `y`, `Sprite` with an `asset` ID, or `Button` with a target scene ID in `target`. Keep IDs unique across the project and stable when renaming or moving files. Run `project.validate` to detect missing links, duplicate IDs and nesting cycles.
 
-To add a first scene to an existing SDK %SDK% game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/db659db/PROTOCOL.md#scene-authoring-v1).
+To add a first scene to an existing SDK %SDK% game, open it and call `scene.initialize` without parameters. Review `create` and `directories`. Call again with the returned digest as `confirm` only if you want to create those files. The operation preserves the manifest, assets and author’s `game_main`. [Full field rules](https://github.com/ostapyrih/Arclet-Studio/blob/v0.2.19/PROTOCOL.md#scene-authoring-v1).
 
 ## Edit a scene through Core
 
@@ -258,7 +261,7 @@ Create a bonus scene, copy the goal into it, add a return button and move the or
 
 ```jsonl
 {"jsonrpc":"2.0","id":6,"method":"editor.open","params":{}}
-{"jsonrpc":"2.0","id":7,"method":"editor.apply","params":{"changes":[{"op":"create","id":"bonus","name":"Bonus"},{"op":"copy","id":"goal","scene":"bonus"},{"op":"add","id":"bonus","value":{"id":"return_button","name":"Back","components":[{"id":"return_menu","type":"Transition","button":"b","target":"menu"}]}},{"op":"set","id":"spawn","field":"x","value":32}]}}
+{"jsonrpc":"2.0","id":7,"method":"editor.apply","params":{"changes":[{"op":"create","id":"bonus","name":"Bonus"},{"op":"copy","id":"goal","scene":"bonus"},{"op":"add","id":"bonus","value":{"id":"return_button","name":"Back","components":[{"id":"return_menu","type":"Button","target":"menu","first":true}]}},{"op":"set","id":"spawn","field":"x","value":32}]}}
 {"jsonrpc":"2.0","id":8,"method":"editor.undo","params":{}}
 {"jsonrpc":"2.0","id":9,"method":"editor.redo","params":{}}
 {"jsonrpc":"2.0","id":10,"method":"editor.references","params":{"id":"menu"}}
@@ -283,7 +286,7 @@ An empty comparison means the files on disk still match the original snapshot. I
 | Attach code | Create `scripts/control.cpp`. Add `{"id":"control","type":"Script","source":"scripts/control.cpp"}` as a component using `add` with an object ID. Core validates the link. To execute scripts, use the runtime configuration below. |
 | Recover after a crash | Each successful group updates a journal under `ARCLET_HOME/studio/editor`. Reopen the project and call `editor.recover`. Check for conflicts before saving. Undo keeps up to 50 groups in the current process. |
 
-The temporary preview renders sprites, positions, prefab instances and button transitions with isolated saves. It leaves the original C++ entry point intact. See the [editor protocol](https://github.com/ostapyrih/Arclet-Studio/blob/db659db/PROTOCOL.md#local-scene-editor) for the complete method list.
+The temporary preview renders sprites, positions, prefab instances and button transitions with isolated saves. It leaves the original C++ entry point intact. See the [editor protocol](https://github.com/ostapyrih/Arclet-Studio/blob/v0.2.19/PROTOCOL.md#local-scene-editor) for the complete method list.
 
 ## Run scenes in a game
 
