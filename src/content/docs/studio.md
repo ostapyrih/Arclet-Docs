@@ -18,7 +18,7 @@ Download the newest **desktop-v** release from [GitHub](https://github.com/ostap
 
   Updates from inside Studio do not need step 2 again. After an update macOS may ask once more for access to Documents, Desktop or Downloads if your games are there. Add Studio to the Dock from the Applications folder, not from its running window.
 
-Studio opens with the **manager**: your projects and a button for a new game. Each project opens in an **editor** window of its own, so several games can run side by side. The manager closes once the project is open; the Arclet logo in the editor brings it back. Opening a project again shows the window it already has.
+Studio opens with the **manager**: your projects, a button for a new game, and the account, SDK, updates and look at the side. Each project opens in an **editor** window of its own, so several games can run side by side. The manager closes once the project is open; the Arclet logo in the editor brings it back. Opening a project again shows the window it already has.
 
 ### The editor window
 
@@ -32,7 +32,7 @@ Studio opens with the **manager**: your projects and a button for a new game. Ea
 
 Change the size of the panels with the mouse and hide them with the buttons at the top. **Game beside the scene** shows both at once. Studio remembers the layout and the open files.
 
-Two more windows open from the top bar when you need them: **Devices** with virtual consoles and consoles on USB, and **Settings** with the Store page, versions, account, SDK, AI agents and updates.
+Two more windows open from the top bar when you need them: a narrow **Devices** list with virtual consoles and consoles on USB, and **Settings** with the Store page, versions, account, SDK, AI agents and updates.
 
 ### Edit a 2D game
 
@@ -43,10 +43,10 @@ A game is made of one of two things, and the label next to its name shows which:
 
 A project with both does not build. To keep the code, delete `studio.json` and the `scenes` folder.
 
-- **Scene:** drag a picture from **Assets** onto it. Select objects, move them with the mouse or arrow keys, turn on the grid and snapping. The frame shows the Color or Mono screen.
+- **Scene:** drag a picture from **Project** onto it. Select objects, move them with the mouse or arrow keys, turn on the grid and snapping. The frame shows the Color or Mono screen.
 - **Hierarchy:** drop an object on another to move them together. Objects lower in the list are drawn above the others.
-- **Inspector:** set the position, picture, components and script values, such as the hero's speed.
-- **Assets:** drop PNG, CSV, BDF, WAV, song and text files into the window. Press an asset in **Project** to set frames, colors and transparency in the **Inspector** and see its size in the game.
+- **Inspector:** set the position, picture, components and script values, such as the hero's speed. **Add component** says what each component is for; type to search, press Enter to add.
+- **Assets:** **Project** has folders on the left and the files of the open one on the right, as pictures or a list. Drop PNG, CSV, BDF, WAV, song and text files into the window. Press an asset to set frames, colors and transparency in the **Inspector** and see its size in the game.
 - **Levels:** paint tile layers, mark solid tiles, add doors to other scenes, entry points and a camera. Make a prefab from an object and place copies of it.
 - **Animation and menus:** build clips from sprite frames, add text in two languages, buttons and counters.
 - **Sound:** play a sound or a song on an event, set its volume, left or right, repeat and stop. Music goes on when the next scene asks for the same song. Listen to any sound in the **Inspector**.
@@ -55,7 +55,7 @@ A project with both does not build. To keep the code, delete `studio.json` and t
 - **Numbers of the game:** coins, lives or a record, shared by all scenes and, if you want, kept after the game ends. Objects can appear only while a number fits, such as a door after five coins.
 - **Appearing and disappearing:** make bullets, enemies and coins from prefabs, and take objects away after a time, outside the screen, at a wall or on a touch.
 - **Scripts:** double-click one in **Project** to edit it with SDK hints. A build error in the Console opens its line.
-- **Files:** rename with F2, delete, move with the mouse and search in the text. Scenes and assets follow a new name; change `#include` lines yourself. A file the game uses is not deleted, and a deleted one can be restored.
+- **Files:** rename with F2, delete, move onto a folder with the mouse and search in the text. The right button shows all actions. Scenes and assets follow a new name; change `#include` lines yourself. A file the game uses is not deleted, and a deleted one can be restored.
 
 Ctrl+Z undoes, Ctrl+S saves, and a run saves first. To edit several objects at once, choose them with Ctrl or Shift; Ctrl+C and Ctrl+V also work between scenes. Studio needs game SDK 0.2.8 and offers to move an older game.
 
@@ -133,7 +133,7 @@ A reviewer approves and publishes the game on the website. The same steps from a
 
 ### Updates
 
-Updates install from **Settings**. Close the other windows when Studio asks. It checks the signature before installing and returns to the previous versions if the new ones do not start. For a development build, `--local-core` uses the Core on PATH and turns managed updates off.
+Updates install from **Updates** in the manager or in **Settings**. Close the other windows when Studio asks. It checks the signature before installing and returns to the previous versions if the new ones do not start. For a development build, `--local-core` uses the Core on PATH and turns managed updates off.
 
 ## Host simulator: test gameplay
 
