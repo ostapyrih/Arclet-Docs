@@ -11,6 +11,12 @@ Download the newest **desktop-v** release from [GitHub](https://github.com/ostap
 
 - **Windows 10 and 11:** run `ArcletStudio-Setup-X.Y.Z.exe`. It needs no administrator rights and includes the C++ compiler. SmartScreen may ask first: More info → Run anyway.
 - **Ubuntu 22.04+ and Debian 12+:** `sudo apt install ./arclet-studio_X.Y.Z_amd64.deb`.
+- **macOS 13 or newer:** open `ArcletStudio-X.Y.Z-arm64.dmg` for a Mac with Apple silicon or `ArcletStudio-X.Y.Z-x64.dmg` for one with Intel, and drag the app to Applications. The first start needs three steps:
+  1. Open Arclet Studio. macOS says it cannot check the app, because it has no Apple signature. Close the message.
+  2. Go to System Settings → Privacy & Security and choose **Open Anyway** at the bottom.
+  3. If Studio reports no C++ compiler, press Install on the SDK page of its settings: macOS installs its free Command Line Tools, with git.
+
+  Updates from inside Studio do not need step 2 again. After an update macOS may ask once more for access to Documents, Desktop or Downloads if your games are there. Add Studio to the Dock from the Applications folder, not from its running window.
 
 Studio opens with the **manager**: your projects and a button for a new game. Each project opens in an **editor** window of its own, so several games can run side by side. The manager closes once the project is open; the Arclet logo in the editor brings it back. Opening a project again shows the window it already has.
 
