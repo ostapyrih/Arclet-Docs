@@ -24,7 +24,9 @@ Use `ArcR3dInfo.view_w` and `view_h` for the driver's view; the SDK defines `ARC
 
 ## Resources
 
-<Api names="sys.r3d.texture sys.r3d.mesh sys.r3d.touch sys.r3d.release r3d.texture r3d.mesh r3d.touch r3d.release" />
+<Api names="sys.r3d.texture sys.r3d.mesh sys.r3d.touch sys.r3d.release r3d.texture r3d.mesh r3d.load r3d.touch r3d.release" />
+
+`r3d::load` (SDK 0.2.9 and newer) registers a model asset from `assets.json` and returns its mesh handle, or a negative error. `room` holds `model.material_count` materials and must live as long as the mesh. `texture_of` receives each texture the model uses and returns the handle you registered it with.
 
 <Api names="ArcTexture3 ArcMaterial3 ArcFace3 ArcMesh3" />
 

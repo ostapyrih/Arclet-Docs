@@ -24,7 +24,9 @@ import { sdk } from '../../../data/sdk.json';
 
 ## Ресурси
 
-<Api names="sys.r3d.texture sys.r3d.mesh sys.r3d.touch sys.r3d.release r3d.texture r3d.mesh r3d.touch r3d.release" />
+<Api names="sys.r3d.texture sys.r3d.mesh sys.r3d.touch sys.r3d.release r3d.texture r3d.mesh r3d.load r3d.touch r3d.release" />
+
+`r3d::load` (SDK 0.2.9 і новіші) реєструє модель з `assets.json` і повертає номер сітки або відʼємну помилку. `room` вміщує `model.material_count` матеріалів і має існувати, доки потрібна сітка. `texture_of` отримує кожну текстуру моделі й повертає номер, під яким ти її зареєстрував.
 
 <Api names="ArcTexture3 ArcMaterial3 ArcFace3 ArcMesh3" />
 
