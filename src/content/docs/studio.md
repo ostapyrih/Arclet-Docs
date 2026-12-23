@@ -12,22 +12,35 @@ Download the newest **desktop-v** release from [GitHub](https://github.com/ostap
 - **Windows 10 and 11:** run `ArcletStudio-Setup-X.Y.Z.exe`. It needs no administrator rights and includes the C++ compiler. SmartScreen may ask first: More info → Run anyway.
 - **Ubuntu 22.04+ and Debian 12+:** `sudo apt install ./arclet-studio_X.Y.Z_amd64.deb`.
 
-Studio opens with the **manager**: projects, SDK versions, build tools, updates and settings. Each project opens in an **editor** window of its own, so several games can run side by side. The manager closes once the project is open; the editor's **Manager** button brings it back. Opening a project again shows the window it already has.
+Studio opens with the **manager**: your projects and a button for a new game. Each project opens in an **editor** window of its own, so several games can run side by side. The manager closes once the project is open; the Arclet logo in the editor brings it back. Opening a project again shows the window it already has.
+
+### The editor window
+
+| Place | What is there |
+| --- | --- |
+| Top | Local or Development, the console to run on, **Run**, pause, one frame, stop |
+| Left | the hierarchy of the scene, or Git |
+| Centre | tabs: **Scene**, **Game** and the files you open |
+| Right | the **Inspector** of the chosen object or asset |
+| Bottom | **Project** with files and assets, **Console**, **Services**, **Profiler** |
+
+Change the size of the panels with the mouse and hide them with the buttons at the top. **Game beside the scene** shows both at once. Studio remembers the layout and the open files.
+
+Two more windows open from the top bar when you need them: **Devices** with virtual consoles and consoles on USB, and **Settings** with the Store page, versions, account, SDK, AI agents and updates.
 
 ### Edit a 2D game
 
 A game is made of one of two things, and the label next to its name shows which:
 
 - **Scenes:** you put levels together with the mouse and write behaviour in scripts. Choose **Empty 2D game** or **Platformer**. The rest of this section is about them.
-- **Its own code:** your `game_main` in C++ does everything, and there is no **Scene** page.
+- **Its own code:** your `game_main` in C++ does everything. There is no scene, hierarchy or Inspector, and the files stand on the left.
 
 A project with both does not build. To keep the code, delete `studio.json` and the `scenes` folder.
 
 - **Scene:** drag a picture from **Assets** onto it. Select objects, move them with the mouse or arrow keys, turn on the grid and snapping. The frame shows the Color or Mono screen.
 - **Hierarchy:** drop an object on another to move them together. Objects lower in the list are drawn above the others.
 - **Inspector:** set the position, picture, components and script values, such as the hero's speed.
-- **Assets:** drop PNG, CSV, BDF, WAV, song and text files into the window. On the **Files** page set frames, colors and transparency, and see the size in the game.
-
+- **Assets:** drop PNG, CSV, BDF, WAV, song and text files into the window. Press an asset in **Project** to set frames, colors and transparency in the **Inspector** and see its size in the game.
 - **Levels:** paint tile layers, mark solid tiles, add doors to other scenes, entry points and a camera. Make a prefab from an object and place copies of it.
 - **Animation and menus:** build clips from sprite frames, add text in two languages, buttons and counters.
 - **Sound:** play a sound or a song on an event, set its volume, left or right, repeat and stop. Music goes on when the next scene asks for the same song. Listen to any sound in the **Inspector**.
@@ -35,7 +48,7 @@ A project with both does not build. To keep the code, delete `studio.json` and t
 - **Movement:** speed, gravity, bounce, turning at a wall or a ledge, floors one can jump up through, and moving platforms that carry whoever stands on them. Draw the way of a platform in the scene.
 - **Numbers of the game:** coins, lives or a record, shared by all scenes and, if you want, kept after the game ends. Objects can appear only while a number fits, such as a door after five coins.
 - **Appearing and disappearing:** make bullets, enemies and coins from prefabs, and take objects away after a time, outside the screen, at a wall or on a touch.
-- **Scripts:** edit them on the **Files** page with SDK hints. A build error in the Console opens its line.
+- **Scripts:** double-click one in **Project** to edit it with SDK hints. A build error in the Console opens its line.
 - **Files:** rename with F2, delete, move with the mouse and search in the text. Scenes and assets follow a new name; change `#include` lines yourself. A file the game uses is not deleted, and a deleted one can be restored.
 
 Ctrl+Z undoes, Ctrl+S saves, and a run saves first. To edit several objects at once, choose them with Ctrl or Shift; Ctrl+C and Ctrl+V also work between scenes. Studio needs game SDK 0.2.8 and offers to move an older game.
@@ -44,12 +57,12 @@ Ctrl+Z undoes, Ctrl+S saves, and a run saves first. To edit several objects at o
 
 ### Test on virtual consoles
 
-The **Devices** page makes consoles that run the real Arclet OS with its own games and saves. Choose one next to **Run**.
+The **Devices** window makes consoles that run the real Arclet OS with its own games and saves. Turn one on there to use it by itself, or choose it next to **Run** to start your game on it.
 
 - **Two consoles:** with two or more, choose a second one next to the first. The game starts on both, side by side; click a screen to send it the buttons.
 - **ESP-NOW:** virtual consoles that run on this computer hear each other as if they were in one room.
 - **Local services:** matches, Cloud Database, Files and server code work without the internet or an account. The console plays as **Player 1**, the second one as **Player 2**. Achievements work in the simulator only.
-- **Development:** the same through Arclet Network. Turn it on on the **Services** page and upload the version. Your own Arclet ID in Studio is enough: virtual consoles play as test players, who see only Development of your games. On the **Devices** page you can choose your own profile instead.
+- **Development:** the same through Arclet Network. Choose it at the top of the editor and upload the version. Your own Arclet ID in Studio is enough: virtual consoles play as test players, who see only Development of your games. In the **Devices** window you can choose your own profile instead.
 - **Memory:** the virtual Mono gives a game about as much memory as a real one with Wi-Fi on. Its speed is not that of a real console.
 
 ### Test on a real console
@@ -58,9 +71,9 @@ Turn on [developer mode](../developer-mode/), connect the console by USB and cho
 
 ### Keep the history in git
 
-The **Git** page works with the `git` program on your computer, so the same project opens in a terminal or any other tool.
+The **Git** panel on the left works with the `git` program on your computer, so the same project opens in a terminal or any other tool.
 
-- **Changes:** code is compared by lines, scenes by objects and fields, pictures before and after. Choose files and commit, or discard them.
+- **Changes:** code is compared by lines, scenes by objects and fields, pictures before and after. Choose files and commit, or discard them. A comparison opens in a tab.
 - **History and branches:** see any commit or the history of one file, return a file to an older version, switch and join branches.
 - **GitHub:** **Put it on GitHub** makes a repository, private unless you change it, and sends the game there. You can also link the game to a repository you already have, and choose one from the list to download it in the manager. If the repository has other files, Studio asks before joining them.
 - **Other servers:** paste the address, then Pull and Push.
@@ -71,13 +84,13 @@ The **Git** page works with the `git` program on your computer, so the same proj
 
 Claude Code, Codex and other [MCP](https://modelcontextprotocol.io) clients can build a game with you: scenes, assets, scripts, runs, button presses and screenshots.
 
-1. Open the game and press **Connect an agent** on the **Project** page.
+1. Open the game and go to **Settings → AI agents**.
 2. Run the shown command in a terminal, or copy the JSON for another client.
 3. Start the agent in the game folder and tell it what to make.
 
 While the game is open, the agent works in that window. You see each change, Ctrl+Z undoes scene edits, and the top bar shows who is connected. From there you can disconnect it. Deleting, importing files from outside the project, every action on the server and starting a real console wait for your answer. Without a window the agent still works, but these actions are refused. It never gets your Arclet ID sign-in.
 
-New games include `AGENTS.md` and `CLAUDE.md` with short rules for agents. For an older game, press **Add AGENTS.md to the game** in the same dialog; your own files with these names stay as they are. Agents should change scenes, `studio.json` and `assets.json` through the MCP tools, not by writing the files.
+New games include `AGENTS.md` and `CLAUDE.md` with short rules for agents. For an older game, press **Add AGENTS.md to the game** in the same place; your own files with these names stay as they are. Agents should change scenes, `studio.json` and `assets.json` through the MCP tools, not by writing the files.
 
 Without Studio Desktop, the CLI starts the same server:
 
@@ -88,20 +101,20 @@ claude mcp add arclet -- arclet mcp "$PWD"
 
 ### Take a game to the Store
 
-Sign in to Arclet ID once with a code in the browser. The sign-in is shared with `arclet login`. Your nick is at the top of every window, and the manager's **Account** page lists your projects on the server.
+Sign in to Arclet ID once with a code in the browser. The sign-in is shared with `arclet login`. Your nick is at the top of every window, and **Settings → Account** lists your projects on the server.
 
-The editor's **Store** page takes the open game further:
+The **Store** button in the editor takes the open game further:
 
 1. **Create the project** or link the game to one you already have. The project takes the game ID for your account.
-2. **Fill in the Store page:** names, descriptions, category, icon, cover and screenshots. **From the running game** adds what the game shows now. The page is kept in `game.json` with pictures in `store/`, and **Compare with the server** shows what a sync would send and what comes from the website. Where both sides changed, choose which value stays, then press **Send the page**.
+2. **Fill in the Store page:** names, descriptions, category, icon, cover and screenshots. **Shot for the Store** next to the running game adds what it shows now. The page is kept in `game.json` with pictures in `store/`, and **Compare with the server** shows what a sync would send and what comes from the website. Where both sides changed, choose which value stays, then press **Send the page**.
 3. **Upload the version.** You see its build for each console, with compiler errors. Changed sources need a higher version.
-4. **Send to review** and read the answer on the same page.
+4. **Send to review** and read the answer in the same window.
 
 A reviewer approves and publishes the game on the website. The same steps from a terminal are in [Upload a game](../cli-ship/).
 
 ### Updates
 
-Updates install from the manager's **Settings**. Close the open projects when Studio asks. It checks the signature before installing and returns to the previous versions if the new ones do not start. For a development build, `--local-core` uses the Core on PATH and turns managed updates off.
+Updates install from **Settings**. Close the other windows when Studio asks. It checks the signature before installing and returns to the previous versions if the new ones do not start. For a development build, `--local-core` uses the Core on PATH and turns managed updates off.
 
 ## Host simulator: test gameplay
 
