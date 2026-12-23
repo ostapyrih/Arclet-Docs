@@ -61,6 +61,19 @@ Ctrl+Z undoes, Ctrl+S saves, and a run saves first. To edit several objects at o
 
 **Play Mode:** run the whole game or only the open scene, pause it, go one frame at a time and change values while it runs. After Stop the scene is as it was, except for the changes you chose to **Keep**.
 
+### Edit a 3D game
+
+Choose **3D** for a new game: an island with a robot, crates and gems to collect. In a scene game of your own press **3D** above the scene, and Studio offers to add 3D to it. Such a game is for Color consoles only and needs game SDK 0.2.9.
+
+- **Look around:** drag with the mouse to go around the world, with the right button to move along it, and turn the wheel to come closer. **F** shows the chosen object. The small picture is what the player sees through the camera.
+- **Move, turn, size:** pull an arrow, a ring or the square of the chosen object. **W**, **E** and **R** switch between them. Arrow keys move along the floor. The grid and snapping work as in 2D.
+- **Models:** drop an OBJ file with its PNG textures into the window, then drag the model onto the floor. Its settings in the **Inspector** have the size, the turn, colors and textures of materials, and the number of triangles.
+- **Camera and light:** the camera can follow an object and stay behind its back. The sun has a direction, brightness and a kind of shadow: none, flat on the floor or falling on everything.
+- **Boxes:** `Box3D` makes an object solid or tells the game about a touch. Scripts walk, turn, jump and fall with `<arclet/scene3d.h>`.
+- **2D over 3D:** texts, buttons and sprites of the same scene are drawn on top; press **2D** to place them.
+
+The view shows how many models and triangles the scene has: a console draws a few hundred triangles at 30 frames a second. Virtual Color consoles get the 3D driver from Studio by themselves; on a real one install it once from **Store › Drivers**. The profiler tells how much of a frame is left. Without scenes, a game draws 3D from C++ with [`arc::r3d`](../3d/).
+
 ### Test on virtual consoles
 
 The **Devices** window makes consoles that run the real Arclet OS with its own games and saves. Turn one on there to use it by itself, or choose it next to **Run** to start your game on it.
