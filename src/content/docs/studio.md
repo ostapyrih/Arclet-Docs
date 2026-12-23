@@ -65,7 +65,7 @@ Ctrl+Z undoes, Ctrl+S saves, and a run saves first. To edit several objects at o
 
 Choose **3D** for a new game: an island with a robot, crates and gems to collect. In a scene game of your own press **3D** above the scene, and Studio offers to add 3D to it. Such a game is for Color consoles only and needs game SDK 0.2.9.
 
-- **Look around:** drag with the mouse to go around the world, with the right button to move along it, and turn the wheel to come closer. **F** shows the chosen object. The small picture is what the player sees through the camera.
+- **Look around:** drag with the mouse to go around the world, with the middle button or Shift and the right button to move along it, and turn the wheel to come closer. **F** shows the chosen object. The small picture is what the player sees through the camera.
 - **Move, turn, size:** pull an arrow, a ring or the square of the chosen object. **W**, **E** and **R** switch between them. Arrow keys move along the floor. The grid and snapping work as in 2D.
 - **Models:** drop an OBJ file with its PNG textures into the window, then drag the model onto the floor. Its settings in the **Inspector** have the size, the turn, colors and textures of materials, and the number of triangles.
 - **Camera and light:** the camera can follow an object and stay behind its back. The sun has a direction, brightness and a kind of shadow: none, flat on the floor or falling on everything.
