@@ -1,6 +1,6 @@
 {
-  "sdk": "0.2.8",
-  "sha256": "bcf1d80e468e893dd771d9c1d9648290537ae5376c228ec4e185340708f27cf7",
+  "sdk": "0.2.9",
+  "sha256": "f58529cb453e1dcfead0da1eef826f8b35784905efd7c7e42376918de20a2716",
   "declarations": {
     "core.millis": "// sys->core->millis(...)\nuint32_t (*millis)(void);",
     "core.micros": "// sys->core->micros(...)\nuint32_t (*micros)(void);",
@@ -293,6 +293,7 @@
     "r3d.color": "constexpr uint8_t color(uint16_t rgb565);",
     "r3d.texture": "inline int32_t texture(const Texture &t);",
     "r3d.mesh": "inline int32_t mesh(const Mesh &m);",
+    "r3d.load": "template <class Find> int32_t load(const Model &model, Material *room, Find texture_of);",
     "r3d.touch": "inline void touch(int32_t handle);",
     "r3d.release": "inline void release(int32_t handle);",
     "r3d.begin": "inline bool begin(const View &v);",
