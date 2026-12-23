@@ -1,6 +1,6 @@
 {
-  "sdk": "0.2.9",
-  "sha256": "f58529cb453e1dcfead0da1eef826f8b35784905efd7c7e42376918de20a2716",
+  "sdk": "0.2.10",
+  "sha256": "b68d81d74722f019925cc0a08f1e04da9ccea5308e8f38a56cee1b9a233237a4",
   "declarations": {
     "core.millis": "// sys->core->millis(...)\nuint32_t (*millis)(void);",
     "core.micros": "// sys->core->micros(...)\nuint32_t (*micros)(void);",
