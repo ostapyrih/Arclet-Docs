@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-const base = '/Arclet-Docs/';
-const site = 'https://ostapyrih.github.io';
+const base = '/';
+const site = 'https://docs.arcletos.com';
 const pages = readdirSync('dist', { recursive: true }).filter(x => x.endsWith('index.html'));
 const errors = [];
 const { declarations } = JSON.parse(readFileSync('src/data/sdk.json', 'utf8'));

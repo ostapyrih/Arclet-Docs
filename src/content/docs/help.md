@@ -26,4 +26,4 @@ Host compilation does not check the two target compilers. Verify all four [compi
 
 Verify ownership, the project ID, open review status, published version, category and screenshots. For a listing edit, compare saved content with the published listing before trying a new build.
 
-[Publish your game](/Arclet-Docs/publish/)
+[Publish your game](/publish/)

@@ -7,7 +7,7 @@ sidebar:
 
 Draw a hull meter over a space station, then open a dialogue without sending the opening press to the new screen. The game SDK ships `<arclet/game_ui.h>` (namespace `arc::game_ui`; before SDK 0.1.5 it was `<arclet/ui.h>` and `arc::ui`) and the `image` converter. Neither adds firmware ABI slots nor changes the Arclet launcher. See [version compatibility](../versions/).
 
-<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/Arclet-Docs/ui-hud-color.png" alt="Hull indicator over the station" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/Arclet-Docs/ui-hud-mono.png" alt="Hull indicator over the station" /><figcaption>Mono</figcaption></figure></div>
+<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/ui-hud-color.png" alt="Hull indicator over the station" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/ui-hud-mono.png" alt="Hull indicator over the station" /><figcaption>Mono</figcaption></figure></div>
 
 ## Set up the example
 
@@ -129,7 +129,7 @@ arclet build dock
 
 B reduces hull before the dialogue opens. Frame 20 shows Mira while A is still held. Frame 45 shows the HUD again with the same hull as frame 3. For hand testing with SDL2, run `arclet sim dock --display color --window`: B damages the hull outside the dialogue and goes back inside it.
 
-<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/Arclet-Docs/ui-dialogue-color.png" alt="Mira with a color portrait and dialogue" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/Arclet-Docs/ui-dialogue-mono.png" alt="Mira with hand-drawn Mono art and dialogue" /><figcaption>Mono</figcaption></figure></div>
+<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/ui-dialogue-color.png" alt="Mira with a color portrait and dialogue" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/ui-dialogue-mono.png" alt="Mira with hand-drawn Mono art and dialogue" /><figcaption>Mono</figcaption></figure></div>
 
 ## Draw the overlay last
 

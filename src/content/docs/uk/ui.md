@@ -7,7 +7,7 @@ sidebar:
 
 Намалюй індикатор корпусу над космічною станцією. Потім відкрий діалог так, щоб те саме натискання не закрило його. Ігровий SDK містить `<arclet/game_ui.h>` (простір імен `arc::game_ui`; до SDK 0.1.5 це були `<arclet/ui.h>` і `arc::ui`) і конвертер `image`. Вони не додають функцій до ABI прошивки й не змінюють меню Arclet. Дивись [сумісність версій](../versions/).
 
-<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/Arclet-Docs/ui-hud-color.png" alt="Індикатор корпусу над станцією" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/Arclet-Docs/ui-hud-mono.png" alt="Індикатор корпусу над станцією" /><figcaption>Mono</figcaption></figure></div>
+<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/ui-hud-color.png" alt="Індикатор корпусу над станцією" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/ui-hud-mono.png" alt="Індикатор корпусу над станцією" /><figcaption>Mono</figcaption></figure></div>
 
 ## Підготуй приклад
 
@@ -129,7 +129,7 @@ arclet build dock
 
 B пошкоджує корпус до відкриття діалогу. У кадрі 20 видно Міру, хоча A ще затиснута. У кадрі 45 знову видно HUD із тим самим станом корпусу, що в кадрі 3. Для ручного тесту із SDL2 запусти `arclet sim dock --display color --window`: поза діалогом B завдає шкоди, а всередині повертає назад.
 
-<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/Arclet-Docs/ui-dialogue-color.png" alt="Міра з кольоровим портретом і реплікою" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/Arclet-Docs/ui-dialogue-mono.png" alt="Міра з контрастним портретом і реплікою" /><figcaption>Mono</figcaption></figure></div>
+<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/ui-dialogue-color.png" alt="Міра з кольоровим портретом і реплікою" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/ui-dialogue-mono.png" alt="Міра з контрастним портретом і реплікою" /><figcaption>Mono</figcaption></figure></div>
 
 ## Малюй інтерфейс після світу
 

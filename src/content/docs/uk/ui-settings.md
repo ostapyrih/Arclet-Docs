@@ -66,7 +66,7 @@ arclet build ui-demo
 | 74 | A знову відкрила діалог. Стрілка вправо вибрала Restart. |
 | 85 | A підтвердила перезапуск. Рахунок скинувся до нуля. |
 
-<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/Arclet-Docs/ui-settings-color.png" alt="Фокус на Glow, звук вимкнено" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/Arclet-Docs/ui-settings-mono.png" alt="Фокус на Glow, звук вимкнено" /><figcaption>Mono</figcaption></figure></div>
+<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/ui-settings-color.png" alt="Фокус на Glow, звук вимкнено" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/ui-settings-mono.png" alt="Фокус на Glow, звук вимкнено" /><figcaption>Mono</figcaption></figure></div>
 
 ## Передавай ввід виділеному елементу
 
@@ -91,7 +91,7 @@ case Screen::Settings: {
 
 Напиши, що саме буде скинуто. На вході виклич `confirm.reset()` та відфільтруй кнопки, якими відкрили діалог. Скидай дані **тільки** на `Action::Activate` від `confirm.update(in)`. Стрілки змінюють вибір, але не приймають його. A приймає виділений пункт, спочатку це Cancel. B скасовує дію, навіть якщо одночасно натиснути A.
 
-<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/Arclet-Docs/ui-confirm-color.png" alt="Фокус на Cancel перед перезапуском" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/Arclet-Docs/ui-confirm-mono.png" alt="Фокус на Cancel перед перезапуском" /><figcaption>Mono</figcaption></figure></div>
+<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/ui-confirm-color.png" alt="Фокус на Cancel перед перезапуском" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/ui-confirm-mono.png" alt="Фокус на Cancel перед перезапуском" /><figcaption>Mono</figcaption></figure></div>
 
 Із SDL2 спробуй `arclet sim ui-demo --display mono --window`. Відкрий Inventory, прокрути список повз Locked cache й повернись із Item Details. Окремий стан кожного списку зберігає активний рядок після повернення.
 

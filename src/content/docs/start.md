@@ -59,10 +59,10 @@ arclet sim jumper --display color --frames 90 --snap 90 --out color
 
 The host simulator recompiles source, not the package. Compare `frame_00090.png` in each folder with these captures from the unmodified starter on Linux. macOS is supported but was not tested for these captures.
 
-<img class="arclet-shot" src="/Arclet-Docs/mono.png" alt="Jumper · Mono" />
+<img class="arclet-shot" src="/mono.png" alt="Jumper · Mono" />
 
-<img class="arclet-shot" src="/Arclet-Docs/color.png" alt="Jumper · Color" />
+<img class="arclet-shot" src="/color.png" alt="Jumper · Color" />
 
 With SDL2 installed, run `arclet sim jumper --window`. Move with arrows and jump with Z. Try changing `vy = -7` to `vy = -5` and jump again. Rebuild before testing the new package.
 
-[Test the .arc in QEMU](/Arclet-Docs/studio/) · [Publish your game](/Arclet-Docs/publish/)
+[Test the .arc in QEMU](/studio/) · [Publish your game](/publish/)

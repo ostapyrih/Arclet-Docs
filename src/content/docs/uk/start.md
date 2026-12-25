@@ -59,10 +59,10 @@ arclet sim jumper --display color --frames 90 --snap 90 --out color
 
 Симулятор компілює вихідний код на комп’ютері, а не запускає пакет. Порівняй `frame_00090.png` в обох теках із цими кадрами незміненої гри на Linux. macOS підтримується, але тут її не тестували.
 
-<img class="arclet-shot" src="/Arclet-Docs/mono.png" alt="Jumper · Mono" />
+<img class="arclet-shot" src="/mono.png" alt="Jumper · Mono" />
 
-<img class="arclet-shot" src="/Arclet-Docs/color.png" alt="Jumper · Color" />
+<img class="arclet-shot" src="/color.png" alt="Jumper · Color" />
 
 Зі встановленою SDL2 запусти `arclet sim jumper --window`. Рухайся стрілками, стрибай клавішею Z. Заміни `vy = -7` на `vy = -5` і порівняй висоту стрибка. Перед перевіркою нового пакета перебудуй гру.
 
-[Перевірити .arc у QEMU](/Arclet-Docs/uk/studio/) · [Опублікувати гру](/Arclet-Docs/uk/publish/)
+[Перевірити .arc у QEMU](/uk/studio/) · [Опублікувати гру](/uk/publish/)

@@ -7,7 +7,7 @@ sidebar:
 
 Start a second project with `arclet new wall "Wall" --sdk %SDK%`. Use the same [button requirements and starter assets](../2d/) as before. This time the world is **256 × 64** pixels. The camera follows the character until it reaches a wall. The label stays still.
 
-<img class="arclet-shot" src="/Arclet-Docs/graphics-wall.png" alt="Mono simulator, frame 90: the character stands beside the wall and the HUD reads WALL." />
+<img class="arclet-shot" src="/graphics-wall.png" alt="Mono simulator, frame 90: the character stands beside the wall and the HUD reads WALL." />
 
 ## Make the map
 

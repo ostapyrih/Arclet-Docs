@@ -5,8 +5,7 @@ import { versionsPlugin } from './src/versions-plugin.mjs';
 
 const group = (label, uk, ...items) => ({ label, translations: { uk }, items });
 export default defineConfig({
-  site: 'https://ostapyrih.github.io',
-  base: '/Arclet-Docs/',
+  site: 'https://docs.arcletos.com',
   trailingSlash: 'always',
   markdown: { processor: satteri({ mdastPlugins: [versionsPlugin] }) },
   integrations: [starlight({

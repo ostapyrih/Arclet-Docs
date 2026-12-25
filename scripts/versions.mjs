@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const org = 'https://api.github.com/repos/ostapyrih/';
 const download = 'https://github.com/ostapyrih/';
-const live = 'https://ostapyrih.github.io/Arclet-Docs/versions.json';
+const live = 'https://docs.arcletos.com/versions.json';
 const file = new URL('../src/data/versions.json', import.meta.url);
 const publicFile = new URL('../public/versions.json', import.meta.url);
 const strict = process.argv.includes('--strict');

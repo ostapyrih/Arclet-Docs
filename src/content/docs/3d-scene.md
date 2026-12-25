@@ -7,7 +7,7 @@ sidebar:
 
 Use the crystal bundled with SDK %SDK%. Unlike the [first scene](../3d/), this example registers the geometry once and draws it by handle with a new pose every frame.
 
-<img class="arclet-shot" src="/Arclet-Docs/graphics-gem.png" alt="Color simulator, frame 30: a blue faceted crystal under the CRYSTAL label." />
+<img class="arclet-shot" src="/graphics-gem.png" alt="Color simulator, frame 30: a blue faceted crystal under the CRYSTAL label." />
 
 ## Convert geometry offline
 

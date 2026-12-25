@@ -66,7 +66,7 @@ arclet build ui-demo
 | 74 | A reopened Restart; Right selected Restart. |
 | 85 | A confirmed the reset. Score is zero. |
 
-<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/Arclet-Docs/ui-settings-color.png" alt="Glow focused and Sound off" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/Arclet-Docs/ui-settings-mono.png" alt="Glow focused and Sound off" /><figcaption>Mono</figcaption></figure></div>
+<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/ui-settings-color.png" alt="Glow focused and Sound off" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/ui-settings-mono.png" alt="Glow focused and Sound off" /><figcaption>Mono</figcaption></figure></div>
 
 ## Route input to the focused control
 
@@ -91,7 +91,7 @@ case Screen::Settings: {
 
 Explain what's being reset. Call `confirm.reset()` and gate the buttons on entry. Reset data **only** on `Action::Activate` from `confirm.update(in)`. Direction changes the selection but does not accept it; A accepts the focused choice, Cancel by default. B cancels even if A is also pressed.
 
-<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/Arclet-Docs/ui-confirm-color.png" alt="Cancel focused before restart" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/Arclet-Docs/ui-confirm-mono.png" alt="Cancel focused before restart" /><figcaption>Mono</figcaption></figure></div>
+<div class="arclet-shot-pair"><figure><img class="arclet-shot" src="/ui-confirm-color.png" alt="Cancel focused before restart" /><figcaption>Color</figcaption></figure><figure><img class="arclet-shot" src="/ui-confirm-mono.png" alt="Cancel focused before restart" /><figcaption>Mono</figcaption></figure></div>
 
 With SDL2, try `arclet sim ui-demo --display mono --window`. Open Inventory, scroll past Locked cache and return from Item Details. Keeping one state object per list preserves the focused row on return.
 
