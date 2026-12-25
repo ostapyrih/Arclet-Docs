@@ -17,7 +17,7 @@ arclet upload jumper
 
 ```text
 Uploaded jumper 1.0.0, sources 3f9c1a7be204
-https://arclet.ostapyrih.com/developer/games/jumper/?view=builds
+https://arcletos.com/developer/games/jumper/?view=builds
   esp32: built, 5800 bytes, 8d1e02c4b7aa
   esp32s3: built, 5868 bytes, 51f0be93d6c1
 ```

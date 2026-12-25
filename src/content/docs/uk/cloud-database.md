@@ -9,7 +9,7 @@ Cloud Database зберігає JSON-об’єкти за назвою коле�
 
 Для цієї перевірки використовуй **ігровий SDK 0.1.6** або новіший (тут — %SDK%), **CLI %CLI%** та **Arclet OS 0.1.46** або новішу. Позначка сумісності у звіті про збірку сама по собі не надає доступу до колекції.
 
-1. У [Developer Console](https://arclet.ostapyrih.com/developer/) відкрий свій проєкт → **Services → Cloud Database**. Вибери **Testers**, увімкни Database і створи приватну колекцію `diagnostics`. Підключи консоль до Wi-Fi. Її активний профіль має бути прив’язаний до Arclet ID.
+1. У [Developer Console](https://arcletos.com/developer/) відкрий свій проєкт → **Services → Cloud Database**. Вибери **Testers**, увімкни Database і створи приватну колекцію `diagnostics`. Підключи консоль до Wi-Fi. Її активний профіль має бути прив’язаний до Arclet ID.
 2. Після [встановлення компілятора](../start/) скопіюй приклад у власну робочу теку:
 
    ```sh

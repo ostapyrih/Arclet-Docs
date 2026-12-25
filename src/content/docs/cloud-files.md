@@ -9,7 +9,7 @@ You need **game SDK 0.1.7** or newer (%SDK% is current), **CLI 0.1.8** or newer 
 
 ## Run the SDK example in Testers
 
-1. In [Developer Console](https://arclet.ostapyrih.com/developer/), open your project → **Services → Cloud Storage**. Select **Testers**, enable game access and create a private collection named `diagnostics`. The default rules allow each player to create, read and update their own file. Use a console connected to Wi-Fi with its active profile linked to Arclet ID.
+1. In [Developer Console](https://arcletos.com/developer/), open your project → **Services → Cloud Storage**. Select **Testers**, enable game access and create a private collection named `diagnostics`. The default rules allow each player to create, read and update their own file. Use a console connected to Wi-Fi with its active profile linked to Arclet ID.
 2. Copy the example to your own working directory:
 
    ```sh
