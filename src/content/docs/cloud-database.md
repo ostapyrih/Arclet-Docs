@@ -9,7 +9,7 @@ Cloud Database stores JSON objects addressed by collection and key. A key belong
 
 Use **game SDK 0.1.6** or newer (this walkthrough uses %SDK%), **CLI %CLI%** and **Arclet OS 0.1.46** or newer. A compatible build report alone does not prove that the game has access to a collection.
 
-1. In [Developer Console](https://arcletos.com/developer/), open your project → **Services → Cloud Database**. Select **Testers**, enable Database and create a private collection named `diagnostics`. Use a console connected to Wi-Fi with its active profile linked to Arclet ID.
+1. In [Developer Console](https://developer.arcletos.com/), open your project → **Services → Cloud Database**. Select **Testers**, enable Database and create a private collection named `diagnostics`. Use a console connected to Wi-Fi with its active profile linked to Arclet ID.
 2. With the [native toolchain installed](../start/), copy the example to your own working directory:
 
    ```sh

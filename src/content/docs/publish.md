@@ -19,7 +19,7 @@ Arclet builds the game for every console and the command prints the result of ea
 - One version has one set of sources. Changed sources need a higher `version` in `game.json`.
 - If a target fails, **Builds** shows the compiler output. Fix the game and raise the version, or select **Build again** if the failure was not in your code.
 
-You can also create the project in [Developer Console](https://arcletos.com/developer/). The upload has not published the game.
+You can also create the project in [Developer Console](https://developer.arcletos.com/). The upload has not published the game.
 
 ### Compatibility for new builds
 
