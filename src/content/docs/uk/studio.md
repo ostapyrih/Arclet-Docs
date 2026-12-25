@@ -225,7 +225,7 @@ python checks/services.py --via cli --service database
 ```sh
 git clone https://github.com/ostapyrih/Arclet-Studio.git
 cd Arclet-Studio
-git checkout v0.2.21
+git checkout v0.2.22
 python -m pip install --force-reinstall --no-deps .
 python tests/scene_smoke.py
 arclet serve --stdio
