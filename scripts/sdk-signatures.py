@@ -10,8 +10,8 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-VERSION = "0.2.10"
-DIGEST = "b68d81d74722f019925cc0a08f1e04da9ccea5308e8f38a56cee1b9a233237a4"
+VERSION = "0.2.11"
+DIGEST = "fe8733ae436003995cba8f748b545e548ad1981c0e138e02c58d676b5ea3946b"
 OUTPUT = Path(__file__).resolve().parents[1] / "src/data/sdk.json"
 
 

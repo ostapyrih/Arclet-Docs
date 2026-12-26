@@ -60,13 +60,13 @@ A project with both does not build. To keep the code, delete `studio.json` and t
 - **Scripts:** double-click one in **Project** to edit it with SDK hints. A build error in the Console opens its line.
 - **Files:** rename with F2, delete, duplicate with Ctrl+D, move onto a folder with the mouse and search in the text. Choose several with Ctrl or Shift. The right button shows all actions. Scenes and assets follow a new name; change `#include` lines yourself. An asset is deleted with its file, and objects made from a deleted prefab stay as ordinary ones. What objects still use is not deleted: the dialog names them. Ctrl+Z brings a deleted file back.
 
-Ctrl+Z undoes changes of scenes and files, Ctrl+S saves, and a run saves first. When an agent, Git or another editor changed or deleted a file you have unsaved text in, Studio keeps both and asks which one stays. To edit several objects at once, choose them with Ctrl or Shift; Ctrl+C and Ctrl+V also work between scenes. Studio needs game SDK 0.2.10 and offers to move an older game.
+Ctrl+Z undoes changes of scenes and files, Ctrl+S saves, and a run saves first. When an agent, Git or another editor changed or deleted a file you have unsaved text in, Studio keeps both and asks which one stays. To edit several objects at once, choose them with Ctrl or Shift; Ctrl+C and Ctrl+V also work between scenes. Studio needs game SDK 0.2.11 and offers to move an older game.
 
 **Play Mode:** run the whole game or only the open scene, pause it, go one frame at a time and change values while it runs. Click an object in the game to see its values. After Stop the scene is as it was, except for the changes you chose to **Keep**.
 
 ### Edit a 3D game
 
-Choose **3D** for a new game: an island with a robot, crates and gems to collect. In a scene game of your own press **3D** above the scene, and Studio offers to add 3D to it. Such a game is for Color consoles only and needs game SDK 0.2.10.
+Choose **3D** for a new game: an island with a robot, crates and gems to collect. In a scene game of your own press **3D** above the scene, and Studio offers to add 3D to it. Such a game is for Color consoles only and needs game SDK 0.2.11.
 
 - **Look around:** drag with the mouse to go around the world, with the middle button or Shift and the right button to move along it, and turn the wheel to come closer. **F** shows the chosen object. The small picture is what the player sees through the camera.
 - **Move, turn, size:** pull an arrow, a ring or the square of the chosen object. **W**, **E** and **R** switch between them. Arrow keys move along the floor. The grid and snapping work as in 2D.
