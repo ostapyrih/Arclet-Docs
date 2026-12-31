@@ -44,6 +44,12 @@ Read the existing frame snapshot. `press` tests an edge; `axis` combines edges a
 
 Pass the original button snapshot to `enter`, not the filtered one. The gate changes an `Input` value, not the OS input state.
 
+## Touch
+
+<Api names="Input.on Input.tap Input.softkeys game_ui.contains" />
+
+`Input.touch` is the finger on the canvas, all zero without a touch panel, so the same code works on every console. `on` is true while the finger is on the rectangle or lifts there; `tap` only in the frame it lifts. `softkeys` turns a tap on either half of the rectangle into its button, A and B by default. The overloads of `ListState.update`, `Toggle.update`, `Steps.update` and `Confirm.update` that take a rectangle follow the finger: pass the rectangle you draw. In a list a tap activates a row and a drag scrolls.
+
 ## Lists & confirmation
 
 <Api names="game_ui.Entry game_ui.Action game_ui.Event ListState.sync ListState.update ListState.draw" />

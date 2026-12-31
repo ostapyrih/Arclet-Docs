@@ -44,6 +44,12 @@ import { sdk } from '../../../data/sdk.json';
 
 У `enter` передавай початкові маски кнопок, а не відфільтровані. Фільтр змінює лише копію `Input`, не стан вводу в ОС.
 
+## Дотик
+
+<Api names="Input.on Input.tap Input.softkeys game_ui.contains" />
+
+`Input.touch` — палець на полотні. Без сенсорного екрана там нулі, тож той самий код працює на кожній консолі. `on` істинне, поки палець на прямокутнику або щойно піднявся з нього; `tap` — лише в кадрі, коли палець піднявся. `softkeys` перетворює тап по половині прямокутника на її кнопку, типово A і B. Варіанти `ListState.update`, `Toggle.update`, `Steps.update` і `Confirm.update` із прямокутником стежать за пальцем: передай той прямокутник, у якому малюєш. У списку тап вибирає рядок, а перетягування гортає.
+
 ## Списки й підтвердження
 
 <Api names="game_ui.Entry game_ui.Action game_ui.Event ListState.sync ListState.update ListState.draw" />
